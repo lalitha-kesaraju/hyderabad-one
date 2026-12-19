@@ -119,6 +119,45 @@ input[type=range]{padding:0;accent-color:var(--terra)}
 @media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.pipeline{grid-template-columns:repeat(3,1fr)}.journey{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:680px){.leak-grid .form-grid{grid-template-columns:1fr!important}table{min-width:0}th,td{padding:10px 6px;font-size:13px}.brand span{display:none}.brand b{font-size:13.5px}.sample-pill{font-size:10px;padding:6px 8px}.mark{width:38px;height:38px}.hero-in{padding:38px 18px 66px}.wrap{padding:22px 14px 56px}.tabs{margin-top:-46px}.tab{padding:10px 13px;font-size:13px}.kpis,.report-grid,.split,.form-grid{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 1fr}.journey{grid-template-columns:1fr 1fr}.card{padding:18px}.cta{padding:24px}}
 @media(max-width:430px){.pipeline,.journey{grid-template-columns:1fr}.kpi strong{font-size:32px}}
+
+.tabs{position:sticky;top:68px;z-index:40;background:rgba(251,243,231,.94);backdrop-filter:blur(8px);padding:8px;border:1px solid var(--line);border-radius:20px}
+.tab,.chip,.btn{min-height:44px}
+table.compact{min-width:0}
+table.compact th,table.compact td{padding:11px 7px}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.pain-grid .card h2{font-size:22px}
+.age{font-weight:800;color:var(--red)}
+.chat-layout{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+.phone{background:#0b141a;border-radius:34px;padding:12px;box-shadow:var(--shadow);max-width:400px;margin:0 auto;width:100%}
+.phone-head{background:#1f2c34;color:#e9edef;border-radius:24px 24px 0 0;padding:14px 16px;display:flex;gap:11px;align-items:center}
+.phone-head .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,var(--maroon),var(--terra));display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:700;color:#fff}
+.phone-head b{display:block;font-size:15px}.phone-head span{font-size:12px;color:#aebac1}
+.chat-box{background:#0b141a;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:18px 18px;height:430px;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 12px;border-radius:12px;font-size:14.5px;line-height:1.55;color:#e9edef;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.msg.bot{background:#1f2c34;align-self:flex-start;border-top-left-radius:3px}
+.msg.me{background:#005c4b;align-self:flex-end;border-top-right-radius:3px}
+.msg small{display:block;text-align:right;font-size:10.5px;color:#aebac1;margin-top:4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#111b21}
+.quick button{border:1px solid #2a3942;background:#1f2c34;color:#53bdeb;border-radius:999px;padding:10px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:44px}
+.chat-input{display:flex;gap:8px;padding:10px;background:#111b21;border-radius:0 0 24px 24px}
+.chat-input input{margin:0;border:0;border-radius:999px;background:#2a3942;color:#e9edef;padding:12px 16px}
+.chat-input input::placeholder{color:#8696a0}
+.chat-input button{border:0;border-radius:50%;width:48px;height:48px;flex:0 0 auto;background:#00a884;color:#fff;font-size:18px;cursor:pointer}
+.register-card{border:2px dashed #d9b98a;background:#fffdf8;border-radius:16px;padding:18px;margin-top:16px}
+.register-card h3{color:var(--maroon);margin-bottom:10px}
+.register-card dl{display:grid;grid-template-columns:130px 1fr;gap:7px 12px;margin:0;font-size:14.5px}
+.register-card dt{color:var(--muted);font-weight:700}.register-card dd{margin:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:11px}
+.day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 13px}
+.day i{width:34px;height:34px;border-radius:50%;background:var(--maroon);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;margin-bottom:10px}
+.day b{display:block;font-size:14px;line-height:1.4;margin-bottom:6px}
+.day p{margin:0;font-size:12.8px;line-height:1.6;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px;margin-bottom:11px}
+summary{font-weight:800;color:var(--maroon2);cursor:pointer;min-height:28px}
+details p{color:var(--muted);line-height:1.7;margin:11px 0 2px;font-size:14.5px}
+@media(max-width:980px){.pain-grid{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,1fr)}.chat-layout{grid-template-columns:1fr}}
+@media(max-width:680px){.tabs{top:62px}.days{grid-template-columns:1fr 1fr}.chat-box{height:400px}}
+@media print{.topbar,.hero,.tabs,.cta,footer,.toast{display:none!important}.panel{display:none!important}#panel-report{display:block!important}body{background:#fff}.wrap{padding:0}.report{border:0;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -143,18 +182,20 @@ input[type=range]{padding:0;accent-color:var(--terra)}
     <button class="tab" data-panel="report">Daily Report</button>
     <button class="tab" data-panel="journey">Customer Journey</button>
     <button class="tab" data-panel="roles">Who Does What</button>
+    <button class="tab" data-panel="chat">Chat Demo</button>
+    <button class="tab" data-panel="start">Start in 7 Days</button>
     <button class="tab" data-panel="add">+ Add Enquiry</button>
   </nav>
 
   
   <section class="panel active" id="panel-leakage">
-    <div class="notice"><b>Sir, this is the part no report shows you.</b> Your software counts bookings that happened. It cannot count the enquiry that came at 9:47 PM, sat in someone's personal WhatsApp, and booked elsewhere. Below are the three places money quietly leaks — put your own rough numbers in and see your estimate.</div>
+    <div class="notice"><b>Sir, this is the part no report shows you.</b> Your software counts bookings that happened. It cannot count the enquiry that came at 9:47 PM, sat in someone's personal WhatsApp, and booked elsewhere. Below are the places money quietly leaks — put your own rough numbers in and see your estimate.</div>
 
     <div class="leak-grid">
       <div class="card">
         <h2>1 · The lost-enquiry mirror</h2>
         <p class="sub">One sample week, every door an enquiry can enter through. The last column is the one nobody sees today.</p>
-        <div class="table-wrap"><table>
+        <div class="table-wrap"><table class="compact">
           <thead><tr><th>Door (sample week)</th><th>Came in</th><th>Answered same day</th><th>Never recorded</th></tr></thead>
           <tbody>
             <tr><td><b>Phone calls</b></td><td>14</td><td>9</td><td><span class="badge b-lost">5</span></td></tr>
@@ -169,10 +210,10 @@ input[type=range]{padding:0;accent-color:var(--terra)}
         <h2>Your leakage estimate</h2>
         <p class="sub">Change these to your rough numbers. Nothing here is your hotel's data — it is your input, your estimate.</p>
         <div class="form-grid" style="grid-template-columns:1fr 1fr">
-          <label>Function enquiries / week<input id="lkEnq" type="number" min="0" value="10"></label>
-          <label>After-hours / missed share %<input id="lkMiss" type="number" min="0" max="100" value="30"></label>
-          <label>Average function value (₹)<input id="lkVal" type="number" min="0" value="150000"></label>
-          <label>Of answered enquiries, confirm %<input id="lkClose" type="number" min="0" max="100" value="25"></label>
+          <label>Function enquiries / week<input id="lkEnq" type="number" min="0" value="6"></label>
+          <label>After-hours / missed share %<input id="lkMiss" type="number" min="0" max="100" value="25"></label>
+          <label>Average function value (₹)<input id="lkVal" type="number" min="0" value="80000"></label>
+          <label>Of answered enquiries, confirm %<input id="lkClose" type="number" min="0" max="100" value="20"></label>
         </div>
         <div class="calc-out"><small>Estimated functions value leaking / month</small>
           <strong id="lkOut">—</strong><p id="lkExplain"></p></div>
@@ -196,9 +237,9 @@ input[type=range]{padding:0;accent-color:var(--terra)}
         <h2>3 · Commission on your own repeat guest</h2>
         <p class="sub">A guest stays, is happy, returns next season — and books through an OTA again because nobody captured his number or called him first. You pay commission again on your own guest.</p>
         <div class="form-grid" style="grid-template-columns:1fr 1fr">
-          <label>OTA room bookings / month<input id="cmBookings" type="number" min="0" value="120"></label>
-          <label>Average room value (₹)<input id="cmRate" type="number" min="0" value="2500"></label>
-          <label class="full">OTA commission: <span id="cmPctLabel">20%</span><input id="cmPct" type="range" min="15" max="25" value="20"></label>
+          <label>OTA room bookings / month<input id="cmBookings" type="number" min="0" value="80"></label>
+          <label>Average room value (₹)<input id="cmRate" type="number" min="0" value="2200"></label>
+          <label class="full">OTA commission: <span id="cmPctLabel">18%</span><input id="cmPct" type="range" min="15" max="25" value="18"></label>
         </div>
         <div class="calc-out"><small>Commission leaving every month (your estimate)</small>
           <strong id="cmOut">—</strong><p id="cmExplain"></p></div>
@@ -213,6 +254,44 @@ input[type=range]{padding:0;accent-color:var(--terra)}
           <div class="kpi"><small>Repeat guests recognised</small><strong>—</strong><em>sample · before they rebook via OTA</em></div>
         </div>
         <p class="sub" style="margin:16px 0 0">Every function host and happy guest, captured with consent, thanked after the stay, and called first next season — direct, no commission. That daily habit is the operation we run beside your existing software, sir. The software is already there; the daily chasing responsibility is what we take.</p>
+      </div>
+    </div>
+
+    <div class="pain-grid">
+      <div class="card">
+        <h2>4 · Reviews nobody answered</h2>
+        <p class="sub">A family comparing halls reads the unanswered 2-star review first. Sample inbox below — the age counter is the reveal.</p>
+        <div class="table-wrap"><table class="compact"><thead><tr><th>Review (sample)</th><th>Waiting</th></tr></thead><tbody>
+          <tr><td>“Hall was good, nobody replied to our enquiry.”</td><td><span class="age">47 days</span></td></tr>
+          <tr><td>“Food nice, parking difficult that evening.”</td><td><span class="age">19 days</span></td></tr>
+          <tr><td>“Staff helped a lot during our function.”</td><td><span class="age">6 days</span></td></tr>
+        </tbody></table></div>
+        <p class="sub" style="margin:14px 0 0">We draft every reply in your voice, sir. Negative reviews come to you for approval before posting — nothing goes out without your word.</p>
+        <p class="source-note">Industry studies link owner responses with higher booking-enquiry likelihood (<a href="https://tripadvisor.mediaroom.com/2014-09-03-Responding-to-reviews-online-drives-booking-enquiries-study-reveals" target="_blank" rel="noopener">TripAdvisor study</a>). Sample rows only.</p>
+      </div>
+      <div class="card">
+        <h2>5 · Which rupee brought the function?</h2>
+        <p class="sub">Boards, listings, portals, Instagram — money goes out, but no enquiry is tagged with its source, so renewals happen on habit. Sample month below.</p>
+        <div class="table-wrap"><table class="compact"><thead><tr><th>Source (sample)</th><th>Enquiries</th><th>Confirmed</th></tr></thead><tbody>
+          <tr><td><b>WhatsApp / direct</b></td><td>18</td><td>5</td></tr>
+          <tr><td><b>Google</b></td><td>11</td><td>2</td></tr>
+          <tr><td><b>Walk-in</b></td><td>9</td><td>3</td></tr>
+          <tr><td><b>Listing / portal</b></td><td>7</td><td>0</td></tr>
+          <tr><td><b>Unknown</b></td><td>13</td><td>—</td></tr>
+        </tbody></table></div>
+        <p class="sub" style="margin:14px 0 0">Every enquiry gets a source tag at the desk. In one month you see which spend actually brings functions — and which only brings calls.</p>
+      </div>
+      <div class="card">
+        <h2>6 · Your room, cheaper elsewhere</h2>
+        <p class="sub">Your quote says one rate; a booking site shows less on mobile. The guest books there — or screenshots it at your front desk. Sample snapshot below.</p>
+        <div class="table-wrap"><table class="compact"><thead><tr><th>Same room, same date (sample)</th><th>Shown rate</th></tr></thead><tbody>
+          <tr><td><b>Direct / front desk</b></td><td>₹2,200</td></tr>
+          <tr><td><b>Booking site A</b></td><td>₹1,980</td></tr>
+          <tr><td><b>Booking site B</b></td><td>₹2,090</td></tr>
+          <tr><td><b>Google listing</b></td><td>₹1,950</td></tr>
+        </tbody></table></div>
+        <p class="sub" style="margin:14px 0 0">We run this check weekly and put it in your daily list, sir. Fixing any contract stays your decision — seeing it should not depend on a guest's screenshot.</p>
+        <p class="source-note">Parity monitors report direct rates are often not the lowest offer shown; figures vary by market and date. Sample rows only.</p>
       </div>
     </div>
   </section>
@@ -246,7 +325,7 @@ input[type=range]{padding:0;accent-color:var(--terra)}
       <div class="report-head">
         <div><h2 style="font-family:Fraunces,Georgia,serif;color:var(--maroon2)">Daily list for Raja sir</h2>
         <p class="sub" style="margin:6px 0 0">One short list every evening. No need to ask anyone what happened today.</p></div>
-        <span class="badge b-follow" style="height:fit-content">SAMPLE REPORT</span>
+        <span class="badge b-follow" style="height:fit-content">SAMPLE REPORT</span><button class="btn secondary small" onclick="window.print()">Print this list</button>
       </div>
       <div class="report-grid" id="reportGrid"></div>
       <p class="sub" style="margin:18px 0 0">This list builds itself from the pipeline. Move a card in the Pipeline tab, or add an enquiry, and come back here.</p>
@@ -279,6 +358,72 @@ input[type=range]{padding:0;accent-color:var(--terra)}
     </div>
   </section>
 
+
+  <section class="panel" id="panel-chat">
+    <div class="notice"><b>Chatbot demo — SAMPLE.</b> This is how a customer enquiry is answered instantly on WhatsApp, even at 9:47 PM. Tap the suggested replies, or type your own. Nothing here is sent anywhere, and no booking is confirmed in this demo — your team always confirms availability.</div>
+    <div class="chat-layout">
+      <div class="phone" aria-label="WhatsApp chat demo">
+        <div class="phone-head"><div class="avatar">S</div><div><b>Hotel Seasons Inn</b><span>online · replies instantly (sample)</span></div></div>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="quick" id="chatQuick"></div>
+        <form class="chat-input" id="chatForm"><input id="chatText" placeholder="Type a message (sample demo)" autocomplete="off"><button type="submit" aria-label="Send">➤</button></form>
+      </div>
+      <div>
+        <div class="card">
+          <h2>What the customer feels</h2>
+          <p class="sub">No waiting till morning. No repeating the same details to three people. The assistant asks one thing at a time — date, guests, food requirement — and is careful with availability: it never confirms a booking by itself. Your team confirms, sir.</p>
+          <ul style="margin:0;padding-left:20px;line-height:1.9;font-size:15px">
+            <li>Instant reply, day or night</li>
+            <li>Date, guest count and food requirement captured in order</li>
+            <li>Name and number taken before the chat ends</li>
+            <li>Enquiry lands in the one register — see it appear below</li>
+          </ul>
+        </div>
+        <div class="register-card" id="chatRegister">
+          <h3>Enquiry register (sample)</h3>
+          <p class="sub" style="margin:0">Complete the chat on the left. The enquiry will land here exactly as it would in your daily list.</p>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h2>After-hours calls, answered</h2>
+          <p class="sub" style="margin:0">When the front desk is busy or the call comes at night, the caller is greeted, the function date and guest count are noted, and the details reach the same register by morning — with a callback promised at a fixed time. Sample note only; exact call setup is confirmed in writing before we start.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-start">
+    <div class="card" style="margin-bottom:16px">
+      <h2>Start with a one-week enquiry audit</h2>
+      <p class="sub">No big change first, sir. For seven days we run the desk beside your existing team and software, on function enquiries only — Ganga Hall, Krishna Hall and Penna Restaurant. At the end of the week you see your own numbers: enquiries received, answered same day, follow-ups done, holds expiring, and what was leaking.</p>
+      <div class="days">
+        <div class="day"><i>1</i><b>Setup day</b><p>One WhatsApp route and one availability contact fixed with your team. Register opened.</p></div>
+        <div class="day"><i>2</i><b>First enquiries</b><p>Every new function enquiry noted, replied same day, source tagged.</p></div>
+        <div class="day"><i>3</i><b>Follow-ups begin</b><p>Day-2 follow-ups go out politely. Holds get expiry dates.</p></div>
+        <div class="day"><i>4</i><b>Daily list settles</b><p>Your evening list: new, follow-ups, confirmed, lost with reason.</p></div>
+        <div class="day"><i>5</i><b>Hold check</b><p>Expiring holds chased; released dates offered to waiting families.</p></div>
+        <div class="day"><i>6</i><b>Reviews + parity</b><p>Pending review replies drafted for your approval; rate snapshot checked.</p></div>
+        <div class="day"><i>7</i><b>Your numbers</b><p>One-page week report with your real leakage count. Then you decide.</p></div>
+      </div>
+    </div>
+    <div class="split" style="margin-bottom:16px">
+      <div class="card hotel"><h2>What we need from you, sir</h2><p class="sub">Only three things. Nothing else changes for your team.</p>
+        <ul><li>One WhatsApp number route for function enquiries</li><li>One person who confirms hall availability</li><li>Your approval on negative review replies</li></ul></div>
+      <div class="card sa"><h2>What you receive</h2><p class="sub">Every evening, without asking anyone.</p>
+        <ul><li>One short daily list</li><li>Every enquiry answered and followed up</li><li>Holds with expiry, chased before they lapse</li><li>Lost enquiries with the reason recorded</li></ul></div>
+    </div>
+    <div class="card">
+      <h2>Questions you may have</h2>
+      <details><summary>We already have hotel software. Why do we need this?</summary>
+        <p>Keep your software, sir — this desk runs beside it. Software records bookings; it does not chase the family who enquired on WhatsApp at night, or call before a hold expires. That daily responsibility is what we take.</p></details>
+      <details><summary>Can we not do this ourselves with the same tools?</summary>
+        <p>You can, sir. The tool is not the hard part — doing it every day, on time, and fixing it when something breaks is. That part we take care of, so you only see the result in one daily list.</p></details>
+      <details><summary>Will the assistant confirm bookings on its own?</summary>
+        <p>No, sir. It captures the enquiry and says clearly that your team will confirm availability. Confirmation and advance stay with your team, always.</p></details>
+      <details><summary>What does it cost?</summary>
+        <p>Exact scope will be shared in writing once you confirm the format looks right, sir. The first step is the one-week audit on function enquiries, so you judge with your own numbers first.</p></details>
+    </div>
+  </section>
+
   <section class="panel" id="panel-add">
     <div class="card">
       <h2>Add an enquiry — try it</h2>
@@ -296,7 +441,7 @@ input[type=range]{padding:0;accent-color:var(--terra)}
   </section>
 
   <div class="cta">
-    <div><h2>Format looks right, sir?</h2><p>We can start with function enquiries first. Exact scope will be shared in writing once you confirm the format — your team only confirms availability and the final booking.</p></div>
+    <div><h2>Shall we run the one-week audit, sir?</h2><p>Function enquiries first — Ganga Hall, Krishna Hall and Penna Restaurant. Seven days, one daily list, your own leakage number at the end. Exact scope in writing once you confirm the format.</p></div>
     <a href="https://wa.me/916305164517?text=Hello%20Rohith%2C%20I%20saw%20the%20Seasons%20Inn%20one-control%20desk%20sample." target="_blank" rel="noopener">Reply on WhatsApp</a>
   </div>
 </main>
@@ -417,6 +562,61 @@ function commission(){
 ["cmBookings","cmRate","cmPct"].forEach(id=>$("#"+id).addEventListener("input",commission));
 leakage();commission();
 renderAll();
+
+// ---- Chat demo (sample, scripted) ----
+const chatBox=$("#chatBox"),chatQuick=$("#chatQuick");
+let chatStep=0;const chatData={};
+function chatMsg(text,who){
+ const d=document.createElement("div");d.className="msg "+who;
+ d.innerHTML=text+"<small>"+(who==="me"?"✓✓":"")+" sample</small>";
+ chatBox.appendChild(d);chatBox.scrollTop=chatBox.scrollHeight;
+}
+function quick(opts){
+ chatQuick.innerHTML=opts.map(o=>`<button type="button">${o}</button>`).join("");
+ chatQuick.querySelectorAll("button").forEach(b=>b.onclick=()=>chatAnswer(b.textContent));
+}
+function botSay(text,opts){setTimeout(()=>{chatMsg(text,"bot");quick(opts||[])},450)}
+function chatStart(){
+ chatBox.innerHTML="";chatStep=0;
+ $("#chatRegister").innerHTML='<h3>Enquiry register (sample)</h3><p class="sub" style="margin:0">Complete the chat on the left. The enquiry will land here exactly as it would in your daily list.</p>';
+ botSay("Namaste sir/madam, welcome to Hotel Seasons Inn, Nellore. How may we help you today?",
+   ["Wedding enquiry for Ganga Hall","Birthday in Krishna Hall","Dinner at Penna Restaurant"]);
+}
+function chatAnswer(text){
+ chatMsg(text,"me");chatQuick.innerHTML="";
+ if(chatStep===0){chatData.venue=text.includes("Krishna")?"Krishna Hall":text.includes("Penna")?"Penna Restaurant":"Ganga Hall";
+   chatData.type=text;chatStep=1;
+   botSay("Thank you. For which date are you planning, please?",["Next month, a Saturday","In two weeks","Date not fixed yet"]);}
+ else if(chatStep===1){chatData.date=text;chatStep=2;
+   botSay("Noted. Approximately how many guests are expected?",["Around 150 guests","Around 300 guests","Around 450 guests"]);}
+ else if(chatStep===2){chatData.guests=text;chatStep=3;
+   botSay("Thank you. Any food requirement we should note — veg, non-veg, or both?",["Veg lunch","Veg + non-veg dinner","Will decide later"]);}
+ else if(chatStep===3){chatData.food=text;chatStep=4;
+   botSay("Almost done. May I have your good name and mobile number, so our team can confirm availability and call you back?",["Sample name · 98XXXXXXXX"]);}
+ else if(chatStep===4){chatData.contact=text;chatStep=5;
+   botSay("Thank you. Your enquiry is noted. Our team will check the date and confirm availability — this chat does not confirm the booking by itself. You will receive a call back shortly. Anything else we should note?",["Stage and sound also needed","That is all, thank you"]);}
+ else if(chatStep===5){chatData.extra=text;chatStep=6;
+   botSay("Noted, thank you. Your enquiry has reached our desk register. We will follow up politely if we do not hear back. Have a good day!",["Start the demo again"]);
+   const id="S-"+(109+data.filter(d=>!SEED.some(x=>x.id===d.id)).length);
+   data.unshift({id,type:chatData.type.replace(" enquiry for Ganga Hall","").replace(" in Krishna Hall","").replace(" at Penna Restaurant",""),
+     venue:chatData.venue,date:"Sample · "+chatData.date,guests:parseInt(chatData.guests)||0,via:"WhatsApp",stage:0,
+     note:(chatData.food+" · "+chatData.extra+" (chat sample)").slice(0,90)});
+   renderAll();
+   $("#chatRegister").innerHTML=`<h3>✓ Landed in the register (sample)</h3><dl>
+     <dt>Enquiry</dt><dd>${id} · ${chatData.type}</dd>
+     <dt>Venue</dt><dd>${chatData.venue}</dd>
+     <dt>Date asked</dt><dd>${chatData.date}</dd>
+     <dt>Guests</dt><dd>${chatData.guests}</dd>
+     <dt>Food</dt><dd>${chatData.food}</dd>
+     <dt>Contact</dt><dd>${chatData.contact}</dd>
+     <dt>Status</dt><dd>New — team to confirm availability</dd></dl>
+     <p class="sub" style="margin:14px 0 0">This same enquiry now appears in the Dashboard, Pipeline and Daily Report tabs. That is the one-control desk, sir.</p>`;
+ }
+ else if(chatStep===6){chatStart()}
+}
+$("#chatForm").addEventListener("submit",e=>{e.preventDefault();
+ const v=$("#chatText").value.trim();if(!v)return;$("#chatText").value="";chatAnswer(v);});
+chatStart();
 </script>
 </body>
 </html>
