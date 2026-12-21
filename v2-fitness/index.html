@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V2 Fitness Zone — Renewal Desk Sample Tracker</title>
+<meta name="description" content="A sample follow-up tracker prepared for V2 Fitness Zone. Silent enquiries, trial no-shows, absent members and renewals — followed up daily.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#07131f;--panel:#0d2133;--cyan:#22d3ee;--cyan2:#0ea5c6;--ink:#eaf6fb;--mut:#9db8c6;--line:rgba(148,210,235,.18);--amber:#fbbf24;--green:#34d399;--red:#fb7185}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--navy);color:var(--ink);line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 56px}
+.hero{position:relative;margin:0 -18px;padding:26px 22px 44px;overflow:hidden;background:linear-gradient(160deg,#0a2438,#07131f 70%)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .in{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:38px}
+.logo{font-weight:900;letter-spacing:.14em;font-size:19px}
+.logo span{color:var(--cyan)}
+.logo small{display:block;font-size:10px;letter-spacing:.3em;color:var(--mut);font-weight:700}
+.tag{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--line);padding:7px 11px;border-radius:999px;background:rgba(7,19,31,.55)}
+h1{font-size:clamp(30px,6.4vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:680px}
+h1 em{font-style:normal;color:var(--cyan)}
+.lede{margin-top:16px;color:#cfe6f0;font-size:17px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{background:rgba(13,33,51,.85);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13.5px;color:var(--mut)}
+.chip b{display:block;color:var(--ink);font-size:16px}
+section{margin-top:34px}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+h2{font-size:clamp(22px,4.4vw,30px);letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:var(--mut);max-width:660px;margin-bottom:18px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:16px;margin-bottom:12px}
+.card.auto h3{color:var(--mut)}
+.card.desk{border-color:rgba(34,211,238,.45)}
+.card.desk h3{color:var(--cyan)}
+.card ul{list-style:none}
+.card li{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;color:#d7e9f2}
+.card li:first-child{border-top:0}
+.card.auto li{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.tracker{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.thead b{font-size:16px}
+.dummy{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(251,191,36,.4);padding:5px 9px;border-radius:999px}
+.row{display:grid;grid-template-columns:1.1fr 1.5fr 1.3fr auto;gap:12px;align-items:center;padding:15px 18px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.who b{display:block;font-size:15px}
+.who span{font-size:12.5px;color:var(--mut)}
+.what{font-size:14px;color:#d7e9f2}
+.act{font-size:13.5px;color:var(--mut)}
+.act b{color:var(--cyan);font-weight:700}
+.pill{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.p-red{background:rgba(251,113,133,.14);color:var(--red)}
+.p-amber{background:rgba(251,191,36,.13);color:var(--amber)}
+.p-cyan{background:rgba(34,211,238,.13);color:var(--cyan)}
+.p-green{background:rgba(52,211,153,.13);color:var(--green)}
+@media(max-width:700px){.row{grid-template-columns:1fr auto;grid-template-areas:"who pill" "what what" "act act"}.who{grid-area:who}.pill{grid-area:pill}.what{grid-area:what}.act{grid-area:act}}
+.owner{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:640px){.owner{grid-template-columns:repeat(2,1fr)}.owner .stat:last-child{grid-column:span 2}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center}
+.stat b{display:block;font-size:30px;color:var(--cyan);line-height:1.1}
+.stat span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.phone{background:#0b141a;border:1px solid var(--line);border-radius:26px;padding:16px;max-width:430px;margin:0 auto}
+.phead{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.ava{width:38px;height:38px;border-radius:50%;background:var(--cyan2);display:flex;align-items:center;justify-content:center;font-weight:900;color:#04222e}
+.phead small{display:block;color:#8aa5b3;font-size:12px}
+.bubble{background:#dcf8c6;color:#12261a;border-radius:12px;border-top-right-radius:2px;padding:11px 13px;max-width:88%;margin:0 0 10px auto;font-size:14.5px}
+.bubble.reply{background:#fff;margin-left:0;margin-right:auto;border-radius:12px;border-top-left-radius:2px}
+.bubble small{display:block;text-align:right;color:#6b7c72;font-size:11px;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step .d{font-size:13px;font-weight:900;letter-spacing:.14em;color:var(--cyan);margin-bottom:8px}
+.step h3{font-size:17px;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--mut)}
+.cta{margin-top:38px;background:linear-gradient(150deg,#0b2c42,#07131f);border:1px solid rgba(34,211,238,.4);border-radius:20px;padding:30px 22px;text-align:center}
+.cta h2{margin-bottom:8px}
+.cta p{color:var(--mut);max-width:520px;margin:0 auto 20px}
+.btn{display:inline-block;background:var(--cyan);color:#04222e;font-weight:900;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:16px}
+footer{margin-top:30px;text-align:center;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<img class="bg" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1600&auto=format&fit=crop" alt="">
+<div class="in">
+<div class="top"><div class="logo">V2 <span>FITNESS ZONE</span><small>HYDERABAD</small></div><div class="tag">Renewal Desk · Sample</div></div>
+<h1>Your auto reply answers. <em>Who follows up after the silence?</em></h1>
+<p class="lede">Sir, the prebooking push brings enquiries in. Conversion happens in the follow-up — the enquiry that went quiet, the trial that did not show, the renewal caught before expiry. This sample tracker shows that daily work.</p>
+<div class="chips">
+<div class="chip"><b>Day 2 + Day 5</b>Silent enquiries chased, not forgotten</div>
+<div class="chip"><b>Before expiry</b>Renewals reminded while still members</div>
+<div class="chip"><b>1 list nightly</b>Contacted, replied, booked, showed, paid</div>
+</div>
+</div>
+</header>
+
+<section>
+<div class="kicker">The gap</div>
+<h2>Auto menu is reception. This is the follow-up desk.</h2>
+<p class="sub">Your WhatsApp auto menu stays exactly as it is, sir. We sit beside it and work on the people who stop replying after it.</p>
+<div class="vs">
+<div class="card auto"><h3>Auto menu already does</h3><ul>
+<li>Replies when a customer messages first</li>
+<li>Shows General, VIP and Personal Training options</li>
+<li>Answers the first question, instantly</li>
+<li>Works only inside that one chat</li>
+</ul></div>
+<div class="card desk"><h3>Renewal desk adds</h3><ul>
+<li>Silent enquiry followed up on Day 2 and Day 5</li>
+<li>Trial no-show rescheduled the same day</li>
+<li>Absent member checked on before he lapses</li>
+<li>Renewal reminded 7 days before expiry</li>
+<li>Lapsed member invited back, respectfully</li>
+<li>One owner list every night — who actually came and paid</li>
+</ul></div>
+</div>
+</section>
+
+<section>
+<div class="kicker">Sample tracker</div>
+<h2>How one morning list looks</h2>
+<p class="sub">Every name below is a dummy name, sir — only to show the shape. In the real desk this carries V2's actual enquiries, trials and expiry dates.</p>
+<div class="tracker">
+<div class="thead"><b>Today's follow-up list — V2 Fitness Zone</b><span class="dummy">Dummy names · Sample</span></div>
+<div class="row"><div class="who"><b>Arjun M.</b><span>Prebooking enquiry</span></div><div class="what">Asked VIP membership details, no reply after auto menu</div><div class="act"><b>Day 2 follow-up</b> — one line + trial invite</div><span class="pill p-amber">Silent</span></div>
+<div class="row"><div class="who"><b>Divya S.</b><span>General enquiry</span></div><div class="what">Saw prices 5 days ago, never booked a trial</div><div class="act"><b>Day 5 follow-up</b> — morning or evening slot?</div><span class="pill p-red">Going cold</span></div>
+<div class="row"><div class="who"><b>Rahul V.</b><span>Trial booked</span></div><div class="what">Booked 7 AM trial today, did not show up</div><div class="act"><b>Same-day message</b> — reschedule to tomorrow?</div><span class="pill p-red">No-show</span></div>
+<div class="row"><div class="who"><b>Keerthi N.</b><span>Member · Cardio</span></div><div class="what">Regular member, absent 10 days, plan still active</div><div class="act"><b>Check-in call</b> — concern first, fixed slot back</div><span class="pill p-amber">Absent</span></div>
+<div class="row"><div class="who"><b>Sandeep R.</b><span>Member · Strength</span></div><div class="what">3-month plan ends in 6 days</div><div class="act"><b>Renewal reminder</b> — before expiry, same slot held</div><span class="pill p-cyan">Renewal</span></div>
+<div class="row"><div class="who"><b>Farhan A.</b><span>PT package</span></div><div class="what">2 personal training sessions left</div><div class="act"><b>Trainer confirms</b> renewal talk this week</div><span class="pill p-cyan">Renewal</span></div>
+<div class="row"><div class="who"><b>Meena K.</b><span>Expired last month</span></div><div class="what">Membership ended, no follow-up done since</div><div class="act"><b>Restart invite</b> — easy first session back</div><span class="pill p-green">Lapsed</span></div>
+</div>
+<p class="note">Sample data only. Nothing here is V2 member data.</p>
+</section>
+
+<section>
+<div class="kicker">Daily owner list</div>
+<h2>Every night, one short report</h2>
+<p class="sub">No chasing staff for updates, sir. The day closes with these five numbers and the names behind them.</p>
+<div class="owner">
+<div class="stat"><b>18</b><span>Contacted</span></div>
+<div class="stat"><b>7</b><span>Replied</span></div>
+<div class="stat"><b>4</b><span>Booked</span></div>
+<div class="stat"><b>3</b><span>Showed</span></div>
+<div class="stat"><b>2</b><span>Paid</span></div>
+</div>
+<p class="note">Illustrative sample numbers, to show the format.</p>
+</section>
+
+<section>
+<div class="kicker">How it sounds</div>
+<h2>Polite, in V2's name</h2>
+<p class="sub">Concern first, never a sales push. Message wording is shown to you for approval before anything goes to members.</p>
+<div class="phone">
+<div class="phead"><div class="ava">V2</div><div><b>V2 Fitness Zone</b><small>online</small></div></div>
+<div class="bubble">Hello sir, this is V2 Fitness Zone. You had asked about the prebooking offer two days back. Shall I book a free trial for you tomorrow morning or evening?<small>10:04 AM ✓✓</small></div>
+<div class="bubble reply">Evening 7 is fine. What should I bring?<small>10:21 AM</small></div>
+<div class="bubble">Done sir, tomorrow 7 PM is booked for you. Just carry workout shoes and a towel. We will be expecting you.<small>10:23 AM ✓✓</small></div>
+</div>
+</section>
+
+<section>
+<div class="kicker">Start small</div>
+<h2>A 14-day pilot, judged on numbers</h2>
+<div class="steps">
+<div class="step"><div class="d">DAYS 1–2</div><h3>Your list</h3><p>Recent enquiries and trials, plus members expiring in the next 30 days. Excel or register photos are enough.</p></div>
+<div class="step"><div class="d">DAYS 3–12</div><h3>Daily desk</h3><p>Morning list, follow-ups through the day, same-day trial chase, renewal reminders before expiry, night report to you.</p></div>
+<div class="step"><div class="d">DAYS 13–14</div><h3>The report</h3><p>Enquiries handled, trials booked and shown, renewals caught, lapsed members back. You decide with numbers, not promises.</p></div>
+</div>
+</section>
+
+<div class="cta">
+<h2>Sir, shall we make the first list with your real numbers?</h2>
+<p>Free sample list first — judge it with your own enquiry and expiry counts, then decide.</p>
+<a class="btn" href="https://wa.me/916305164517?text=Hello%20Rohith%2C%20saw%20the%20V2%20Fitness%20Zone%20sample%20tracker.%20Please%20explain%20the%20next%20step.">Reply on WhatsApp</a>
+</div>
+
+<footer>SA Technologies, Hyderabad · Sample prepared for V2 Fitness Zone · All names and numbers shown are dummy sample data</footer>
+</div>
+</body>
+</html>
