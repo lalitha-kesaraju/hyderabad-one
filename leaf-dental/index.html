@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf Dental Care — Enquiry Desk Sample Tracker</title>
+<meta name="description" content="A sample enquiry-desk tracker prepared for Leaf Dental Care. Appointment enquiries, pending treatment plans, no-shows and cleaning recalls — followed up daily.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--plum:#2b1830;--plum2:#3d2244;--paper:#faf5ef;--card:#ffffff;--ink:#2e2133;--mut:#776a7d;--line:#eadfd9;--apricot:#e8763a;--apricot-soft:#fdeee3;--rose:#c94f6d;--rose-soft:#fbe9ee;--violet:#7c5cbf;--violet-soft:#efeafd;--ok:#2e7d5b;--ok-soft:#e4f2ea}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 56px}
+.hero{position:relative;margin:0 -18px;padding:26px 22px 46px;overflow:hidden;background:linear-gradient(155deg,#3d2244,#2b1830 72%);color:#f7efe9;border-radius:0 0 28px 28px}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.hero .in{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:40px;flex-wrap:wrap}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;letter-spacing:.02em}
+.logo span{color:#f2a56b}
+.logo small{display:block;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:10px;letter-spacing:.32em;color:#cdb9cf;font-weight:700;margin-top:2px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f2a56b;border:1px solid rgba(242,165,107,.45);padding:7px 11px;border-radius:999px;background:rgba(43,24,48,.55)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(30px,6.2vw,50px);line-height:1.12;letter-spacing:-.01em;max-width:680px}
+h1 em{font-style:italic;color:#f2a56b}
+.lede{margin-top:16px;color:#e8d9e4;font-size:17px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{background:rgba(61,34,68,.88);border:1px solid rgba(242,165,107,.28);border-radius:12px;padding:11px 14px;font-size:13.5px;color:#cdb9cf}
+.chip b{display:block;color:#fff;font-size:16px}
+section{margin-top:36px}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--apricot);margin-bottom:8px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(22px,4.4vw,30px);letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:var(--mut);max-width:660px;margin-bottom:18px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:16px;margin-bottom:12px}
+.card.auto h3{color:var(--mut)}
+.card.desk{border-color:rgba(232,118,58,.5);box-shadow:0 6px 24px rgba(232,118,58,.10)}
+.card.desk h3{color:var(--apricot)}
+.card ul{list-style:none}
+.card li{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.card li:first-child{border-top:0}
+.card.auto li{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.tracker{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(43,24,48,.06)}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#fffaf4}
+.thead b{font-size:16px}
+.dummy{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);border:1px solid rgba(201,79,109,.4);padding:5px 9px;border-radius:999px}
+.row{display:grid;grid-template-columns:1.1fr 1.5fr 1.3fr auto;gap:12px;align-items:center;padding:15px 18px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.who b{display:block;font-size:15px}
+.who span{font-size:12.5px;color:var(--mut)}
+.what{font-size:14px}
+.act{font-size:13.5px;color:var(--mut)}
+.act b{color:var(--apricot);font-weight:700}
+.pill{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.p-rose{background:var(--rose-soft);color:var(--rose)}
+.p-apricot{background:var(--apricot-soft);color:var(--apricot)}
+.p-violet{background:var(--violet-soft);color:var(--violet)}
+.p-ok{background:var(--ok-soft);color:var(--ok)}
+@media(max-width:700px){.row{grid-template-columns:1fr auto;grid-template-areas:"who pill" "what what" "act act"}.who{grid-area:who}.pill{grid-area:pill}.what{grid-area:what}.act{grid-area:act}}
+.owner{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:640px){.owner{grid-template-columns:repeat(2,1fr)}.owner .stat:last-child{grid-column:span 2}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center}
+.stat b{display:block;font-size:30px;color:var(--plum2);line-height:1.1}
+.stat span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.phone{background:#ece5dd;border:1px solid var(--line);border-radius:26px;padding:16px;max-width:430px;margin:0 auto}
+.phead{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(43,24,48,.12);margin-bottom:14px}
+.ava{width:38px;height:38px;border-radius:50%;background:var(--plum2);display:flex;align-items:center;justify-content:center;font-weight:900;color:#f2a56b;font-size:13px}
+.phead small{display:block;color:var(--mut);font-size:12px}
+.bubble{background:#dcf8c6;color:#1d2b1a;border-radius:12px;border-top-right-radius:2px;padding:11px 13px;max-width:88%;margin:0 0 10px auto;font-size:14.5px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.bubble.reply{background:#fff;margin-left:0;margin-right:auto;border-radius:12px;border-top-left-radius:2px}
+.bubble small{display:block;text-align:right;color:#6b7c72;font-size:11px;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step .d{font-size:13px;font-weight:900;letter-spacing:.14em;color:var(--apricot);margin-bottom:8px}
+.step h3{font-size:17px;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--mut)}
+.cta{margin-top:38px;background:linear-gradient(150deg,#3d2244,#2b1830);color:#f7efe9;border-radius:20px;padding:32px 22px;text-align:center}
+.cta h2{margin-bottom:8px}
+.cta p{color:#cdb9cf;max-width:520px;margin:0 auto 20px}
+.btn{display:inline-block;background:var(--apricot);color:#fff;font-weight:900;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:16px}
+footer{margin-top:30px;text-align:center;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<img class="bg" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1600&auto=format&fit=crop" alt="">
+<div class="in">
+<div class="top"><div class="logo">Leaf <span>Dental Care</span><small>HYDERABAD</small></div><div class="tag">Enquiry Desk · Sample</div></div>
+<h1>Your auto reply answers. <em>Who follows up after the silence?</em></h1>
+<p class="lede">Sir/mam, appointment posts bring enquiries in. Bookings happen in the follow-up — the DM that went quiet, the treatment plan still pending, the cleaning recall nobody sent. This sample tracker shows that daily work.</p>
+<div class="chips">
+<div class="chip"><b>Day 2 + Day 5</b>Silent enquiries chased, not forgotten</div>
+<div class="chip"><b>Before they drift</b>Pending treatment plans followed up</div>
+<div class="chip"><b>1 list nightly</b>Contacted, replied, booked, showed, paid</div>
+</div>
+</div>
+</header>
+
+<section>
+<div class="kicker">The gap</div>
+<h2>Auto reply is reception. This is the enquiry desk.</h2>
+<p class="sub">Your WhatsApp auto reply stays exactly as it is, sir/mam. We sit beside it and work on the patients who stop replying after it.</p>
+<div class="vs">
+<div class="card auto"><h3>Auto reply already does</h3><ul>
+<li>Replies when a patient messages first</li>
+<li>Says thank you and asks how it can help</li>
+<li>Answers the first moment, instantly</li>
+<li>Works only inside that one chat</li>
+</ul></div>
+<div class="card desk"><h3>Enquiry desk adds</h3><ul>
+<li>Silent appointment enquiry followed up on Day 2 and Day 5</li>
+<li>Treatment plan given, not started — followed up before it goes cold</li>
+<li>Appointment no-show rescheduled the same day</li>
+<li>6-month cleaning recall sent on time, every time</li>
+<li>Review requested politely after a good visit</li>
+<li>One owner list every night — who actually came and paid</li>
+</ul></div>
+</div>
+</section>
+
+<section>
+<div class="kicker">Sample tracker</div>
+<h2>How one morning list looks</h2>
+<p class="sub">Every name below is a dummy name, sir/mam — only to show the shape. In the real desk this carries Leaf Dental Care's actual enquiries, pending plans and recall dates.</p>
+<div class="tracker">
+<div class="thead"><b>Today's follow-up list — Leaf Dental Care</b><span class="dummy">Dummy names · Sample</span></div>
+<div class="row"><div class="who"><b>Priya R.</b><span>Implant enquiry · DM</span></div><div class="what">Asked implant cost after an appointment post, no reply after auto reply</div><div class="act"><b>Day 2 follow-up</b> — one line + consultation invite</div><span class="pill p-apricot">Silent</span></div>
+<div class="row"><div class="who"><b>Anil K.</b><span>Braces enquiry</span></div><div class="what">Saw the estimate 5 days ago, never booked a visit</div><div class="act"><b>Day 5 follow-up</b> — morning or evening slot?</div><span class="pill p-rose">Going cold</span></div>
+<div class="row"><div class="who"><b>Sunitha M.</b><span>Treatment plan pending</span></div><div class="what">Root canal + crown plan given 4 days back, treatment not started</div><div class="act"><b>Plan follow-up</b> — doubts cleared, first sitting booked</div><span class="pill p-violet">Plan pending</span></div>
+<div class="row"><div class="who"><b>Vikram S.</b><span>Cleaning appointment</span></div><div class="what">Booked 11 AM cleaning today, did not show up</div><div class="act"><b>Same-day message</b> — reschedule to tomorrow?</div><span class="pill p-rose">No-show</span></div>
+<div class="row"><div class="who"><b>Harika D.</b><span>Second sitting due</span></div><div class="what">Root canal first sitting done, second sitting overdue by 6 days</div><div class="act"><b>Recall call</b> — pain check first, sitting fixed</div><span class="pill p-apricot">Overdue</span></div>
+<div class="row"><div class="who"><b>Ramesh T.</b><span>Cleaning recall</span></div><div class="what">Last cleaning 6 months ago, recall due this week</div><div class="act"><b>Recall reminder</b> — two slot options given</div><span class="pill p-violet">Recall</span></div>
+<div class="row"><div class="who"><b>Kavya N.</b><span>Visited yesterday</span></div><div class="what">Filling done, left happy, no review asked yet</div><div class="act"><b>Review request</b> — polite, with direct link</div><span class="pill p-ok">Review</span></div>
+</div>
+<p class="note">Sample data only. Nothing here is Leaf Dental Care patient data.</p>
+</section>
+
+<section>
+<div class="kicker">Daily owner list</div>
+<h2>Every night, one short report</h2>
+<p class="sub">No chasing the front desk for updates, sir/mam. The day closes with these five numbers and the names behind them.</p>
+<div class="owner">
+<div class="stat"><b>16</b><span>Contacted</span></div>
+<div class="stat"><b>6</b><span>Replied</span></div>
+<div class="stat"><b>4</b><span>Booked</span></div>
+<div class="stat"><b>3</b><span>Showed</span></div>
+<div class="stat"><b>2</b><span>Paid</span></div>
+</div>
+<p class="note">Illustrative sample numbers, to show the format.</p>
+</section>
+
+<section>
+<div class="kicker">How it sounds</div>
+<h2>Polite, in Leaf Dental Care's name</h2>
+<p class="sub">Care first, never a sales push. Message wording is shown to you for approval before anything goes to patients.</p>
+<div class="phone">
+<div class="phead"><div class="ava">LD</div><div><b>Leaf Dental Care</b><small>online</small></div></div>
+<div class="bubble">Hello mam, this is Leaf Dental Care. You had asked about an implant consultation two days back. Shall I book a visit for you tomorrow morning or evening?<small>10:04 AM ✓✓</small></div>
+<div class="bubble reply">Evening 6 is fine. How long will it take?<small>10:21 AM</small></div>
+<div class="bubble">Done mam, tomorrow 6 PM is booked for you. The consultation takes about 20 minutes. We will be expecting you.<small>10:23 AM ✓✓</small></div>
+</div>
+</section>
+
+<section>
+<div class="kicker">Start small</div>
+<h2>A 14-day pilot, judged on numbers</h2>
+<div class="steps">
+<div class="step"><div class="d">DAYS 1–2</div><h3>Your list</h3><p>Recent enquiries, treatment plans given but not started, and patients due for cleaning recall. Excel or register photos are enough.</p></div>
+<div class="step"><div class="d">DAYS 3–12</div><h3>Daily desk</h3><p>Morning list, follow-ups through the day, same-day no-show chase, plan and recall reminders, night report to you.</p></div>
+<div class="step"><div class="d">DAYS 13–14</div><h3>The report</h3><p>Enquiries handled, appointments booked and shown, treatments started, recalls completed. You decide with numbers, not promises.</p></div>
+</div>
+</section>
+
+<div class="cta">
+<h2>Sir/mam, shall we make the first list with your real numbers?</h2>
+<p>Free sample list first — judge it with your own enquiry and recall counts, then decide.</p>
+<a class="btn" href="https://wa.me/916305164517?text=Hello%20Rohith%2C%20saw%20the%20Leaf%20Dental%20Care%20sample%20tracker.%20Please%20explain%20the%20next%20step.">Reply on WhatsApp</a>
+</div>
+
+<footer>SA Technologies, Hyderabad · Sample prepared for Leaf Dental Care · All names and numbers shown are dummy sample data</footer>
+</div>
+</body>
+</html>
