@@ -8,41 +8,28 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#171310;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .stage{position:fixed;inset:0}
-.meera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
- animation:breathe 7s ease-in-out infinite;transform-origin:center 38%}
+.meera,.talkvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.meera,.talkvid{transform-origin:center 68%;will-change:transform}
 @keyframes breathe{0%,100%{transform:scale(1.015)}50%{transform:scale(1.035)}}
-.speaking .meera{animation:breathe 3.6s ease-in-out infinite}
-.light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
- background:radial-gradient(ellipse at 18% 12%,rgba(255,236,190,.95),transparent 55%);
- animation:light 11s ease-in-out infinite}
-@keyframes light{0%,100%{opacity:.45}50%{opacity:.85}}
-.shade{position:absolute;left:0;right:0;bottom:0;height:46%;
- background:linear-gradient(transparent,rgba(10,8,6,.88))}
-.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;
- padding:calc(14px + env(safe-area-inset-top)) 16px 0}
-.name{background:rgba(16,12,9,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);
- border-radius:16px;padding:9px 13px}
-.name b{font-size:17px;letter-spacing:.02em}
-.name span{display:block;font-size:12px;opacity:.85;margin-top:2px}
-.clock{background:rgba(16,12,9,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);
- border-radius:999px;padding:8px 13px;font-weight:700;font-size:14px}
-.self{position:absolute;right:14px;top:104px;width:76px;height:100px;border-radius:14px;overflow:hidden;
- background:linear-gradient(#2c3e46,#18262c);border:2px solid rgba(255,255,255,.65);
- display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:800;cursor:pointer}
+.talkvid{display:none}
+.talking .talkvid{display:block}
+.talking .meera{display:none}
+.shade{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(10,8,6,.88))}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
+.name{background:rgba(16,12,9,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:9px 13px}
+.name b{font-size:17px}.name span{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.clock{background:rgba(16,12,9,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 13px;font-weight:700;font-size:14px}
+.self{position:absolute;right:14px;top:104px;width:76px;height:100px;border-radius:14px;overflow:hidden;background:linear-gradient(#2c3e46,#18262c);border:2px solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:800;cursor:pointer}
 .self video{width:100%;height:100%;object-fit:cover;display:none}
 .bottom{position:absolute;left:0;right:0;bottom:0;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
-.caption{background:rgba(12,9,7,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);
- border-radius:18px;padding:14px 16px;font-size:17px;line-height:1.5;min-height:78px}
+.caption{background:rgba(12,9,7,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 16px;font-size:17px;line-height:1.5;min-height:78px}
 .caption .who{font-size:12px;font-weight:800;letter-spacing:.12em;color:#f2c879;margin-bottom:5px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.35);background:rgba(20,15,11,.62);color:#fff;
- border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
+.chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.35);background:rgba(20,15,11,.62);color:#fff;border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
 .row{display:flex;gap:8px}
-.row input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.94);
- color:#201711;border-radius:999px;padding:14px 17px;font-size:16px;outline:none}
-.btn{border:0;border-radius:999px;padding:0 18px;font-size:15px;font-weight:800;cursor:pointer;
- background:#f2c879;color:#33200a;min-height:50px}
+.row input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.94);color:#201711;border-radius:999px;padding:14px 17px;font-size:16px;outline:none}
+.btn{border:0;border-radius:999px;padding:0 18px;font-size:15px;font-weight:800;cursor:pointer;background:#f2c879;color:#33200a;min-height:50px}
 .mic{background:rgba(20,15,11,.72);color:#fff;border:1px solid rgba(255,255,255,.35);padding:0 15px}
 .mic.live{background:#b3382e}
 .hint{font-size:12px;opacity:.78;text-align:center;padding-top:9px}
@@ -51,54 +38,88 @@ html,body{height:100%;overflow:hidden;background:#171310;font-family:system-ui,-
 <body>
 <div class="stage" id="stage">
   <img class="meera" src="meera.jpg" alt="Meera garu, mana illu living room lo">
-  <div class="light"></div><div class="shade"></div>
+  <video class="talkvid" id="talkvid" src="meera-talking.mp4" playsinline preload="auto"></video>
+  <div class="shade"></div>
   <div class="top">
     <div class="name"><b>Meera garu</b><span>Amma · Mana Illu, living room</span></div>
     <div class="clock" id="clock">--:--</div>
   </div>
-  <div class="self" id="self" title="Nee camera on chey"><span id="selfLabel">ROHITH<br>tap chey</span><video id="selfVideo" autoplay playsinline muted></video></div>
+  <div class="self" id="self"><span id="selfLabel">ROHITH<br>tap chey</span><video id="selfVideo" autoplay playsinline muted></video></div>
   <div class="bottom">
-    <div class="caption"><div class="who">MEERA GARU</div><div id="caption">Rohith, vachava nanna. Kurchoni chai tagu mundu, tarwata matladukundam.</div></div>
+    <div class="caption"><div class="who">MEERA GARU</div><div id="caption">Rohith, vachava nanna. Screen tap chey, nenu matladutha.</div></div>
     <div class="chips" id="chips"></div>
     <div class="row">
       <button class="btn mic" id="mic" aria-label="Voice tho matladu">🎙</button>
       <input id="msg" placeholder="Meera garitho matladu..." autocomplete="off">
       <button class="btn" id="send">Matladu</button>
     </div>
-    <div class="hint" id="hint">Modati sari screen tap chesthe aame matladuthundi</div>
+    <div class="hint" id="hint">Screen tap chesthe Meera garu lip-sync tho matladutharu</div>
   </div>
 </div>
 <script>
 const LINES={
  greeting:{audio:'audio/greeting.mp3',caption:'Rohith, vachava nanna. Mundu kurcho, chai tagu. Tarwata nee pani ento cheppu, nenu vintanu.'},
- story:{audio:'audio/story.mp3',caption:'Katha bagundalante modati nimisham lone manasu pattukovali nanna. Copy kaadu, mana kathe rayali. Ananya rasindi nenu chadivi chepthanu.'},
- money:{audio:'audio/money.mp3',caption:'Dabbu vishayam lo thondara vaddu nanna. Entha vastundi, entha pothundi, lekka clear ga unte ne decision. Nanna garitho kalisi chuddam.'},
- tired:{audio:'audio/tired.mp3',caption:'Alasipoyava nanna. Pani eppudu untundi, nuvvu okkadive. Konchem tini, kasepu paduko. Lechaaka malli chuddam.'},
- family:{audio:'audio/family.mp3',caption:'Mana intlo andaru valla panilo unnaru nanna. Chai velaki andaram kalustam. Nuvvu vasthe illu nindinattu untundi.'},
- decision:{audio:'audio/decision.mp3',caption:'Decision teesukune mundu okkasari aagu nanna. Idhi nijamga manaki manchida, leka thondaralo anipistunda. Tappaithe nenu aapesthanu, adhi na pani.'},
- food:{audio:'audio/food.mp3',caption:'Tinnava nanna. Mundu tinu, tarwate pani. Aakalitho alochana sarigga radu.'},
- general:{audio:'audio/general.mp3',caption:'Cheppu nanna, nenu vintunnanu. Manasulo unnadi dachakunda cheppu, kalisi alochiddam.'}
+ story:{audio:'audio/story.mp3',caption:'Katha bagundalante modati nimisham lone manasu pattukovali nanna. Copy kaadu, mana kathe rayali.'},
+ money:{audio:'audio/money.mp3',caption:'Dabbu vishayam lo thondara vaddu nanna. Lekka clear ga unte ne decision.'},
+ tired:{audio:'audio/tired.mp3',caption:'Alasipoyava nanna. Konchem tini, kasepu paduko. Lechaaka malli chuddam.'},
+ family:{audio:'audio/family.mp3',caption:'Mana intlo andaru valla panilo unnaru nanna. Chai velaki andaram kalustam.'},
+ decision:{audio:'audio/decision.mp3',caption:'Decision teesukune mundu okkasari aagu nanna. Tappaithe nenu aapesthanu, adhi na pani.'},
+ food:{audio:'audio/food.mp3',caption:'Tinnava nanna. Mundu tinu, tarwate pani.'},
+ general:{audio:'audio/general.mp3',caption:'Cheppu nanna, nenu vintunnanu. Kalisi alochiddam.'},
+ v_roopa:{audio:'voice-variants/greeting-sarvam-roopa.mp3',caption:'Voice 1 · Roopa, slow pace. Bagunda nanna?'},
+ v_shruti:{audio:'voice-variants/greeting-sarvam-shruti.mp3',caption:'Voice 2 · Shruti, slow pace. Bagunda nanna?'},
+ v_kavitha:{audio:'voice-variants/greeting-sarvam-kavitha-slow.mp3',caption:'Voice 3 · Kavitha, inka slow. Bagunda nanna?'}
 };
 const RULES=[
- ['story',['story','katha','youtube','video','cinema','film','script','కథ','వీడియో']],
- ['money',['money','dabbu','cash','salary','kharchu','budget','డబ్బు']],
- ['tired',['tired','alasata','nidra','sleep','rest','అలసి','నిద్ర']],
- ['family',['family','illu','amma','nanna','akka','anna','intlo','ఇల్లు','కుటుంబ']],
- ['decision',['decision','nirnayam','cheyala','vadha','ok na','judge','నిర్ణయ']],
- ['food',['food','tindi','tinnava','aakali','chai','తిన్నా','ఆకలి']]
+ ['story',['story','katha','youtube','video','cinema','film','script']],
+ ['money',['money','dabbu','cash','salary','kharchu','budget']],
+ ['tired',['tired','alasata','nidra','sleep','rest']],
+ ['family',['family','illu','amma','nanna','akka','anna','intlo']],
+ ['decision',['decision','nirnayam','cheyala','judge']],
+ ['food',['food','tindi','tinnava','aakali','chai']]
 ];
 const stage=document.getElementById('stage'),caption=document.getElementById('caption'),
-msg=document.getElementById('msg'),hint=document.getElementById('hint');
+msg=document.getElementById('msg'),hint=document.getElementById('hint'),talkvid=document.getElementById('talkvid');
 let audio=null,greeted=false;
+// Lightweight body-life layer: phone-side only, ~no server compute/memory.
+// Idle breathing + shoulder sway; while speaking, audio amplitude gently
+// drives sway so body moves with her voice. Subtle on purpose (no wobble).
+const meeraImg=document.querySelector('.meera');
+let actx=null,analyser=null,ampSmooth=0;const wired=new WeakSet();
+function wireAudio(el){try{
+ if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();
+  analyser=actx.createAnalyser();analyser.fftSize=256;analyser.connect(actx.destination);}
+ if(actx.state==='suspended')actx.resume();
+ if(!wired.has(el)){actx.createMediaElementSource(el).connect(analyser);wired.add(el);}
+}catch(e){}}
+const freq=new Uint8Array(128);
+function bodyLife(t){
+ let amp=0;
+ if(analyser){analyser.getByteFrequencyData(freq);
+  let sum=0;for(let i=2;i<40;i++)sum+=freq[i];amp=Math.min(1,sum/38/110);}
+ ampSmooth+=(amp-ampSmooth)*0.06;
+ const sec=t/1000, breathe=Math.sin(sec*0.9), sway=Math.sin(sec*0.45);
+ const talk=Math.sin(sec*2.2)*ampSmooth;
+ const x=(sway*2.2+talk*2.6).toFixed(2), y=(breathe*2.4-ampSmooth*2).toFixed(2);
+ const r=(sway*0.22+talk*0.28).toFixed(3), sc=(1.025+breathe*0.006+ampSmooth*0.008).toFixed(4);
+ const tr=`translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`;
+ meeraImg.style.transform=tr;talkvid.style.transform=tr;
+ requestAnimationFrame(bodyLife);
+}
+requestAnimationFrame(bodyLife);
+
+function stopAll(){if(audio){audio.pause();audio.currentTime=0;}talkvid.pause();stage.classList.remove('talking');}
 function speak(key){
- const line=LINES[key]||LINES.general;
- caption.textContent=line.caption;
- if(audio){audio.pause();audio.currentTime=0;}
- audio=new Audio(line.audio);
- stage.classList.add('speaking');
- audio.onended=()=>stage.classList.remove('speaking');
+ const line=LINES[key]||LINES.general;caption.textContent=line.caption;stopAll();
+ audio=new Audio(line.audio);wireAudio(audio);
  audio.play().then(()=>{hint.textContent='Aame vintundi... matladu nanna';})
-  .catch(()=>{stage.classList.remove('speaking');hint.textContent='Voice kosam screen tap chey';});
+  .catch(()=>{hint.textContent='Voice kosam screen tap chey';});
+}
+function greet(){
+ caption.textContent=LINES.greeting.caption;stopAll();stage.classList.add('talking');
+ talkvid.currentTime=0;wireAudio(talkvid);
+ talkvid.play().catch(()=>speak('greeting'));
+ talkvid.onended=()=>{stage.classList.remove('talking');hint.textContent='Voice variants kinda unnayi, vini okati pick chey nanna';};
 }
 function reply(text){
  const t=(text||'').toLowerCase();
@@ -107,31 +128,28 @@ function reply(text){
 }
 document.getElementById('send').onclick=()=>{const t=msg.value.trim();if(!t)return;msg.value='';greeted=true;reply(t);};
 msg.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('send').click();});
-const CHIPS=[['Katha gurinchi','story'],['Dabbu tension','money'],['Alasipoya amma','tired'],
- ['Intlo andaru ela unnaru','family'],['Decision teesukovala','decision'],['Tindi ayindi','food']];
+const CHIPS=[['Malli matladu amma','__greet'],['Voice 1 Roopa','v_roopa'],['Voice 2 Shruti','v_shruti'],
+ ['Voice 3 Kavitha slow','v_kavitha'],['Katha gurinchi','story'],['Dabbu tension','money'],
+ ['Alasipoya amma','tired'],['Decision teesukovala','decision']];
 const chips=document.getElementById('chips');
 CHIPS.forEach(([label,key])=>{const b=document.createElement('button');b.className='chip';b.textContent=label;
- b.onclick=()=>{greeted=true;speak(key);};chips.appendChild(b);});
+ b.onclick=()=>{greeted=true;key==='__greet'?greet():speak(key);};chips.appendChild(b);});
 stage.addEventListener('pointerdown',e=>{
- if(greeted||e.target.closest('button,input,.self'))return;greeted=true;speak('greeting');
+ if(greeted||e.target.closest('button,input,.self'))return;greeted=true;greet();
 });
 function tick(){document.getElementById('clock').textContent=
  new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});}
 tick();setInterval(tick,1000);
-// Voice input, graceful fallback
 const mic=document.getElementById('mic');
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){mic.title='Ee browser lo voice input ledu, type chey';}
 mic.onclick=()=>{
  if(!SR){hint.textContent='Ee browser lo voice input ledu nanna, type chesi matladu';msg.focus();return;}
  const rec=new SR();rec.lang='te-IN';rec.interimResults=false;
  mic.classList.add('live');hint.textContent='Vintunnanu... matladu';
  rec.onresult=e=>{const t=e.results[0][0].transcript;msg.value=t;greeted=true;reply(t);};
  rec.onerror=()=>{hint.textContent='Voice ardham kaaledu, type chey nanna';};
- rec.onend=()=>mic.classList.remove('live');
- rec.start();
+ rec.onend=()=>mic.classList.remove('live');rec.start();
 };
-// Rohith self-view, only when he taps
 document.getElementById('self').onclick=async()=>{
  try{
   const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
