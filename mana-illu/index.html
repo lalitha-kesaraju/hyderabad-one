@@ -100,8 +100,8 @@ function bodyLife(t){
  ampSmooth+=(amp-ampSmooth)*0.06;
  const sec=t/1000, breathe=Math.sin(sec*0.9), sway=Math.sin(sec*0.45);
  const talk=Math.sin(sec*2.2)*ampSmooth;
- const x=(sway*2.2+talk*2.6).toFixed(2), y=(breathe*2.4-ampSmooth*2).toFixed(2);
- const r=(sway*0.22+talk*0.28).toFixed(3), sc=(1.025+breathe*0.006+ampSmooth*0.008).toFixed(4);
+ const x=(sway*3.4+talk*4.0).toFixed(2), y=(breathe*3.6-ampSmooth*3.0).toFixed(2);
+ const r=(sway*0.34+talk*0.42).toFixed(3), sc=(1.025+breathe*0.006+ampSmooth*0.008).toFixed(4);
  const tr=`translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`;
  meeraImg.style.transform=tr;talkvid.style.transform=tr;
  requestAnimationFrame(bodyLife);
