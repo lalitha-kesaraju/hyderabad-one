@@ -138,6 +138,29 @@ footer{text-align:center;color:#9a9aa0;font-size:12.5px;padding:26px 0 40px}
 .langbar button{border:0;background:transparent;color:#fff;font-weight:800;font-size:13px;padding:8px 14px;border-radius:24px;cursor:pointer;font-family:Inter,sans-serif}
 .langbar button.on{background:#e01e26;color:#fff}
 @media(max-width:560px){.langbar{top:auto;bottom:14px;right:50%;transform:translateX(50%)}.prep{display:none}}
+
+.heroctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hbtn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:800;text-decoration:none;font-size:15px}
+.hbtn.wa{background:#25d366;color:#07271a}.hbtn.ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;margin-top:28px;box-shadow:0 16px 44px rgba(20,20,20,.07)}
+.panel.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel h3{font-size:24px;font-weight:900;font-style:italic;text-transform:uppercase}
+.panel .psub{color:var(--mut);font-size:15px;margin:8px 0 20px}.panel.dark .psub{color:#c9c9cd}
+.fgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+.fgrid label{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--mut);display:block}
+.fgrid input,.fgrid select{width:100%;margin-top:7px;padding:14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:Inter,sans-serif;background:#fbf9f6;color:var(--ink)}
+.wabtn{margin-top:18px;width:100%;background:#25d366;color:#07271a;border:0;padding:16px;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;font-family:Inter,sans-serif}
+.pinrow{display:flex;gap:12px;flex-wrap:wrap}.pinrow input{flex:1;min-width:160px;padding:14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:18px;letter-spacing:6px;text-align:center}
+.pinrow button{background:var(--red);color:#fff;border:0;padding:14px 30px;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}@media(max-width:700px){.counts{grid-template-columns:1fr 1fr}}
+.count{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px}
+.count b{font-family:Archivo;font-size:32px;font-style:italic;display:block}.count span{font-size:12px;color:#c9c9cd;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.drow{display:grid;grid-template-columns:1.2fr .8fr 1.4fr 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);align-items:center;font-size:14px}
+@media(max-width:760px){.drow{grid-template-columns:1fr auto}}
+.drow select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:#222;color:#fff}
+.drow a{color:#25d366;font-weight:800;text-decoration:none;white-space:nowrap}
+.row{cursor:pointer}
+.saved{font-size:13px;color:#128c4a;font-weight:700;margin-top:10px;display:none}
 </style></head><body><div class="langbar"><button data-lang="en" class="on">English</button><button data-lang="te">తెలుగు</button><button data-lang="hi">हिंदी</button></div>
 
 <div class="hero"><div class="bg"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1800&auto=format&fit=crop" alt="Training floor"></div>
@@ -149,7 +172,7 @@ footer{text-align:center;color:#9a9aa0;font-size:12.5px;padding:26px 0 40px}
 <div class="chip"><b>1 list<i>.</i></b>Every enquiry, trial &amp; expiry, every morning</div>
 <div class="chip"><b>Same day<i>.</i></b>Trial no-shows chased before they go cold</div>
 <div class="chip"><b>14 days<i>.</i></b>Pilot first. Report after. Then you judge</div>
-</div>
+</div><div class="heroctas"><a class="hbtn wa" href="#enquiry" data-i18n="enquiryBtn">Enquiry — WhatsApp</a><a class="hbtn ghost" href="#dashboard" data-i18n="dashBtn">Dashboard Login</a></div>
 </div></div>
 
 <div class="marq"><div class="track" id="mq"></div></div>
@@ -236,6 +259,39 @@ footer{text-align:center;color:#9a9aa0;font-size:12.5px;padding:26px 0 40px}
 <li>Approving message wording before we send</li></ul></div>
 </div></section>
 
+
+<section class="reveal" id="enquiry"><div class="kick" data-i18n="enqKick">Enquiry</div>
+<h2 data-i18n="enqH">Ask. It opens WhatsApp.</h2>
+<p class="sub" data-i18n="enqSub">Fill this small form. On submit, WhatsApp opens with your details ready to send — and the enquiry is saved into the sample dashboard list below.</p>
+<div class="panel"><h3 data-i18n="enqFormH">ARC FIT Enquiry</h3><p class="psub" data-i18n="enqFormSub">Name, phone and goal. That is all the desk needs to follow up.</p>
+<form id="enqForm"><div class="fgrid">
+<div><label data-i18n="fName">Name</label><input id="enqName" required data-ph="phName" placeholder="Your name"></div>
+<div><label data-i18n="fPhone">Phone</label><input id="enqPhone" required inputmode="tel" placeholder="98XXXXXXXX"></div>
+<div><label data-i18n="fGoal">Goal</label><select id="enqGoal"><option>Weight loss</option><option>Muscle building</option><option>General fitness</option><option>Personal training</option><option>Renewal</option></select></div>
+</div><button class="wabtn" type="submit" data-i18n="enqSubmit">Send Enquiry on WhatsApp</button>
+<div class="saved" id="enqSaved" data-i18n="enqSaved">Saved to dashboard list. WhatsApp opened — just press send there.</div></form></div></section>
+
+<section class="reveal" id="dashboard"><div class="kick" data-i18n="dashKick">Dashboard</div>
+<h2 data-i18n="dashH">Owner dashboard login <span class="tag">SAMPLE</span></h2>
+<p class="sub" data-i18n="dashSub">This is how the owner/manager sees the desk: counts, today's list, follow-up status. Demo PIN is shown here for the sample — real login is private.</p>
+<div class="panel dark"><h3 data-i18n="dashLoginH">Dashboard Login</h3><p class="psub"><span data-i18n="dashPinNote">Demo PIN:</span> <b>1234</b></p>
+<div class="pinrow" id="pinRow"><input id="pinInput" inputmode="numeric" maxlength="4" placeholder="••••"><button id="pinBtn" data-i18n="loginBtn">Login</button></div>
+<div id="dashBody" style="display:none">
+<div class="counts">
+<div class="count"><b id="cEnq">0</b><span data-i18n="cEnq">Enquiries</span></div>
+<div class="count"><b id="cTrial">0</b><span data-i18n="cTrial">Trials</span></div>
+<div class="count"><b id="cExp">0</b><span data-i18n="cExp">Expiries</span></div>
+<div class="count"><b id="cLap">0</b><span data-i18n="cLap">Lapsed</span></div>
+</div>
+<div id="dashRows"></div>
+<h3 style="margin-top:26px" data-i18n="addH">Add Enquiry</h3>
+<form id="addForm"><div class="fgrid" style="margin-top:14px">
+<div><label data-i18n="fName">Name</label><input id="addName" required></div>
+<div><label data-i18n="fPhone">Phone</label><input id="addPhone" required inputmode="tel"></div>
+<div><label data-i18n="fGoal">Goal</label><select id="addGoal"><option>Weight loss</option><option>Muscle building</option><option>General fitness</option><option>Personal training</option><option>Renewal</option></select></div>
+</div><button class="wabtn" type="submit" data-i18n="addBtn">Add + Open WhatsApp</button></form>
+</div></div></section>
+
 <div class="cta reveal"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1600&auto=format&fit=crop" alt="Gym floor">
 <div class="in"><div class="kick" style="color:#ff8a80">Next step</div>
 <h2>Want this list with<br>your real numbers?</h2>
@@ -278,5 +334,31 @@ orig.forEach(function(p){var t=p[1].trim();if(lang==='en'||!I18N[lang][t]&&I18N[
 if(lang==='en')p[0].nodeValue=p[1];else if(t in I18N[lang])p[0].nodeValue=p[1].replace(t,I18N[lang][t]);});
 var titles={en:'ARC FIT Uppal — The Members You Almost Lost',te:'ARC FIT ఉప్పల్ — మీరు దాదాపు పోగొట్టుకున్న సభ్యులు',hi:'ARC FIT उप्पल — वे सदस्य जिन्हें आपने लगभग खो दिया'};document.title=titles[lang];}
 document.querySelectorAll('.langbar button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+
+var WA="916305164517";
+var NEW={en:{enquiryBtn:"Enquiry — WhatsApp",dashBtn:"Dashboard Login",enqKick:"Enquiry",enqH:"Ask. It opens WhatsApp.",enqSub:"Fill this small form. On submit, WhatsApp opens with your details ready to send — and the enquiry is saved into the sample dashboard list below.",enqFormH:"ARC FIT Enquiry",enqFormSub:"Name, phone and goal. That is all the desk needs to follow up.",fName:"Name",fPhone:"Phone",fGoal:"Goal",phName:"Your name",enqSubmit:"Send Enquiry on WhatsApp",enqSaved:"Saved to dashboard list. WhatsApp opened — just press send there.",dashKick:"Dashboard",dashSub:"This is how the owner/manager sees the desk: counts, today's list, follow-up status. Demo PIN is shown here for the sample — real login is private.",dashLoginH:"Dashboard Login",dashPinNote:"Demo PIN:",loginBtn:"Login",cEnq:"Enquiries",cTrial:"Trials",cExp:"Expiries",cLap:"Lapsed",addH:"Add Enquiry",addBtn:"Add + Open WhatsApp"},
+te:{enquiryBtn:"ఎంక్వయిరీ — వాట్సాప్",dashBtn:"డ్యాష్‌బోర్డ్ లాగిన్",enqKick:"ఎంక్వయిరీ",enqH:"అడగండి. వాట్సాప్ తెరుస్తుంది.",enqSub:"ఈ చిన్న ఫారం నింపండి. సబ్మిట్ చేస్తే మీ వివరాలతో వాట్సాప్ తెరుస్తుంది — ఎంక్వయిరీ కింద నమూనా డ్యాష్‌బోర్డ్ జాబితాలో సేవ్ అవుతుంది.",enqFormH:"ARC FIT ఎంక్వయిరీ",enqFormSub:"పేరు, ఫోన్, లక్ష్యం. ఫాలోఅప్‌కు డెస్క్‌కు ఇదే చాలు.",fName:"పేరు",fPhone:"ఫోన్",fGoal:"లక్ష్యం",phName:"మీ పేరు",enqSubmit:"వాట్సాప్‌లో ఎంక్వయిరీ పంపండి",enqSaved:"డ్యాష్‌బోర్డ్ జాబితాలో సేవ్ అయింది. వాట్సాప్ తెరిచింది — అక్కడ సెండ్ నొక్కండి.",dashKick:"డ్యాష్‌బోర్డ్",dashSub:"యజమాని/మేనేజర్ డెస్క్‌ను ఇలా చూస్తారు: సంఖ్యలు, ఈరోజు జాబితా, ఫాలోఅప్ స్థితి. నమూనా కోసం డెమో PIN ఇక్కడే ఉంది — నిజ లాగిన్ ప్రైవేట్.",dashLoginH:"డ్యాష్‌బోర్డ్ లాగిన్",dashPinNote:"డెమో PIN:",loginBtn:"లాగిన్",cEnq:"ఎంక్వయిరీలు",cTrial:"ట్రయల్స్",cExp:"ఎక్స్‌పైరీలు",cLap:"దూరమైనవారు",addH:"ఎంక్వయిరీ చేర్చండి",addBtn:"చేర్చి వాట్సాప్ తెరవండి"},
+hi:{enquiryBtn:"पूछताछ — WhatsApp",dashBtn:"डैशबोर्ड लॉगिन",enqKick:"पूछताछ",enqH:"पूछें। WhatsApp खुलेगा।",enqSub:"यह छोटा फॉर्म भरें। सबमिट पर आपके विवरण के साथ WhatsApp खुलेगा — और पूछताछ नीचे नमूना डैशबोर्ड सूची में सेव होगी।",enqFormH:"ARC FIT पूछताछ",enqFormSub:"नाम, फोन और लक्ष्य। फॉलोअप के लिए डेस्क को इतना ही चाहिए।",fName:"नाम",fPhone:"फोन",fGoal:"लक्ष्य",phName:"आपका नाम",enqSubmit:"WhatsApp पर पूछताछ भेजें",enqSaved:"डैशबोर्ड सूची में सेव हुआ। WhatsApp खुला — वहाँ सेंड दबाएँ।",dashKick:"डैशबोर्ड",dashSub:"मालिक/मैनेजर डेस्क ऐसे देखते हैं: संख्याएँ, आज की सूची, फॉलोअप स्थिति। नमूने के लिए डेमो PIN यहीं है — असली लॉगिन निजी है।",dashLoginH:"डैशबोर्ड लॉगिन",dashPinNote:"डेमो PIN:",loginBtn:"लॉगिन",cEnq:"पूछताछ",cTrial:"ट्रायल",cExp:"एक्सपायरी",cLap:"दूर हुए",addH:"पूछताछ जोड़ें",addBtn:"जोड़ें + WhatsApp खोलें"}};
+function applyNew(lang){document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;if(NEW[lang]&&NEW[lang][k])el.textContent=NEW[lang][k]});document.querySelectorAll('[data-ph]').forEach(function(el){var k=el.dataset.ph;if(NEW[lang]&&NEW[lang][k])el.placeholder=NEW[lang][k]})}
+var _setLang=setLang;setLang=function(l){_setLang(l);applyNew(l)};
+document.querySelectorAll('.langbar button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+function savedEnq(){try{return JSON.parse(localStorage.getItem('arcfit_enquiries')||'[]')}catch(e){return[]}}
+function saveEnq(e){var a=savedEnq();a.unshift(e);localStorage.setItem('arcfit_enquiries',JSON.stringify(a));renderDash()}
+function waOpen(text){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank')}
+document.getElementById('enqForm').onsubmit=function(ev){ev.preventDefault();var n=enqName.value.trim(),ph=enqPhone.value.trim(),g=enqGoal.value;saveEnq({name:n,phone:ph,goal:g,type:'Enquiry',status:'New'});enqSaved.style.display='block';waOpen('Hello sir/mam, I am '+n+'. I have an enquiry for ARC FIT Uppal. My goal: '+g+'. My phone: '+ph+'. Please share trial details.')};
+document.getElementById('addForm').onsubmit=function(ev){ev.preventDefault();var n=addName.value.trim(),ph=addPhone.value.trim(),g=addGoal.value;saveEnq({name:n,phone:ph,goal:g,type:'Enquiry',status:'New'});waOpen('Hello sir/mam, new ARC FIT enquiry from dashboard. Name: '+n+', Phone: '+ph+', Goal: '+g+'. Please follow up today.')};
+document.querySelectorAll('#rows .row').forEach(function(r,i){r.title='Click — WhatsApp';r.onclick=function(){waOpen('Hello Rohith, about this ARC FIT sample follow-up: '+data[i][0]+' — '+data[i][4]+' Next step: '+data[i][5])}});
+function renderDash(){
+ var extra=savedEnq().map(function(e){return{name:e.name,sub:e.phone+' · '+e.goal,type:'Enquiry',what:'New enquiry from page form',status:e.status||'New'}});
+ var base=data.map(function(r){return{name:'SAMPLE — '+r[0],sub:r[1],type:r[3],what:r[4],status:'Pending'}});
+ var all=extra.concat(base);
+ cEnq.textContent=all.filter(function(x){return x.type==='Enquiry'}).length;
+ cTrial.textContent=all.filter(function(x){return x.type==='Trial'}).length;
+ cExp.textContent=all.filter(function(x){return x.type==='Expiry'}).length;
+ cLap.textContent=all.filter(function(x){return x.type==='Lapsed'}).length;
+ dashRows.innerHTML=all.map(function(x,i){return '<div class="drow"><div><b>'+x.name+'</b><br><small style="color:#9a9aa0">'+x.sub+'</small></div><div><span class="pill e">'+x.type+'</span></div><div>'+x.what+'</div><select data-i="'+i+'"><option'+(x.status==='New'?' selected':'')+'>New</option><option'+(x.status==='Pending'?' selected':'')+'>Pending</option><option>Contacted</option><option>Booked</option><option>Renewed</option></select><a target="_blank" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hello Rohith, ARC FIT dashboard follow-up: '+x.name+' — '+x.what)+'">WhatsApp</a></div>'}).join('');
+}
+pinBtn.onclick=function(){if(pinInput.value==='1234'){dashBody.style.display='block';pinRow.style.display='none';renderDash()}else{pinInput.value='';pinInput.placeholder='Wrong PIN'}};
+renderDash();
 </script>
 </body></html>
