@@ -26,7 +26,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,246,233,.94);backdro
 .logo{width:44px;height:44px;border-radius:13px;background:var(--tomato);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:22px;box-shadow:var(--shadow);flex:none}
 .brand{flex:1;min-width:0}.brand h1{font-family:Fraunces,serif;font-size:16.5px;margin:0;line-height:1.12}
 .brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
-.sample-tag{background:var(--turmeric);color:#3A2400;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;vertical-align:2px;margin-left:6px;letter-spacing:.04em}
+.sample-tag{white-space:nowrap;background:var(--turmeric);color:#3A2400;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;vertical-align:2px;margin-left:6px;letter-spacing:.04em}
 .toggle{margin-left:auto;display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px;flex:none}
 .toggle button{padding:7px 11px;border-radius:99px;font-weight:700;font-size:13px;background:transparent;color:var(--muted)}
 .toggle button.on{background:var(--ink);color:#fff}
@@ -546,8 +546,8 @@ function buildWalk(){
     scene.fog=new THREE.Fog(0xFFF1DC,18,42);
     var camera=new THREE.PerspectiveCamera(68,window.innerWidth/window.innerHeight,0.1,100);
     camera.position.set(0,1.65,walkState.z);
-    scene.add(new THREE.AmbientLight(0xffffff,0.85));
-    var sun=new THREE.DirectionalLight(0xffffff,0.55);sun.position.set(4,8,6);scene.add(sun);
+    scene.add(new THREE.AmbientLight(0xffffff,0.62));
+    var sun=new THREE.DirectionalLight(0xffffff,0.35);sun.position.set(4,8,6);scene.add(sun);
     /* floor with tiles */
     var fc=document.createElement('canvas');fc.width=fc.height=256;var fx=fc.getContext('2d');
     fx.fillStyle='#E7CCA3';fx.fillRect(0,0,256,256);fx.fillStyle='#D9B983';fx.fillRect(0,0,128,128);fx.fillRect(128,128,128,128);
@@ -590,7 +590,7 @@ function buildWalk(){
               new THREE.MeshLambertMaterial({map:tex}),new THREE.MeshLambertMaterial({color:p.color})];
             var box=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.58,0.16),mats);
             box.position.set(x-side*0.34,0.79+lvl*0.72,zc+dz+(slot?0.32:-0.32));
-            box.rotation.y=(side>0?-Math.PI/2:Math.PI/2)-side*0.38;
+            box.rotation.y=(side>0?-Math.PI/2:Math.PI/2)+side*0.42;
             box.userData.productId=id;
             scene.add(box);walkState.pickables.push(box);
           });
