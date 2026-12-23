@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Annapurna Fresh Mart — Habsiguda | Order Online</title>
+<meta name="description" content="Your neighbourhood supermarket, now on your phone. Monthly list, daily needs, home delivery in Habsiguda.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D93A22'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Georgia' font-weight='bold' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6E9; --paper:#FFFDF8; --ink:#241A12; --muted:#7A6A5C;
+  --tomato:#D93A22; --tomato-d:#B92C16; --turmeric:#F2A007; --leaf:#3E7C3A;
+  --line:#F0DFC8; --shadow:0 10px 30px rgba(90,45,10,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select,textarea{font-family:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 110px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,246,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:13px;background:var(--tomato);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:22px;box-shadow:var(--shadow);flex:none}
+.brand{flex:1;min-width:0}.brand h1{font-family:Fraunces,serif;font-size:16.5px;margin:0;line-height:1.12}
+.brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.sample-tag{background:var(--turmeric);color:#3A2400;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;vertical-align:2px;margin-left:6px;letter-spacing:.04em}
+.toggle{margin-left:auto;display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px;flex:none}
+.toggle button{padding:7px 11px;border-radius:99px;font-weight:700;font-size:13px;background:transparent;color:var(--muted)}
+.toggle button.on{background:var(--ink);color:#fff}
+/* hero */
+.hero{margin-top:16px;background:linear-gradient(120deg,#D93A22,#E85D1F 55%,#F2A007);border-radius:24px;color:#fff;padding:24px 22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.16)}
+.hero:before{content:"";position:absolute;right:70px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:rgba(0,0,0,.10)}
+.hero .kicker{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.hero h2{font-family:Fraunces,serif;font-size:clamp(26px,6vw,40px);margin:6px 0 8px;line-height:1.05;max-width:560px;position:relative;z-index:1}
+.hero p{margin:0;font-size:14px;font-weight:500;opacity:.96;max-width:520px;position:relative;z-index:1}
+.hero .cta-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:800;font-size:14px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-white{background:#fff;color:var(--tomato-d)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-tomato{background:var(--tomato);color:#fff;width:100%;justify-content:center;padding:15px;font-size:15px;border-radius:16px}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+/* trust strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.strip div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.strip b{display:block;font-size:14px}
+.strip span{font-size:11.5px;color:var(--muted);font-weight:600}
+/* search + chips */
+.search{margin-top:18px;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 16px;box-shadow:0 4px 14px rgba(90,45,10,.06)}
+.search input{border:none;outline:none;flex:1;font-size:15px;background:transparent;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:13px;color:var(--muted)}
+.chip.on{background:var(--tomato);border-color:var(--tomato);color:#fff}
+/* monthly */
+.monthly{margin-top:16px;background:var(--ink);color:#FFF3DF;border-radius:20px;padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.monthly h3{font-family:Fraunces,serif;margin:0 0 4px;font-size:19px}
+.monthly p{margin:0;font-size:13px;opacity:.85;max-width:460px}
+.monthly .btn{margin-left:auto;background:var(--turmeric);color:#3A2400}
+/* grid */
+.sec-title{font-family:Fraunces,serif;font-size:22px;margin:24px 0 4px}
+.sec-sub{color:var(--muted);font-size:13px;font-weight:600;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:920px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pack{height:96px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:8px;position:relative;overflow:hidden}
+.pack:after{content:"";position:absolute;inset:auto -20% -55% -20%;height:70%;background:rgba(255,255,255,.18);border-radius:50%}
+.pack b{font-family:Fraunces,serif;font-size:16px;line-height:1.1;position:relative;z-index:1}
+.pack span{font-size:10.5px;font-weight:700;opacity:.92;position:relative;z-index:1;margin-top:3px}
+.off{position:absolute;top:8px;left:8px;background:var(--leaf);color:#fff;font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px;z-index:2}
+.card h4{margin:2px 0 0;font-size:14px;line-height:1.25}
+.card .wt{font-size:12px;color:var(--muted);font-weight:600}
+.price-row{display:flex;align-items:baseline;gap:7px;margin-top:auto}
+.price{font-weight:800;font-size:16px}
+.mrp{color:var(--muted);text-decoration:line-through;font-size:12.5px;font-weight:600}
+.add{margin-top:6px;background:#FFF0E2;color:var(--tomato-d);border:1.5px solid #F6C9A8;font-weight:800;padding:10px;border-radius:12px;font-size:14px}
+.add:active{background:#FFE3C9}
+.qty{display:flex;align-items:center;justify-content:space-between;margin-top:6px;background:var(--tomato);border-radius:12px;color:#fff;font-weight:800}
+.qty button{background:transparent;color:#fff;font-size:18px;font-weight:800;padding:8px 16px}
+/* cart bar */
+.cartbar{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;max-width:640px;margin:0 auto;background:var(--ink);color:#fff;border-radius:18px;padding:14px 18px;display:none;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.3);width:calc(100% - 28px);text-align:left}
+.cartbar.show{display:flex}
+.cartbar b{font-size:15px}
+.cartbar span{font-size:12.5px;opacity:.8;display:block}
+.cartbar .go{margin-left:auto;background:var(--turmeric);color:#3A2400;font-weight:800;padding:10px 16px;border-radius:12px;font-size:14px}
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(36,26,18,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:24px}}
+.sheet h3{font-family:Fraunces,serif;font-size:22px;margin:0}
+.sheet .close{float:right;background:#F6E8D4;width:34px;height:34px;border-radius:50%;font-size:16px;font-weight:800}
+.line-item{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.line-item .dot{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-family:Fraunces,serif;font-weight:900}
+.line-item h5{margin:0;font-size:13.5px}
+.line-item p{margin:2px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+.mini-qty{display:flex;align-items:center;gap:4px;background:#FFF0E2;border-radius:10px;padding:2px}
+.mini-qty button{width:28px;height:28px;border-radius:8px;background:#fff;font-weight:800;color:var(--tomato-d)}
+.mini-qty b{min-width:20px;text-align:center;font-size:13px}
+.totals{margin-top:14px;font-size:14px}
+.totals div{display:flex;justify-content:space-between;padding:5px 0;font-weight:600}
+.totals .grand{font-size:17px;font-weight:800;border-top:1.5px solid var(--line);margin-top:6px;padding-top:10px}
+.save-note{color:var(--leaf);font-weight:800}
+.progress{height:8px;background:#F3E3CB;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--turmeric),var(--tomato));border-radius:99px;transition:width .3s}
+.field{margin-top:12px}
+.field label{font-size:12.5px;font-weight:800;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;font-size:15px;background:#fff;outline:none;color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--turmeric)}
+.pay-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay{padding:13px;border:1.5px solid var(--line);border-radius:13px;background:#fff;font-weight:800;font-size:14px}
+.pay.on{border-color:var(--tomato);background:#FFF0E2;color:var(--tomato-d)}
+/* success */
+.success{text-align:center;padding:10px 0}
+.tick{width:72px;height:72px;border-radius:50%;background:#E4F2E1;color:var(--leaf);display:grid;place-items:center;font-size:36px;font-weight:900;margin:6px auto 12px}
+.wa-preview{background:#E7F6DF;border-radius:16px;padding:14px;text-align:left;font-size:13.5px;line-height:1.55;white-space:pre-wrap;margin:14px 0;border:1px solid #CBE6BF}
+.wa-preview b{color:#1E5B2E}
+/* owner */
+.owner{display:none}
+.owner.show{display:block}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat span{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat b{display:block;font-family:Fraunces,serif;font-size:26px;margin-top:4px}
+.stat p{margin:3px 0 0;font-size:12px;color:var(--leaf);font-weight:700}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.panel h3{font-family:Fraunces,serif;margin:0 0 4px;font-size:19px}
+.panel .sub{color:var(--muted);font-size:13px;font-weight:600;margin:0 0 10px}
+.order-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.order-row:last-child{border-bottom:none}
+.avatar{width:42px;height:42px;border-radius:50%;background:#FFE3C9;color:var(--tomato-d);display:grid;place-items:center;font-weight:900;flex:none}
+.order-row h5{margin:0;font-size:14px}
+.order-row p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+.pill{display:inline-block;text-align:center;margin-left:auto;font-size:11px;font-weight:800;padding:5px 10px;border-radius:99px;flex:none}
+.pill.new{background:#FFE3C9;color:var(--tomato-d)}
+.pill.pack{background:#FFF3C4;color:#7A5200}
+.pill.done{background:#E4F2E1;color:var(--leaf)}
+.pill.due{background:#FBE3DE;color:var(--tomato-d)}
+.pill.low{background:#FBE3DE;color:var(--tomato-d)}
+/* 3D */
+.walk{position:fixed;inset:0;z-index:80;background:#1A120B;display:none}
+.walk.show{display:block}
+.walk canvas{display:block}
+.walk-hud{position:absolute;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+.walk-hud .title{background:rgba(20,12,6,.72);color:#FFF3DF;border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px)}
+.walk-hud .title b{font-family:Fraunces,serif;font-size:16px;display:block}
+.walk-hud .title span{font-size:11.5px;opacity:.85;font-weight:600}
+.walk-hud button{pointer-events:auto}
+.walk-close{margin-left:auto;background:#fff;width:42px;height:42px;border-radius:50%;font-size:17px;font-weight:900;flex:none}
+.walk-cart{background:var(--turmeric);color:#3A2400;font-weight:900;padding:11px 16px;border-radius:99px;font-size:14px;flex:none}
+.walk-controls{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;padding:0 16px}
+.walk-controls button{background:rgba(255,253,248,.95);color:var(--ink);font-weight:900;font-size:15px;padding:15px 22px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.35);min-width:128px}
+.walk-controls button:active{background:var(--turmeric)}
+.walk-fallback{position:absolute;inset:0;display:none;place-items:center;color:#FFF3DF;text-align:center;padding:30px;font-weight:600}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:96px;z-index:100;background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:36px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.7}
+.empty{text-align:center;padding:34px 10px;color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div class="logo">A</div>
+    <div class="brand">
+      <h1>Annapurna Fresh Mart<span class="sample-tag">SAMPLE STORE</span></h1>
+      <p>Habsiguda • Till 10 PM</p>
+    </div>
+    <div class="toggle" role="tablist">
+      <button id="tab-customer" class="on" onclick="setView('customer')">Customer</button>
+      <button id="tab-owner" onclick="setView('owner')">Owner</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="customer-view">
+  <section class="hero">
+    <div class="kicker">Mee colony shop • Mee phone lo</div>
+    <h2>Monthly list ready na? Shop ki vellakunda order cheyandi.</h2>
+    <p>Same shop, same prices, same nammakam. Order cheyandi — intiki delivery chestam, leda shop lo pickup.</p>
+    <div class="cta-row">
+      <button class="btn btn-white" onclick="openWalk()">Walk inside the store (3D)</button>
+      <button class="btn btn-ink" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Fast order</button>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div><b>Free delivery</b><span>₹499 paina orders ki</span></div>
+    <div><b>UPI / Cash</b><span>Delivery appudu pay cheyandi</span></div>
+    <div><b>Monthly list</b><span>One tap repeat order</span></div>
+  </div>
+
+  <div class="search">
+    <span aria-hidden="true" style="font-weight:900;color:var(--tomato)">⌕</span>
+    <input id="search" type="search" placeholder="Search atta, milk, Maggi, soap…" oninput="renderGrid()">
+  </div>
+  <div class="chips" id="chips"></div>
+
+  <section class="monthly">
+    <div>
+      <h3>Last month list, malli ready</h3>
+      <p>Atta, rice, dal, oil, sugar, tea — mee regular monthly basket okka tap tho cart loki vastundi. Kavalsinavi marchukovachu.</p>
+    </div>
+    <button class="btn" onclick="addMonthly()">Add monthly basket</button>
+  </section>
+
+  <h3 class="sec-title" id="shop">Today's shelf</h3>
+  <p class="sec-sub" id="grid-sub">MRP kanna takkuva prices • Stock shop lone undi</p>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    Annapurna Fresh Mart, Habsiguda — sample store demo.<br>
+    Mee shop peru, mee products, mee prices tho ilane ready avuthundi.
+  </footer>
+</div>
+
+<div class="wrap owner" id="owner-view">
+  <h3 class="sec-title" style="margin-top:18px">Owner desk — today</h3>
+  <p class="sec-sub">Orders, repeat customers, stock — anni okka chota.</p>
+  <div class="stats">
+    <div class="stat"><span>Today's orders</span><b id="stat-orders">14</b><p>+4 vs yesterday</p></div>
+    <div class="stat"><span>Online sales today</span><b id="stat-sales">₹8,640</b><p>Monthly lists: 5</p></div>
+    <div class="stat"><span>Repeat customers due</span><b>9</b><p>Monthly list time vachindi</p></div>
+    <div class="stat"><span>Saved from apps</span><b>₹0</b><p>Commission ledu — customer direct mee shop ke</p></div>
+  </div>
+
+  <section class="panel">
+    <h3>Orders</h3>
+    <p class="sub">Kotha order vaste ikkada kanipistundi. Pack chesi delivery ki pampandi.</p>
+    <div id="owner-orders"></div>
+  </section>
+
+  <section class="panel">
+    <h3>Monthly list due — repeat customers</h3>
+    <p class="sub">Ee families prathi nelu mee shop lone kontaru. Time ki gurthu chesthe, Blinkit ki vellaru.</p>
+    <div id="repeat-list"></div>
+  </section>
+
+  <section class="panel">
+    <h3>Low stock alerts</h3>
+    <p class="sub">Shelf khali avvakamunde telustundi.</p>
+    <div id="stock-list"></div>
+  </section>
+
+  <section class="panel">
+    <h3>Offer message — regular customers ki</h3>
+    <p class="sub">Festival offer leda kotha stock vaste, mee regulars ki WhatsApp lo pampandi.</p>
+    <div class="field" style="margin-top:0">
+      <textarea id="offer-text" rows="3">Namaste andi, Annapurna Fresh Mart nunchi. Ee varam sunflower oil 1L meeda ₹25 off, monthly list orders ki free delivery. Order cheyadaniki reply cheyandi.</textarea>
+    </div>
+    <button class="btn btn-tomato" style="margin-top:12px" onclick="toast('Demo: offer message 212 regular customers ki ready')">Send to 212 regular customers</button>
+  </section>
+</div>
+
+<button class="cartbar" id="cartbar" onclick="openCart()">
+  <div><b id="cartbar-title">0 items</b><span id="cartbar-sub">₹0</span></div>
+  <span class="go">View cart →</span>
+</button>
+
+<div class="overlay" id="overlay">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<div class="walk" id="walk">
+  <div class="walk-hud">
+    <div class="title"><b>Annapurna Fresh Mart — 3D</b><span>Drag to look around • Tap a pack to add it</span></div>
+    <button class="walk-cart" id="walk-cart" onclick="closeWalk();openCart()">Cart • 0</button>
+    <button class="walk-close" onclick="closeWalk()" aria-label="Close 3D store">✕</button>
+  </div>
+  <div class="walk-fallback" id="walk-fallback"><div><h3 style="font-family:Fraunces,serif">3D store ee phone lo open avvaledu</h3><p>Fast order mode lo anni products unnayi — akkada order cheyandi.</p><button class="btn btn-white" onclick="closeWalk()">Back to fast order</button></div></div>
+  <div class="walk-controls">
+    <button id="walk-back">← Back</button>
+    <button id="walk-fwd">Walk forward →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="three.min.js"></script>
+<script>
+var PRODUCTS=[
+{id:'atta',name:'Aashirvaad Whole Wheat Atta',wt:'10 kg',mrp:520,price:465,cat:'Atta, Rice & Dal',color:'#B92C16',pack:'AASHIRVAAD',sub:'ATTA 10kg',member:true},
+{id:'rice',name:'Sona Masoori Rice',wt:'10 kg',mrp:750,price:689,cat:'Atta, Rice & Dal',color:'#8A5A12',pack:'SONA MASOORI',sub:'RICE 10kg'},
+{id:'dal',name:'Tata Sampann Toor Dal',wt:'1 kg',mrp:185,price:162,cat:'Atta, Rice & Dal',color:'#D98E04',pack:'TOOR DAL',sub:'1 kg'},
+{id:'oil',name:'Freedom Sunflower Oil',wt:'1 L',mrp:165,price:139,cat:'Atta, Rice & Dal',color:'#E8A812',pack:'FREEDOM',sub:'SUNFLOWER OIL',member:true},
+{id:'sugar',name:'Sugar',wt:'1 kg',mrp:55,price:48,cat:'Atta, Rice & Dal',color:'#5B7C99',pack:'SUGAR',sub:'1 kg'},
+{id:'salt',name:'Tata Salt',wt:'1 kg',mrp:30,price:28,cat:'Atta, Rice & Dal',color:'#1F5FA8',pack:'TATA SALT',sub:'1 kg'},
+{id:'milk',name:'Jersey Toned Milk',wt:'500 ml',mrp:30,price:30,cat:'Dairy & Bread',color:'#2E7DA6',pack:'JERSEY MILK',sub:'500 ml'},
+{id:'curd',name:'Heritage Curd',wt:'400 g',mrp:40,price:38,cat:'Dairy & Bread',color:'#3E7C3A',pack:'CURD',sub:'400 g'},
+{id:'bread',name:'Britannia Brown Bread',wt:'400 g',mrp:50,price:45,cat:'Dairy & Bread',color:'#9A5B23',pack:'BROWN BREAD',sub:'400 g'},
+{id:'eggs',name:'Farm Eggs',wt:'12 pcs',mrp:96,price:84,cat:'Dairy & Bread',color:'#C47A1B',pack:'EGGS',sub:'12 pcs',member:true},
+{id:'paneer',name:'Milky Mist Paneer',wt:'200 g',mrp:105,price:95,cat:'Dairy & Bread',color:'#7A4E9E',pack:'PANEER',sub:'200 g'},
+{id:'maggi',name:'Maggi Noodles',wt:'12 pack',mrp:168,price:145,cat:'Snacks',color:'#D9A404',pack:'MAGGI',sub:'12 PACK',member:true},
+{id:'biscuit',name:'Parle-G Biscuits',wt:'800 g',mrp:100,price:88,cat:'Snacks',color:'#C47A1B',pack:'PARLE-G',sub:'FAMILY PACK'},
+{id:'chips',name:'Haldiram Aloo Bhujia',wt:'400 g',mrp:110,price:96,cat:'Snacks',color:'#B92C16',pack:'ALOO BHUJIA',sub:'400 g'},
+{id:'choco',name:'Cadbury Dairy Milk',wt:'134 g',mrp:110,price:99,cat:'Snacks',color:'#4B2A6B',pack:'DAIRY MILK',sub:'134 g'},
+{id:'tea',name:'Tata Tea Gold',wt:'500 g',mrp:290,price:255,cat:'Beverages',color:'#8A3324',pack:'TATA TEA',sub:'GOLD 500g',member:true},
+{id:'coffee',name:'Bru Instant Coffee',wt:'100 g',mrp:180,price:159,cat:'Beverages',color:'#4A2C17',pack:'BRU',sub:'COFFEE 100g'},
+{id:'cola',name:'Thums Up',wt:'750 ml',mrp:45,price:40,cat:'Beverages',color:'#333333',pack:'THUMS UP',sub:'750 ml'},
+{id:'juice',name:'Real Mixed Fruit Juice',wt:'1 L',mrp:140,price:119,cat:'Beverages',color:'#E86A17',pack:'REAL JUICE',sub:'1 LITRE'},
+{id:'soap',name:'Dove Soap',wt:'3 x 100 g',mrp:180,price:155,cat:'Home Care',color:'#5B7C99',pack:'DOVE',sub:'3 PACK'},
+{id:'detergent',name:'Surf Excel Matic',wt:'2 kg',mrp:430,price:375,cat:'Home Care',color:'#1F5FA8',pack:'SURF EXCEL',sub:'MATIC 2kg',member:true},
+{id:'shampoo',name:'Clinic Plus Shampoo',wt:'340 ml',mrp:175,price:149,cat:'Home Care',color:'#2E6B8A',pack:'CLINIC PLUS',sub:'340 ml'},
+{id:'dish',name:'Vim Dish Gel',wt:'500 ml',mrp:120,price:104,cat:'Home Care',color:'#3E7C3A',pack:'VIM GEL',sub:'500 ml'},
+{id:'tomato',name:'Fresh Tomatoes',wt:'1 kg',mrp:60,price:44,cat:'Fresh',color:'#D93A22',pack:'TOMATO',sub:'1 kg FRESH'},
+{id:'onion',name:'Onions',wt:'1 kg',mrp:45,price:36,cat:'Fresh',color:'#9E4A6B',pack:'ONION',sub:'1 kg'},
+{id:'banana',name:'Robusta Banana',wt:'1 dozen',mrp:72,price:60,cat:'Fresh',color:'#D9A404',pack:'BANANA',sub:'1 DOZEN'},
+{id:'chilli',name:'Green Chilli + Coriander',wt:'combo',mrp:40,price:30,cat:'Fresh',color:'#2F7A2E',pack:'CHILLI',sub:'+ KOTHIMEERA'},
+{id:'potato',name:'Potatoes',wt:'1 kg',mrp:40,price:32,cat:'Fresh',color:'#8A5A12',pack:'POTATO',sub:'1 kg'}
+];
+var CATS=['All','Weekly offers','Atta, Rice & Dal','Dairy & Bread','Snacks','Beverages','Home Care','Fresh'];
+var MONTHLY={atta:1,rice:1,dal:1,oil:2,sugar:2,salt:1,tea:1,soap:1,detergent:1,maggi:1,biscuit:1};
+var cart={}; try{cart=JSON.parse(localStorage.getItem('afm_cart')||'{}')}catch(e){cart={}}
+var orders=[]; try{orders=JSON.parse(localStorage.getItem('afm_orders')||'[]')}catch(e){orders=[]}
+var activeCat='All', payMode='UPI', fulfil='delivery', subst='ask';
+function $(id){return document.getElementById(id)}
+function prod(id){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===id)return PRODUCTS[i];return null}
+function money(n){return '₹'+n.toLocaleString('en-IN')}
+function saveCart(){try{localStorage.setItem('afm_cart',JSON.stringify(cart))}catch(e){}}
+function cartCount(){var c=0;for(var k in cart)c+=cart[k];return c}
+function cartTotals(){var mrp=0,total=0;for(var k in cart){var p=prod(k);if(!p)continue;mrp+=p.mrp*cart[k];total+=p.price*cart[k]}return{mrp:mrp,total:total,save:mrp-total}}
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2600)}
+function setView(v){
+  $('tab-customer').classList.toggle('on',v==='customer');
+  $('tab-owner').classList.toggle('on',v==='owner');
+  $('customer-view').style.display=v==='customer'?'block':'none';
+  $('owner-view').classList.toggle('show',v==='owner');
+  $('cartbar').style.display=v==='owner'?'none':'';
+  if(v==='owner')renderOwner();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderChips(){
+  $('chips').innerHTML=CATS.map(function(c){return '<button class="chip'+(c===activeCat?' on':'')+'" onclick="setCat(\''+c.replace(/'/g,"\\'")+'\')">'+c+'</button>'}).join('');
+}
+function setCat(c){activeCat=c;renderChips();renderGrid()}
+function qtyControl(p){
+  var q=cart[p.id]||0;
+  if(!q)return '<button class="add" onclick="changeQty(\''+p.id+'\',1)">ADD +</button>';
+  return '<div class="qty"><button onclick="changeQty(\''+p.id+'\',-1)" aria-label="Remove one">−</button><span>'+q+'</span><button onclick="changeQty(\''+p.id+'\',1)" aria-label="Add one">+</button></div>';
+}
+function renderGrid(){
+  var q=($('search').value||'').toLowerCase().trim();
+  var list=PRODUCTS.filter(function(p){
+    if(activeCat==='Weekly offers'&&!p.member)return false;
+    if(activeCat!=='All'&&activeCat!=='Weekly offers'&&p.cat!==activeCat)return false;
+    if(q&&p.name.toLowerCase().indexOf(q)===-1&&p.cat.toLowerCase().indexOf(q)===-1)return false;
+    return true;
+  });
+  $('grid-sub').textContent=activeCat==='Weekly offers'?'Ee varam member prices — regular customers ki special':(list.length+' items • MRP kanna takkuva prices • Stock shop lone undi');
+  if(!list.length){$('grid').innerHTML='<div class="empty" style="grid-column:1/-1">Aa item dorakaledu andi.<br>Shop ki call chesthe teppistam.</div>';return}
+  $('grid').innerHTML=list.map(function(p){
+    var off=Math.round((1-p.price/p.mrp)*100);
+    return '<div class="card"><div class="pack" style="background:'+p.color+'">'+(off>0?'<span class="off">'+off+'% OFF</span>':'')+(p.member?'<span class="off" style="left:auto;right:8px;background:var(--turmeric);color:#3A2400">MEMBER PRICE</span>':'')+'<b>'+p.pack+'</b><span>'+p.sub+'</span></div>'
+      +'<h4>'+p.name+'</h4><div class="wt">'+p.wt+'</div>'
+      +'<div class="price-row"><span class="price">'+money(p.price)+'</span>'+(p.mrp>p.price?'<span class="mrp">'+money(p.mrp)+'</span>':'')+'</div>'
+      +qtyControl(p)+'</div>';
+  }).join('');
+  updateCartBar();
+}
+function changeQty(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0)delete cart[id];
+  saveCart();renderGrid();
+  if($('overlay').classList.contains('show')&&$('sheet').dataset.mode==='cart')openCart(true);
+}
+function addToCart(id,fromWalk){
+  cart[id]=(cart[id]||0)+1;saveCart();renderGrid();
+  var p=prod(id);toast(p.name+' cart lo add ayyindi • '+money(p.price));
+}
+function addMonthly(){
+  for(var k in MONTHLY)cart[k]=(cart[k]||0)+MONTHLY[k];
+  saveCart();renderGrid();openCart();
+  toast('Monthly basket ready — kavalsinavi marchukovachu');
+}
+function updateCartBar(){
+  var c=cartCount(),t=cartTotals();
+  $('cartbar').classList.toggle('show',c>0);
+  $('cartbar-title').textContent=c+(c===1?' item':' items')+' • '+money(t.total);
+  $('cartbar-sub').textContent=t.save>0?('Meeru '+money(t.save)+' save chestunnaru'):'Cart chudandi';
+  $('walk-cart').textContent='Cart • '+c;
+}
+function closeSheet(){$('overlay').classList.remove('show')}
+$('overlay').addEventListener('click',function(e){if(e.target===this)closeSheet()});
+function deliveryFee(total){return fulfil==='pickup'?0:(total>=499?0:30)}
+function openCart(keep){
+  var sheet=$('sheet');sheet.dataset.mode='cart';
+  var ids=Object.keys(cart);
+  if(!ids.length){sheet.innerHTML='<button class="close" onclick="closeSheet()">✕</button><h3>Cart khali ga undi</h3><div class="empty">Shelf nunchi konni items add cheyandi.</div>';$('overlay').classList.add('show');return}
+  var t=cartTotals(),fee=deliveryFee(t.total);
+  var pct=Math.min(100,Math.round(t.total/499*100));
+  var rows=ids.map(function(id){var p=prod(id);return '<div class="line-item"><div class="dot" style="background:'+p.color+'">'+p.pack.charAt(0)+'</div><div style="flex:1"><h5>'+p.name+'</h5><p>'+p.wt+' • '+money(p.price)+'</p></div><div class="mini-qty"><button onclick="changeQty(\''+id+'\',-1)">−</button><b>'+cart[id]+'</b><button onclick="changeQty(\''+id+'\',1)">+</button></div><b style="min-width:56px;text-align:right">'+money(p.price*cart[id])+'</b></div>'}).join('');
+  sheet.innerHTML='<button class="close" onclick="closeSheet()">✕</button><h3>Mee cart</h3>'
+    +'<p style="color:var(--muted);font-weight:600;font-size:13px;margin:4px 0 6px">Annapurna Fresh Mart, Habsiguda</p>'
+    +(fulfil==='delivery'?(t.total>=499?'<p class="save-note" style="margin:8px 0 0">Free delivery vachindi</p>':'<p style="margin:8px 0 0;font-weight:700;font-size:13.5px">Inka '+money(499-t.total)+' add chesthe delivery free</p>')+'<div class="progress"><i style="width:'+pct+'%"></i></div>':'<p class="save-note" style="margin:8px 0 0">Shop pickup — delivery charge ledu, 1 hour lo ready</p>')
+    +rows
+    +'<div class="totals"><div><span>MRP total</span><span style="text-decoration:line-through;color:var(--muted)">'+money(t.mrp)+'</span></div>'
+    +'<div><span>Shop price</span><span>'+money(t.total)+'</span></div>'
+    +'<div><span>'+(fulfil==='pickup'?'Pickup':'Delivery')+'</span><span>'+(fee===0?'FREE':money(fee))+'</span></div>'
+    +'<div class="save-note"><span>Meeru save chesindi</span><span>'+money(t.save)+'</span></div>'
+    +'<div class="grand"><span>Pay cheyalsindi</span><span>'+money(t.total+fee)+'</span></div></div>'
+    +'<button class="btn btn-tomato" style="margin-top:16px" onclick="openCheckout()">Checkout →</button>'
+    +'<button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:10px" onclick="closeSheet()">Inka items add cheyandi</button>';
+  $('overlay').classList.add('show');
+}
+function segBtns(name,options,current){
+  return '<div class="pay-row" style="grid-template-columns:repeat('+options.length+',1fr)">'+options.map(function(o){
+    return '<button type="button" class="pay'+(o[0]===current?' on':'')+'" onclick="setOpt(\''+name+'\',\''+o[0]+'\')">'+o[1]+'</button>';
+  }).join('')+'</div>';
+}
+function setOpt(name,val){
+  if(name==='fulfil')fulfil=val; if(name==='pay')payMode=val; if(name==='subst')subst=val;
+  openCheckout(true);
+}
+function openCheckout(keepForm){
+  var prev={};
+  if(keepForm){['co-name','co-addr','co-note'].forEach(function(id){var el=$(id);if(el)prev[id]=el.value});var s=$('co-slot');if(s)prev.slot=s.value}
+  var sheet=$('sheet');sheet.dataset.mode='checkout';
+  var t=cartTotals(),fee=deliveryFee(t.total);
+  var slots=fulfil==='pickup'
+    ?['Pickup — 1 hour lo ready','Pickup — evening 6–8 PM','Pickup — repu morning 9–11 AM']
+    :['Today evening 5–7 PM','Today evening 7–9 PM','Tomorrow morning 8–10 AM','Tomorrow evening 5–7 PM'];
+  sheet.innerHTML='<button class="close" onclick="closeSheet()">✕</button><h3>Checkout</h3>'
+    +'<p style="color:var(--muted);font-weight:600;font-size:13px;margin:4px 0 0">'+cartCount()+' items • '+money(t.total+fee)+' • '+money(t.save)+' save</p>'
+    +'<div class="field"><label>Delivery leda pickup?</label>'+segBtns('fulfil',[['delivery','Home delivery'],['pickup','Shop pickup • FREE']],fulfil)+'</div>'
+    +'<div class="field"><label>Mee peru</label><input id="co-name" placeholder="e.g. Lakshmi garu" autocomplete="name"></div>'
+    +(fulfil==='delivery'?'<div class="field"><label>Address / colony</label><input id="co-addr" placeholder="e.g. Street No. 8, Habsiguda" autocomplete="street-address"></div>':'')
+    +'<div class="field"><label>'+(fulfil==='pickup'?'Pickup time':'Delivery slot')+'</label><select id="co-slot">'+slots.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select></div>'
+    +'<div class="field"><label>Item lekapothe?</label>'+segBtns('subst',[['ask','Call chesi adagandi'],['allow','Similar item ok'],['none','Vaddu, teeseyandi']],subst)+'</div>'
+    +'<div class="field"><label>Shop ki note (optional)</label><input id="co-note" placeholder="e.g. Bananas konchem pachhaga, milk 2 extra"></div>'
+    +'<div class="field"><label>Payment</label>'+segBtns('pay',[['UPI','UPI'],['Cash','Cash / COD']],payMode)+'</div>'
+    +'<button class="btn btn-tomato" style="margin-top:18px" onclick="placeOrder()">Order place cheyandi • '+money(t.total+fee)+'</button>'
+    +'<button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:10px" onclick="openCart()">← Cart ki vellandi</button>';
+  $('overlay').classList.add('show');
+  if(prev['co-name'])$('co-name').value=prev['co-name'];
+  if(prev['co-addr']&&$('co-addr'))$('co-addr').value=prev['co-addr'];
+  if(prev['co-note'])$('co-note').value=prev['co-note'];
+  if(prev.slot)$('co-slot').value=prev.slot;
+}
+function placeOrder(){
+  var name=($('co-name').value||'').trim();
+  var addr=$('co-addr')?($('co-addr').value||'').trim():'Shop pickup';
+  if(!name){toast('Mee peru enter cheyandi');$('co-name').focus();return}
+  if(fulfil==='delivery'&&!addr){toast('Address enter cheyandi');$('co-addr').focus();return}
+  var slot=$('co-slot').value, note=($('co-note').value||'').trim();
+  var t=cartTotals(),fee=deliveryFee(t.total),grand=t.total+fee;
+  var id='AFM-'+Math.floor(1000+Math.random()*9000);
+  var items=Object.keys(cart).map(function(k){var p=prod(k);return{name:p.name,qty:cart[k],amt:p.price*cart[k]}});
+  var substText=subst==='ask'?'Item lekapothe call chesi adagandi':(subst==='allow'?'Similar item substitute ok':'Substitute vaddu');
+  var order={id:id,name:name,addr:addr,slot:slot,pay:payMode,fulfil:fulfil,note:note,subst:substText,items:items,total:grand,save:t.save,when:'Just now',status:'New'};
+  orders.unshift(order);
+  try{localStorage.setItem('afm_orders',JSON.stringify(orders.slice(0,20)))}catch(e){}
+  var wa='Namaste andi, Annapurna Fresh Mart ki kotha order\nOrder: '+id+'\nPeru: '+name+'\n'+(fulfil==='pickup'?'Pickup':'Delivery: '+addr)+'\nSlot: '+slot+'\n\n'
+    +items.map(function(i){return '• '+i.name+' x'+i.qty+' — '+money(i.amt)}).join('\n')
+    +'\n\nTotal: '+money(grand)+' ('+payMode+')\n'+substText+(note?'\nNote: '+note:'');
+  cart={};saveCart();renderGrid();
+  var sheet=$('sheet');sheet.dataset.mode='success';
+  sheet.innerHTML='<div class="success"><div class="tick">✓</div><h3>Order vachindi, '+name.split(' ')[0]+' garu</h3>'
+    +'<p style="color:var(--muted);font-weight:600;margin:6px 0 0">Order '+id+' • '+slot+'<br>'+(fulfil==='pickup'?'Shop lo ready ga untundi.':'Intiki delivery chestam.')+' Total '+money(grand)+' ('+payMode+')</p>'
+    +'<div class="wa-preview"><b>Shop WhatsApp ki velle message:</b>\n\n'+wa.replace(/</g,'&lt;')+'</div>'
+    +'<button class="btn btn-tomato" onclick="toast(\'Demo lo message pampaledu — real shop ki WhatsApp lo vastundi\')">Send to store on WhatsApp</button>'
+    +'<button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:10px" onclick="closeSheet();setView(\'owner\')">Owner desk lo order chudandi</button>'
+    +'<button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:10px" onclick="closeSheet()">Shopping continue cheyandi</button></div>';
+  $('overlay').classList.add('show');
+}
+/* owner */
+var SEED_ORDERS=[
+{name:'Padma garu',detail:'Street No. 5 • Monthly list • 18 items',total:1845,status:'Packing',cls:'pack'},
+{name:'Ramesh garu',detail:'Habsiguda • Pickup • 6 items',total:642,status:'Ready',cls:'done'},
+{name:'Sunitha garu',detail:'Uppal • Evening slot • 11 items',total:1120,status:'Packing',cls:'pack'}
+];
+var REPEAT=[
+{name:'Lakshmi garu',detail:'Prathi nelu 1st ki monthly list • Last: ₹2,340'},
+{name:'Venkatesh garu',detail:'25 rojula ayyindi • Last: ₹1,860'},
+{name:'Anitha garu',detail:'Monthly list + weekly milk • Last: ₹2,105'}
+];
+var STOCK=[
+{name:'Freedom Sunflower Oil 1L',detail:'Shelf lo 6 matrame unnayi'},
+{name:'Jersey Milk 500ml',detail:'Repu morning ki order cheyali'},
+{name:'Maggi 12 pack',detail:'Offer valla fast ga veltundi'}
+];
+function renderOwner(){
+  var mine=orders.map(function(o){
+    return '<div class="order-row"><div class="avatar">'+o.name.charAt(0).toUpperCase()+'</div><div style="flex:1"><h5>'+o.name+' • '+o.id+'</h5><p>'+(o.fulfil==='pickup'?'Pickup':o.addr)+' • '+o.slot+' • '+o.items.length+' items'+(o.note?' • Note: '+o.note:'')+'</p></div><div style="text-align:right"><b>'+money(o.total)+'</b><br><span class="pill new">'+o.status+'</span></div></div>';
+  }).join('');
+  var seed=SEED_ORDERS.map(function(o){
+    return '<div class="order-row"><div class="avatar">'+o.name.charAt(0)+'</div><div style="flex:1"><h5>'+o.name+'</h5><p>'+o.detail+'</p></div><div style="text-align:right"><b>'+money(o.total)+'</b><br><span class="pill '+o.cls+'">'+o.status+'</span></div></div>';
+  }).join('');
+  $('owner-orders').innerHTML=mine+seed;
+  $('stat-orders').textContent=14+orders.length;
+  var extra=orders.reduce(function(s,o){return s+o.total},0);
+  $('stat-sales').textContent=money(8640+extra);
+  $('repeat-list').innerHTML=REPEAT.map(function(r){
+    return '<div class="order-row"><div class="avatar">'+r.name.charAt(0)+'</div><div style="flex:1"><h5>'+r.name+'</h5><p>'+r.detail+'</p></div><span class="pill due">Due</span></div>';
+  }).join('')+'<button class="btn btn-tomato" style="margin-top:14px" onclick="toast(\'Demo: monthly list reminder ready\')">Send monthly list reminders</button>';
+  $('stock-list').innerHTML=STOCK.map(function(r){
+    return '<div class="order-row"><div class="avatar" style="background:#FBE3DE;color:var(--tomato-d)">!</div><div style="flex:1"><h5>'+r.name+'</h5><p>'+r.detail+'</p></div><span class="pill low">Low</span></div>';
+  }).join('');
+}
+/* ---------- 3D walk mode ---------- */
+var walkState={built:false,open:false,yaw:0,pitch:0,z:7,targetZ:7,renderer:null,scene:null,camera:null,raf:null,ray:new (window.THREE?THREE.Raycaster:Object)(),pickables:[]};
+var AISLES=[
+{label:'ATTA • RICE • DAL',ids:['atta','rice','dal','oil','sugar','salt']},
+{label:'DAIRY • BREAD • EGGS',ids:['milk','curd','bread','eggs','paneer','banana']},
+{label:'SNACKS • TEA • COFFEE',ids:['maggi','biscuit','chips','choco','tea','coffee']},
+{label:'HOME CARE • FRESH',ids:['soap','detergent','shampoo','dish','tomato','onion']}
+];
+function textTexture(text,bg,fg,big){
+  var c=document.createElement('canvas');c.width=1024;c.height=192;
+  var x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,1024,192);
+  x.fillStyle=fg;x.font='900 '+(big||74)+'px Inter, Arial';x.textAlign='center';x.textBaseline='middle';
+  x.fillText(text,512,100);
+  var t=new THREE.CanvasTexture(c);return t;
+}
+function packTexture(p){
+  var c=document.createElement('canvas');c.width=256;c.height=320;
+  var x=c.getContext('2d');x.fillStyle=p.color;x.fillRect(0,0,256,320);
+  x.fillStyle='rgba(255,255,255,.20)';x.beginPath();x.ellipse(128,330,190,120,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#fff';x.textAlign='center';
+  x.font='900 34px Inter, Arial';
+  var words=p.pack.split(' '),lines=[],line='';
+  words.forEach(function(w){if((line+' '+w).trim().length>11){lines.push(line.trim());line=w}else line+=' '+w});
+  lines.push(line.trim());
+  lines.forEach(function(l,i){x.fillText(l,128,110+i*42)});
+  x.font='700 24px Inter, Arial';x.fillText(p.sub,128,110+lines.length*42+16);
+  x.font='900 40px Inter, Arial';x.fillText('₹'+p.price,128,282);
+  return new THREE.CanvasTexture(c);
+}
+function buildWalk(){
+  if(walkState.built)return true;
+  if(!window.THREE)return false;
+  try{
+    var walk=$('walk');
+    var renderer=new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.setSize(window.innerWidth,window.innerHeight);
+    renderer.domElement.style.position='absolute';renderer.domElement.style.inset='0';
+    walk.insertBefore(renderer.domElement,walk.firstChild);
+    var scene=new THREE.Scene();scene.background=new THREE.Color(0xFFF1DC);
+    scene.fog=new THREE.Fog(0xFFF1DC,18,42);
+    var camera=new THREE.PerspectiveCamera(68,window.innerWidth/window.innerHeight,0.1,100);
+    camera.position.set(0,1.65,walkState.z);
+    scene.add(new THREE.AmbientLight(0xffffff,0.85));
+    var sun=new THREE.DirectionalLight(0xffffff,0.55);sun.position.set(4,8,6);scene.add(sun);
+    /* floor with tiles */
+    var fc=document.createElement('canvas');fc.width=fc.height=256;var fx=fc.getContext('2d');
+    fx.fillStyle='#E7CCA3';fx.fillRect(0,0,256,256);fx.fillStyle='#D9B983';fx.fillRect(0,0,128,128);fx.fillRect(128,128,128,128);
+    var ft=new THREE.CanvasTexture(fc);ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(4,26);
+    var floor=new THREE.Mesh(new THREE.PlaneGeometry(10,52),new THREE.MeshLambertMaterial({map:ft}));
+    floor.rotation.x=-Math.PI/2;floor.position.z=-14;scene.add(floor);
+    var ceil=new THREE.Mesh(new THREE.PlaneGeometry(10,52),new THREE.MeshLambertMaterial({color:0xFFF8EC}));
+    ceil.rotation.x=Math.PI/2;ceil.position.set(0,4.4,-14);scene.add(ceil);
+    for(var li=0;li<8;li++){
+      var lamp=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.07,0.42),new THREE.MeshBasicMaterial({color:0xFFE9B8}));
+      lamp.position.set(0,4.32,5-li*5.4);scene.add(lamp);
+    }
+    /* entrance sign */
+    var sign=new THREE.Mesh(new THREE.PlaneGeometry(4.4,0.82),new THREE.MeshBasicMaterial({map:textTexture('ANNAPURNA FRESH MART','#D93A22','#FFFFFF',64)}));
+    sign.position.set(0,3.86,-1.8);scene.add(sign);
+    var shelfMat=new THREE.MeshLambertMaterial({color:0x8A5A3B});
+    var boardMat=new THREE.MeshLambertMaterial({color:0xFFFDF8});
+    AISLES.forEach(function(aisle,ai){
+      var zc=-5-ai*7.2;
+      [-1,1].forEach(function(side){
+        var x=side*3.1;
+        for(var lvl=0;lvl<4;lvl++){
+          var shelf=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.07,6.4),boardMat);
+          shelf.position.set(x,0.45+lvl*0.72,zc);scene.add(shelf);
+        }
+        [-3.1,3.1].forEach(function(dz){
+          var post=new THREE.Mesh(new THREE.BoxGeometry(0.9,3.1,0.1),shelfMat);
+          post.position.set(x,1.55,zc+dz);scene.add(post);
+        });
+        var top=new THREE.Mesh(new THREE.BoxGeometry(0.95,0.12,6.5),new THREE.MeshLambertMaterial({color:0xD93A22}));
+        top.position.set(x,3.16,zc);scene.add(top);
+        aisle.ids.forEach(function(id,pi){
+          var p=prod(id);if(!p)return;
+          var lvl=pi%3, slot=Math.floor(pi/3);
+          [-1.9,-0.65,0.65,1.9].forEach(function(dz,di){
+            if(di>1&&slot===1)return;
+            var tex=packTexture(p);
+            var mats=[new THREE.MeshLambertMaterial({color:p.color}),new THREE.MeshLambertMaterial({color:p.color}),
+              new THREE.MeshLambertMaterial({color:p.color}),new THREE.MeshLambertMaterial({color:p.color}),
+              new THREE.MeshLambertMaterial({map:tex}),new THREE.MeshLambertMaterial({color:p.color})];
+            var box=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.58,0.16),mats);
+            box.position.set(x-side*0.34,0.79+lvl*0.72,zc+dz+(slot?0.32:-0.32));
+            box.rotation.y=(side>0?-Math.PI/2:Math.PI/2)-side*0.38;
+            box.userData.productId=id;
+            scene.add(box);walkState.pickables.push(box);
+          });
+        });
+      });
+      var board=new THREE.Mesh(new THREE.PlaneGeometry(4.6,0.72),new THREE.MeshBasicMaterial({map:textTexture(aisle.label,ai%2?'#241A12':'#F2A007',ai%2?'#FFF3DF':'#3A2400',66),side:THREE.DoubleSide}));
+      board.position.set(0,3.72,zc);scene.add(board);
+    });
+    /* checkout counter at end */
+    var counter=new THREE.Mesh(new THREE.BoxGeometry(4.6,1.05,1.1),new THREE.MeshLambertMaterial({color:0x241A12}));
+    counter.position.set(0,0.53,-33.5);scene.add(counter);
+    var ctop=new THREE.Mesh(new THREE.BoxGeometry(4.8,0.1,1.3),new THREE.MeshLambertMaterial({color:0xF2A007}));
+    ctop.position.set(0,1.1,-33.5);scene.add(ctop);
+    var csign=new THREE.Mesh(new THREE.PlaneGeometry(4.4,0.8),new THREE.MeshBasicMaterial({map:textTexture('BILLING • UPI • CASH','#241A12','#F2A007',70)}));
+    csign.position.set(0,2.6,-33.4);scene.add(csign);
+    walkState.renderer=renderer;walkState.scene=scene;walkState.camera=camera;walkState.built=true;
+    bindWalkControls(renderer.domElement);
+    window.addEventListener('resize',function(){
+      if(!walkState.built)return;
+      camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth,window.innerHeight);
+    });
+    return true;
+  }catch(e){return false}
+}
+function bindWalkControls(el){
+  var down=null,moved=0,lastX=0,lastY=0;
+  el.style.touchAction='none';
+  el.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY};lastX=e.clientX;lastY=e.clientY;moved=0});
+  el.addEventListener('pointermove',function(e){
+    if(!down)return;
+    var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;
+    moved+=Math.abs(dx)+Math.abs(dy);
+    walkState.yaw-=dx*0.0042;
+    walkState.pitch=Math.max(-0.45,Math.min(0.45,walkState.pitch-dy*0.003));
+  });
+  el.addEventListener('pointerup',function(e){
+    var wasTap=down&&moved<8;down=null;
+    if(!wasTap)return;
+    var nx=(e.clientX/window.innerWidth)*2-1, ny=-(e.clientY/window.innerHeight)*2+1;
+    walkState.ray.setFromCamera({x:nx,y:ny},walkState.camera);
+    var hits=walkState.ray.intersectObjects(walkState.pickables);
+    if(hits.length)addToCart(hits[0].object.userData.productId,true);
+  });
+  el.addEventListener('pointercancel',function(){down=null});
+}
+function walkLoop(){
+  if(!walkState.open)return;
+  walkState.z+=(walkState.targetZ-walkState.z)*0.09;
+  var cam=walkState.camera;
+  cam.position.set(0,1.65+Math.sin(Date.now()/420)*0.012,walkState.z);
+  cam.rotation.order='YXZ';cam.rotation.y=walkState.yaw;cam.rotation.x=walkState.pitch;
+  walkState.renderer.render(walkState.scene,cam);
+  walkState.raf=requestAnimationFrame(walkLoop);
+}
+function openWalk(){
+  $('walk').classList.add('show');
+  document.body.style.overflow='hidden';
+  if(!buildWalk()){$('walk-fallback').style.display='grid';return}
+  $('walk-fallback').style.display='none';
+  walkState.open=true;updateCartBar();walkLoop();
+}
+function closeWalk(){
+  walkState.open=false;
+  if(walkState.raf)cancelAnimationFrame(walkState.raf);
+  $('walk').classList.remove('show');
+  document.body.style.overflow='';
+}
+$('walk-fwd').addEventListener('click',function(){walkState.targetZ=Math.max(-29.5,walkState.targetZ-3.6)});
+$('walk-back').addEventListener('click',function(){walkState.targetZ=Math.min(7.5,walkState.targetZ+3.6)});
+
+/* init */
+renderChips();renderGrid();renderOwner();
+</script>
+</body>
+</html>
