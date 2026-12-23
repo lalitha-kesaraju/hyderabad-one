@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Seas Hotel Dubai — The Wedding Enquiry Desk</title>
+<meta name="description" content="Sample workflow for Haldi, Mehndi, Sangeet and Nikah wedding enquiries at Seven Seas Hotel Dubai.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#451826;--plum2:#6b2438;--ivory:#faf6ef;--sand:#c9a227;--rose:#e8d5c4;--ink:#2b2126;--grey:#5c5257;--line:#e3d8ce;--soft:#f3eae0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.65}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;color:var(--plum);margin:0 0 14px}
+h2{font-size:clamp(30px,4.5vw,46px)}h3{font-size:21px}p{color:var(--grey);margin:0 0 16px}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--sand);margin-bottom:12px}
+section{padding:84px 0}.alt{background:#fff}.dark{background:var(--plum);color:#fff}.dark h2,.dark h3{color:#fff}.dark p{color:#e9d9d2}
+nav{position:fixed;inset:0 0 auto;z-index:10;background:rgba(69,24,38,.92);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Fraunces,serif;font-size:19px}.brand span{color:var(--sand)}nav a{color:#f3e7dc;text-decoration:none;font-size:13px;margin-left:20px}
+@media(max-width:760px){nav a{display:none}}
+.hero{min-height:96vh;display:flex;align-items:center;text-align:center;color:#fff;padding:130px 0 90px;background:linear-gradient(rgba(45,12,24,.72),rgba(45,12,24,.78)),url('https://www.sevenseashotel.ae/weddings/hero-bg.webp') center/cover}
+.hero h1{color:#fff;font-size:clamp(48px,8vw,92px);font-weight:600}.hero p{color:#f0e2d8;font-size:18px;max-width:760px;margin:18px auto}
+.rule{width:72px;height:2px;background:var(--sand);margin:26px auto}.functions{letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-size:13px}
+.btn{display:inline-block;background:var(--sand);color:#2b1a05;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;margin:8px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #d9c3b2}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g4,.g3{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}section{padding:60px 0}}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:26px}.alt .card{background:var(--ivory)}
+.stat{text-align:center}.stat b{display:block;font-family:Fraunces,serif;font-size:30px;color:var(--plum);margin-bottom:6px}.stat span{color:var(--grey);font-size:14px}
+.fn{overflow:hidden;padding:0;background:#fff}.fn img{width:100%;height:220px;object-fit:cover;display:block}.fn div{padding:22px}
+.num{font-family:Fraunces,serif;font-size:42px;color:var(--sand);line-height:1}
+.callout{border-left:4px solid var(--sand);background:var(--soft);padding:24px 26px;border-radius:0 16px 16px 0;margin:28px 0}
+.sample{display:inline-block;background:var(--plum);color:#fff;font-size:11px;letter-spacing:.16em;font-weight:700;padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.chat{max-width:760px;margin:28px auto;background:#efe7dc;border:1px solid var(--line);border-radius:24px;padding:24px}
+.bubble{max-width:82%;padding:14px 17px;border-radius:18px;margin:12px 0;background:#fff;box-shadow:0 2px 10px rgba(69,24,38,.07)}
+.bubble.me{margin-left:auto;background:#e7f0e9}.bubble small{display:block;font-weight:700;color:var(--plum2);margin-bottom:5px}.bubble p{margin:0;color:var(--ink)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.tab{border:1px solid var(--plum);background:transparent;color:var(--plum);padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--plum);color:#fff}.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}.panel.active{display:block}
+.panel blockquote{font-family:Fraunces,serif;font-size:21px;color:var(--plum);margin:14px 0;line-height:1.45}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:14px}
+th{background:var(--plum);color:#fff;text-align:left;padding:13px}td{padding:13px;border-top:1px solid var(--line);color:var(--grey);vertical-align:top}td:first-child{color:var(--ink);font-weight:600}
+.tablewrap{overflow-x:auto;border-radius:16px}.review{font-style:italic}.stars{color:var(--sand);letter-spacing:2px}
+footer{background:#2e0f1a;color:#dcc9bd;padding:54px 0;text-align:center}footer b{color:#fff;font-family:Fraunces,serif;font-size:22px}
+.pill{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;margin:4px;font-size:13px;color:var(--plum)}
+
+.chatdemo{background:var(--plum);border-radius:28px;padding:34px;color:#fff}
+.chatbox{background:#efe7dc;border-radius:22px;padding:18px;min-height:340px;max-height:520px;overflow:auto}
+.msg{max-width:84%;padding:12px 15px;border-radius:16px;margin:10px 0;background:#fff;color:var(--ink);line-height:1.55}
+.msg.me{margin-left:auto;background:#e7f0e9}.msg small{display:block;font-weight:700;color:var(--plum2);margin-bottom:4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.quick button{border:1px solid var(--rose);background:transparent;color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:600}
+.quick button:hover{background:rgba(255,255,255,.14)}
+.chatform{display:flex;gap:10px}.chatform input{flex:1;border:0;border-radius:999px;padding:14px 18px;font:inherit;min-width:0}
+.chatform button{background:var(--sand);border:0;border-radius:999px;padding:14px 22px;font-weight:700;cursor:pointer}
+.typing{opacity:.75;font-style:italic}
+#chatFab{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--plum);color:#fff;border:2px solid var(--sand);border-radius:999px;padding:14px 20px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.28);cursor:pointer}
+</style></head><body>
+<nav><div class="wrap"><div class="brand">Seven Seas <span>·</span> Wedding Enquiry Desk</div><div><a href="#summary">Summary</a><a href="#leakage">Leakage</a><a href="#sample">Sample</a><a href="#board">Date board</a><a href="#pilot">Pilot</a></div></div></nav>
+<header class="hero"><div class="wrap">
+<div class="kicker">Seven Seas Hotel · Dubai</div><h1>The Wedding<br>Enquiry Desk</h1>
+<div class="functions">Haldi · Mehndi · Sangeet · Nikah</div><div class="rule"></div>
+<p>Sample workflow and operating system for wedding enquiries — initial response, follow-up, date coordination and review management.</p>
+<p style="font-size:14px">Prepared for the Seven Seas Hotel Dubai team · SA Technologies, Hyderabad · December 2026</p>
+<a class="btn" href="#sample">See one family, start to finish</a><a class="btn ghost" href="#summary">Read the summary</a>
+</div></header>
+<section id="summary"><div class="wrap">
+<div class="kicker">For internal review</div><h2>The one-page summary</h2>
+<p>Seven Seas already sells the celebration: Haldi, Mehndi, Sangeet and Nikah under one roof at Al Nahda 1, minutes from Dubai International Airport. The gap this proposal closes is not the venue. It is what happens between a family first asking and your team confirming the date.</p>
+<p>A multi-function wedding enquiry is rarely one question. It is four functions, two or three possible dates, a guest count that moves, rooms for family flying in, and a decision made by people who are not all in the room. Families ask two or three hotels in the same evening. The hotel that replies clearly, checks the dates and follows up on schedule is usually the hotel that gets the visit, and the visit is where the booking is won.</p>
+<div class="grid g4">
+<div class="card stat"><b>Within 1 hour</b><span>structured first reply to every new wedding enquiry</span></div>
+<div class="card stat"><b>Day 2 · 5 · 9</b><span>follow-up on schedule, each time adding something useful</span></div>
+<div class="card stat"><b>Every evening</b><span>one scoreboard: enquiries, dates pending, visits, closures</span></div>
+<div class="card stat"><b>Within 24 hours</b><span>every review answered or drafted for your approval</span></div></div>
+<div class="grid g2" style="margin-top:28px">
+<div><h3>What stays with your team</h3><p>Price. Date holds. Menu and package terms. Contract and final confirmation. Nothing in this desk quotes, holds or confirms on its own. We run the answering, chasing, coordinating and reporting around your decisions, so your events team spends its time with families who are ready to decide, not with inboxes.</p></div>
+<div><h3>What you are being asked to approve</h3><p>A <strong>30-day pilot on wedding enquiries only</strong>, with no lock-in after. In those 30 days your team sees every enquiry answered, followed up and reported daily. If the desk does not earn its place, it stops there, and the register of every enquiry and its outcome stays with you. Commercial details will be shared separately for your consideration.</p></div>
+</div></div></section>
+<section class="alt"><div class="wrap">
+<div class="kicker">One celebration, four functions</div><h2>Understood as one wedding, not four separate enquiries</h2>
+<div class="grid g4">
+<article class="card fn"><img src="https://www.sevenseashotel.ae/weddings/haldi-function.jpg" alt="Haldi celebration at Seven Seas Hotel"><div><h3>Haldi</h3><p>Morning timing, family space, guest count and rooms tracked against the family's preferred dates.</p></div></article>
+<article class="card fn"><img src="https://www.sevenseashotel.ae/weddings/mehendi.jpg" alt="Mehndi celebration at Seven Seas Hotel"><div><h3>Mehndi</h3><p>Seating, artists, family flow and the next function's timing held in the same register.</p></div></article>
+<article class="card fn"><img src="https://www.sevenseashotel.ae/weddings/sangeet.jpg" alt="Sangeet celebration at Seven Seas Hotel"><div><h3>Sangeet</h3><p>Evening stage, sound, guest count and visit notes prepared before your team meets the family.</p></div></article>
+<article class="card fn"><img src="https://www.sevenseashotel.ae/weddings/nikah-ceremony.jpg" alt="Nikah ceremony at Seven Seas Hotel"><div><h3>Nikah</h3><p>A serene ceremony, elders' requirements and date confirmation handled with care and clarity.</p></div></article>
+</div></div></section>
+<section id="leakage"><div class="wrap">
+<div class="kicker">The problem behind the problem</div><h2>Where wedding enquiries quietly leak</h2>
+<p>Most hotels do not lose wedding bookings on price first. They lose them in the hours and days around the quote, in places nobody is watching.</p>
+<div class="grid g2">
+<div class="card"><div class="num">01</div><h3>The evening enquiry</h3><p>Families plan weddings after work. The enquiry lands at 8 pm, gets seen between check-ins, and is answered next morning — by which time two other hotels have already replied with dates and packages. You are compared on a reply you never sent.</p></div>
+<div class="card"><div class="num">02</div><h3>The four-function puzzle</h3><p>Haldi and Mehndi one day, Sangeet the next evening, Nikah the following morning. Answered in fragments across shifts, the family never gets one clear picture. Confusion reads as disorganisation.</p></div>
+<div class="card"><div class="num">03</div><h3>The silent follow-up</h3><p>First reply goes out. Then the family goes quiet while elders decide. Nobody owns day 3, day 5, day 9 — so nobody follows up, or three people chase on the same day.</p></div>
+<div class="card"><div class="num">04</div><h3>The unanswered review</h3><p>A glowing review and a sharp one both sit unanswered while the next family reads them before enquiring. Your next enquiry decides on reviews you never responded to.</p></div></div>
+<div class="callout"><h3>The number nobody currently sees</h3><p>Most hotels can say how many weddings they hosted. Far fewer can say how many enquiries arrived, how many were answered within the hour, how many reached a visit, and why the rest were lost: date, price, or silence. That lost-reason register is the real product of this desk.</p></div>
+<h3>Why software alone does not fix this</h3><p>Booking engines, PMS platforms and CRM tools store an enquiry once someone enters it. They do not answer the family at 8 pm, notice a hold expires tomorrow, or write the day-5 follow-up in a tone a family trusts. This desk is the named team operating daily beside your existing systems. Nothing needs to be replaced.</p>
+</div></section>
+<section class="dark"><div class="wrap">
+<div class="kicker">The operating system</div><h2>One desk, four jobs, every day</h2>
+<div class="grid g4">
+<div class="card"><h3>1. Answer</h3><p>Every enquiry entered in one register the same day and answered within the hour in working coverage, confirming functions, dates, guest counts and rooms.</p></div>
+<div class="card"><h3>2. Coordinate dates</h3><p>Preferred and alternate dates sent to your contact as one clear note. Holds and expiry relayed exactly as your team states them.</p></div>
+<div class="card"><h3>3. Follow up</h3><p>Day 2, 5 and 9 follow-ups, visits fixed with notes in advance, every enquiry closed as booked or lost with reason.</p></div>
+<div class="card"><h3>4. Protect reputation</h3><p>Reviews checked daily, replies drafted for approval, negative reviews escalated to your team the same day.</p></div></div>
+<p style="margin-top:26px"><strong style="color:#fff">The register:</strong> family and source · functions and dates · guests and rooms · stage, next step and owner · outcome and lost reason. Nothing lives in one person's phone.</p>
+</div></section>
+<section id="sample" class="alt"><div class="wrap">
+<span class="sample">Sample only</span>
+<div class="kicker">Sample workflow</div><h2>One family, start to finish</h2>
+<p>The family, dates, guest counts and messages below are illustrative. They are not real Seven Seas enquiries.</p>
+<p><strong>Tuesday, 7:42 pm.</strong> A family enquires on WhatsApp: Haldi and Mehndi for about 120 guests, Sangeet the next evening for 180, Nikah the following morning for 220, with roughly 25 rooms for family arriving from India and Sharjah. They are looking at two weekends next month and have asked two other Dubai hotels the same evening.</p>
+<div class="chat">
+<div class="bubble"><small>Family (sample) · 7:42 pm</small><p>Assalamu alaikum, we are planning our daughter's wedding functions next month. Haldi and Mehndi one day, Sangeet next evening, Nikah the morning after. Around 120 to 220 guests depending on function. Can you share availability and packages?</p></div>
+<div class="bubble me"><small>Seven Seas desk (sample) · 7:50 pm</small><p>Wa alaikum assalam, and congratulations to your family. Thank you for considering Seven Seas for the celebrations. So I can check the right spaces for each function, may I confirm the two weekends you have in mind, the expected guests for Haldi, Mehndi, Sangeet and Nikah separately, and whether you would also need rooms for family staying with us? I will confirm availability with our events team and come back to you with the next step.</p></div>
+</div>
+<p>That reply greets the family properly, shows all four functions were understood as one celebration, asks only what is needed to check dates, and promises a next step. It quotes no price and promises no date, because those are your team's to give.</p>
+<h3>Wednesday, 9:15 am — date coordination</h3>
+<p>The family's two weekends, function by function, go to your reservations / events contact as one note. Your team confirms what fits and whether a tentative hold can be placed, and until when. The desk relays exactly that the same morning: what is available, what is tentative, and the date by which they need to decide.</p>
+<div class="callout"><h3>Why this matters to the family</h3><p>They asked three hotels. One replied next morning asking them to call. One sent a generic package PDF. Seven Seas replied in eight minutes, understood all four functions, and by 10 am had told them precisely which dates work. That is the shortlist decided, before price is even discussed.</p></div>
+<h3>The follow-up schedule</h3>
+<div class="tabs" role="tablist">
+<button class="tab active" data-panel="d2">Day 2</button><button class="tab" data-panel="d5">Day 5</button><button class="tab" data-panel="d9">Day 9</button><button class="tab" data-panel="close">Closure</button></div>
+<div class="panel active" id="d2"><span class="sample">Sample wording</span><h3>Check the pack landed; offer the visit</h3><blockquote>“Good evening, I hope the details reached you well. Would it help to see the spaces set for a Sangeet evening? We can arrange a visit this week at a time that suits the family.”</blockquote></div>
+<div class="panel" id="d5"><span class="sample">Sample wording</span><h3>Add value: alternate date or clarification</h3><blockquote>“One update from our side: the second weekend is also open for the Nikah morning if that suits your family travelling in. Happy to hold the conversation on either weekend until you decide.”</blockquote></div>
+<div class="panel" id="d9"><span class="sample">Sample wording</span><h3>Gentle decision point, tied to hold expiry</h3><blockquote>“Just so you have it clearly: our team can keep the tentative dates until Thursday. After that we would need to release them for other enquiries. Tell us what would help you decide and we will arrange it.”</blockquote></div>
+<div class="panel" id="close"><h3>Booked, or closed with the reason recorded</h3><p>If the family books elsewhere, one courteous closing message, and the register records why: date, price, venue, or no response. No enquiry is chased beyond closure.</p></div>
+<div class="grid g2" style="margin-top:30px">
+<div><h3>The site visit</h3><p>The desk fixes the appointment and shares notes in advance: functions, guest counts, dates, rooms, questions already asked, and anything sensitive. Your team meets a prepared family. Price and contracting happen face to face, with your team.</p></div>
+<div><h3>After the functions</h3><p>The desk checks in once, thanks the family, and invites a review while the celebration is fresh. A family that felt looked after from the first message recommends the hotel to the next wedding.</p></div>
+</div></div></section>
+<section id="board"><div class="wrap">
+<span class="sample">Sample data</span>
+<div class="kicker">Date coordination</div><h2>The board your team sees</h2>
+<div class="tablewrap"><table><thead><tr><th>Family (sample)</th><th>Functions and guests</th><th>Dates asked</th><th>Status</th><th>Next step</th></tr></thead><tbody>
+<tr><td>Family A</td><td>Haldi, Mehndi, Sangeet, Nikah — 120 to 220</td><td>Weekend 1 or 2</td><td>Tentative hold, expires Thursday</td><td>Family decision; desk reminds Day 9</td></tr>
+<tr><td>Family B</td><td>Nikah + reception — 200</td><td>Single Saturday</td><td>Proposal pack sent</td><td>Day-2 follow-up by desk</td></tr>
+<tr><td>Family C</td><td>Mehndi + Sangeet — 140</td><td>Friday evening</td><td>Site visit fixed</td><td>Your events team; notes shared</td></tr>
+<tr><td>Family D</td><td>Haldi — 80</td><td>Date unavailable</td><td>Alternate offered</td><td>Awaiting family; closes Day 9</td></tr>
+<tr><td>Family E</td><td>Sangeet — 180</td><td>Weekend 1</td><td>Closed — booked elsewhere</td><td>Reason recorded: date</td></tr>
+</tbody></table></div>
+<p style="margin-top:18px">Holds are the quiet risk in wedding sales: a date blocked without a decision cannot be sold, and a hold released without warning loses the family. Every hold, expiry and owner stays visible, and expiries are flagged before they lapse, never after.</p>
+<div class="kicker" style="margin-top:54px">Review management</div><h2>Every review answered within 24 hours</h2>
+<p>Checked daily across Google, TripAdvisor and booking platforms. Positive reviews thanked specifically, negative reviews acknowledged without argument and escalated the same day. No fake reviews, ever.</p>
+<div class="grid g2">
+<div class="card"><span class="sample">Sample</span><div class="stars">★★★★★</div><p class="review">“Nikah ceremony was beautiful, staff were respectful and the hall looked elegant. Food was very good.”</p><h3>Draft reply for your approval</h3><p>“Thank you for trusting Seven Seas with such a special morning for your family. We are glad the ceremony and the food lived up to the occasion, and we will pass your kind words to the team who looked after you. We hope to welcome your family again.”</p></div>
+<div class="card"><span class="sample">Sample</span><div class="stars">★★★☆☆</div><p class="review">“Sangeet was fun but parking took long and one lift was slow with so many guests.”</p><h3>Draft reply · escalated same day</h3><p>“Thank you for celebrating with us, and we are sorry the parking and lift waits took away from the evening. Your point is noted with our operations team so large functions are planned with this in mind. We would value the chance to host your family again and do better.”</p></div>
+</div></div></section>
+<section class="alt"><div class="wrap">
+<span class="sample">Sample data</span>
+<div class="kicker">Reporting</div><h2>The daily scoreboard, and the monthly truth</h2>
+<p>Every evening, one short scoreboard your team can read in a minute. Not another dashboard to learn.</p>
+<div class="grid g4">
+<div class="card stat"><b>6</b><span>new wedding enquiries today (sample)</span></div>
+<div class="card stat"><b>6 / 6</b><span>answered within the hour (sample)</span></div>
+<div class="card stat"><b>3</b><span>dates awaiting your confirmation (sample)</span></div>
+<div class="card stat"><b>2</b><span>site visits fixed this week (sample)</span></div></div>
+<div class="tablewrap" style="margin-top:24px"><table><tbody>
+<tr><td>New enquiries</td><td>6 — 4 WhatsApp, 1 email, 1 walk-in entered by front desk (sample)</td></tr>
+<tr><td>Answered within the hour</td><td>6 of 6; slowest first reply 42 minutes (sample)</td></tr>
+<tr><td>Awaiting your team</td><td>3 date confirmations, oldest named so nothing ages silently (sample)</td></tr>
+<tr><td>Follow-ups done</td><td>9 — day-2, day-5 and day-9 messages across live enquiries (sample)</td></tr>
+<tr><td>Visits and bookings</td><td>2 visits fixed; 1 booking confirmed by your team; 1 closed, reason: date unavailable (sample)</td></tr>
+<tr><td>Reviews</td><td>4 new, 4 replies drafted, 1 negative escalated to your team (sample)</td></tr>
+</tbody></table></div>
+<div class="callout"><h3>What success looks like after 30 days</h3><p>Not a promise of bookings; no honest desk can promise those, because price and date remain yours. Success is narrower and provable: every enquiry answered fast, followed up on schedule, coordinated cleanly, and closed with a reason — with the scoreboard to show it.</p></div>
+</div></section>
+
+<section id="chatbot"><div class="wrap">
+<span class="sample">Sample demo</span>
+<div class="kicker">Try it yourself</div><h2>Chat with the enquiry desk</h2>
+<p>This is a working sample of how a family enquiry would be answered. Tap a question or type your own — try mentioning Haldi, Mehndi, Sangeet or Nikah, your dates, guest count and rooms. The desk never quotes price, holds a date or confirms a booking; those go to your events team.</p>
+<div class="chatdemo">
+<div class="chatbox" id="chatBox" aria-live="polite"></div>
+<div class="quick">
+<button data-q="Assalamu alaikum, we are planning Haldi, Mehndi, Sangeet and Nikah next month for 180 guests. Are dates available?">Four functions, 180 guests</button>
+<button data-q="We need a Nikah hall for 220 guests and 25 rooms for family">Nikah + rooms</button>
+<button data-q="What is the price for a Sangeet evening?">Ask about price</button>
+<button data-q="Can you hold next Saturday for us?">Ask to hold a date</button>
+<button data-q="We would like to visit and see the hall">Book a visit</button>
+</div>
+<form class="chatform" id="chatForm"><input id="chatInput" placeholder="Type a sample wedding enquiry…" autocomplete="off"><button type="submit">Send</button></form>
+</div></div></section>
+<button id="chatFab" onclick="document.getElementById('chatbot').scrollIntoView({behavior:'smooth'})">Chat demo</button>
+<section id="pilot"><div class="wrap">
+<div class="kicker">Service levels and pilot plan</div><h2>Commitments you can hold us to</h2>
+<div><span class="pill">First response within 1 hour in coverage</span><span class="pill">Register updated same day</span><span class="pill">Hold expiries flagged in advance</span><span class="pill">Day 2 · 5 · 9 follow-up</span><span class="pill">Reviews drafted within 24 hours</span><span class="pill">Daily scoreboard every evening</span><span class="pill">No price quoted by the desk</span><span class="pill">No date held by the desk</span><span class="pill">Your data stays yours</span></div>
+<div class="grid g3" style="margin-top:30px">
+<div class="card"><h3>Week 1 · Setup</h3><p>Register built; reply wording, package details and escalation contact agreed; channels connected. Live enquiries enter the register from day one. One setup call, one approval of wording.</p></div>
+<div class="card"><h3>Weeks 2–3 · Live running</h3><p>Full desk operation: answering, date coordination, follow-up cadence, review drafts, visit fixing. Daily scoreboard to your team every evening.</p></div>
+<div class="card"><h3>Week 4 · Review</h3><p>Monthly summary with evidence: enquiries, response times, visits, bookings, lost reasons, review movement. Continue, expand, or stop with the register handed over.</p></div></div>
+<h2 style="margin-top:64px">Service packages</h2>
+<div class="grid g3">
+<div class="card"><h3>30-day pilot</h3><p><strong>Wedding enquiries only.</strong> Initial response, follow-up schedule, date coordination, daily scoreboard, review replies drafted for approval. Setup included, no lock-in after.</p></div>
+<div class="card"><h3>Wedding Enquiry Desk</h3><p><strong>Monthly, after pilot.</strong> Everything in the pilot, continuing daily, with weekly review note and monthly lost-reason summary. Rolling monthly.</p></div>
+<div class="card"><h3>Full Enquiry &amp; Review Desk</h3><p><strong>Monthly.</strong> Wedding desk plus room, group and corporate event enquiries, and full review management within your pre-approved wording.</p></div></div>
+<div class="callout"><h3>Next step</h3><p>Please review this sample workflow first. Once your team confirms the format looks right, we will share the commercial proposal for the pilot and monthly packages separately, so the commercials are judged against the working sample you have seen.</p>
+<p>From your side, the pilot needs three things only: one named contact who confirms dates and price, your current wedding package details with approved wording, and the enquiry channels to watch.</p></div>
+</div></section>
+<footer><div class="wrap"><b>SA Technologies</b><p>Hyderabad, India · Rohith Kesaraju, Founder</p>
+<p style="font-size:13px">All families, dates, messages and figures marked SAMPLE are illustrative examples of format and workflow. They are not real Seven Seas enquiries, bookings or results.</p></div></footer>
+<script>
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');document.getElementById(b.dataset.panel).classList.add('active');});});
+
+const box=document.getElementById('chatBox');
+function addMsg(text,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML='<small>'+(me?'You (sample family)':'Seven Seas desk (sample)')+'</small>'+text;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;}
+function reply(q){
+ const t=q.toLowerCase();let r='';
+ const fns=['haldi','mehndi','mehendi','sangeet','nikah'].filter(f=>t.includes(f));
+ const guests=(t.match(/(\d{2,4})\s*(guests|people|pax)/)||[])[1];
+ const rooms=(t.match(/(\d{1,3})\s*rooms/)||[])[1];
+ if(t.includes('price')||t.includes('cost')||t.includes('package')||t.includes('rate')){
+  r='Thank you for asking. I will not quote a price here — our events team confirms packages and pricing directly, so you receive exact details for your functions and guest count. May I take your preferred dates and expected guests for each function? I will pass them to the team today and follow up with their reply.';
+ } else if(t.includes('hold')||t.includes('book')&&t.includes('date')||t.includes('confirm')){
+  r='I understand those dates matter to your family. I cannot hold or confirm a date myself — that decision stays with our events team. What I will do now is send them your preferred and alternate dates as one clear note, and come back to you the same day with what they confirm, including any tentative hold and its expiry.';
+ } else if(t.includes('visit')||t.includes('see the hall')||t.includes('tour')){
+  r='Of course, we would be glad to show you the spaces. Which day suits your family, and who will be joining? I will fix the visit with our events team and share your functions, guest count and questions with them in advance, so they are prepared when you arrive.';
+ } else if(fns.length||guests||rooms){
+  const fnText=fns.length?(' for '+fns.map(f=>f[0].toUpperCase()+f.slice(1)).join(', ')):'';
+  const gText=guests?(', around '+guests+' guests'):'';
+  const rText=rooms?(', with '+rooms+' rooms for family'):'';
+  r='Wa alaikum assalam, and congratulations to your family. Thank you for considering Seven Seas'+fnText+gText+rText+'. So I can check the right spaces, may I confirm your preferred dates, the expected guests for each function separately, and whether you need rooms for family staying with us? I will send the dates to our events team today, relay exactly what they confirm, and follow up on schedule until you decide.';
+ } else if(t.includes('review')||t.includes('complaint')){
+  r='Thank you for telling us. Every review is checked daily, a reply is drafted for our team to approve within 24 hours, and anything needing service recovery is escalated to them the same day.';
+ } else {
+  r='Wa alaikum assalam, and thank you for considering Seven Seas for your family celebration. To help properly, may I know which functions you are planning — Haldi, Mehndi, Sangeet, Nikah — your preferred dates, expected guests, and whether you need rooms? I will check with our events team and come back with the next step.';
+ }
+ const typing=addMsg('<span class="typing">Seven Seas desk is typing…</span>',false);
+ setTimeout(()=>{typing.remove();addMsg(r,false);},650);
+}
+function send(q){if(!q.trim())return;addMsg(q.replace(/</g,'&lt;'),true);reply(q);}
+document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>send(b.dataset.q));
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('chatInput');send(i.value);i.value='';});
+addMsg('Assalamu alaikum, welcome to Seven Seas Hotel Dubai. Are you planning Haldi, Mehndi, Sangeet or Nikah with us? Tell me your dates and guest count, and I will guide you to the next step.',false);
+</script></body></html>
