@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KADA Fitness, Uppal — Sample Gym Website</title>
+<meta name="description" content="Sample gym website: tour the floor, learn the machines, plan your week and book a free trial. Dummy gym, dummy data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#f4f1e8; --paper:#fbf9f3; --ink:#16150f; --ink2:#3d3b31;
+  --volt:#c8f31d; --volt-dark:#5d7a00; --line:#16150f; --muted:#6d6a5c;
+  --red:#c93a22; --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Noto Sans Telugu",system-ui,sans-serif;background:var(--bone);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3,.display{font-family:Oswald,"Noto Sans Telugu",sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.samplebar{background:var(--ink);color:var(--bone);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 14px}
+.samplebar b{color:var(--volt)}
+header{position:sticky;top:0;z-index:50;background:var(--bone);border-bottom:2px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{font-family:Oswald,sans-serif;font-weight:700;font-size:26px;letter-spacing:.04em;text-transform:uppercase}
+.logo span{background:var(--volt);padding:0 7px;border:2px solid var(--line)}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--muted);margin-top:1px}
+.navlinks{display:none;gap:20px;margin-left:auto;font-size:14px;font-weight:600}
+.navlinks a{color:var(--ink);text-decoration:none}
+.navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.langtog{margin-left:auto;display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.langtog button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;padding:7px 13px;cursor:pointer;color:var(--ink)}
+.langtog button.on{background:var(--ink);color:var(--volt)}
+.btn{display:inline-block;background:var(--volt);color:var(--ink);border:2px solid var(--line);border-radius:999px;
+  font-weight:800;font-size:15px;padding:13px 24px;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);
+  transition:transform .12s,box-shadow .12s;font-family:inherit;text-align:center}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.dark{background:var(--ink);color:var(--bone);box-shadow:4px 4px 0 rgba(22,21,15,.35)}
+.btn.small{padding:9px 16px;font-size:13.5px;box-shadow:3px 3px 0 var(--ink)}
+section{padding:56px 0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--volt-dark);margin-bottom:10px}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:3px;background:var(--volt);border:1px solid var(--line);vertical-align:middle;margin-right:10px}
+h2{font-size:clamp(30px,6vw,46px);font-weight:600;margin-bottom:12px}
+.lede{color:var(--ink2);max-width:640px;font-size:16.5px}
+/* hero */
+.hero{padding:38px 0 54px;border-bottom:2px solid var(--line)}
+.hero-grid{display:grid;gap:30px}
+.hero h1{font-size:clamp(44px,11vw,84px);font-weight:700}
+.hero h1 .hl{background:var(--volt);padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.sub{font-size:17.5px;color:var(--ink2);max-width:540px;margin:18px 0 24px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-note{font-size:13px;color:var(--muted);font-weight:600}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:340px;object-fit:cover;border:2px solid var(--line);border-radius:var(--radius);box-shadow:10px 10px 0 var(--volt)}
+.hero-tag{position:absolute;left:14px;bottom:14px;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;max-width:270px}
+.hero-tag b{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:16px;letter-spacing:.03em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:34px;background:var(--paper)}
+.stats div{padding:16px 14px;text-align:center}
+.stats div+div{border-left:2px solid var(--line)}
+.stats b{font-family:Oswald,sans-serif;font-size:26px;display:block;line-height:1}
+.stats span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* tour */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 20px}
+.tab{font:inherit;font-weight:700;font-size:14.5px;padding:10px 18px;border:2px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer}
+.tab.on{background:var(--ink);color:var(--volt)}
+.tour-card{display:grid;border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper);box-shadow:8px 8px 0 rgba(22,21,15,.14)}
+.tour-card img{width:100%;height:280px;object-fit:cover}
+.tour-body{padding:24px}
+.tour-body h3{font-size:28px;margin-bottom:8px}
+.tour-body p{color:var(--ink2)}
+.tour-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;background:var(--bone)}
+.chip b{color:var(--volt-dark)}
+/* machines */
+#machines{background:var(--ink);color:var(--bone)}
+#machines .lede{color:#cfcaba}
+#machines .eyebrow{color:var(--volt)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 20px}
+.fbtn{font:inherit;font-weight:700;font-size:14px;padding:9px 17px;border:2px solid var(--bone);border-radius:999px;background:transparent;color:var(--bone);cursor:pointer}
+.fbtn.on{background:var(--volt);color:var(--ink);border-color:var(--volt)}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mcard{border:2px solid #454233;border-radius:var(--radius);overflow:hidden;background:#201f16;cursor:pointer;text-align:left;font:inherit;color:var(--bone);padding:0;width:100%}
+.mcard img{width:100%;height:130px;object-fit:cover}
+.mcard .mb{padding:13px 15px}
+.mcard h3{font-size:19px;margin-bottom:3px}
+.mcard span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--volt)}
+.mcard.sel{border-color:var(--volt);box-shadow:0 0 0 2px var(--volt)}
+.mdetail{margin-top:20px;border:2px solid var(--volt);border-radius:var(--radius);background:#201f16;padding:24px}
+.mdetail h3{font-size:30px;color:var(--volt)}
+.mdetail .te{font-family:"Noto Sans Telugu",sans-serif;font-size:17px;margin:10px 0 4px;color:#fff}
+.mcols{display:grid;gap:20px;margin-top:16px}
+.mcols h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--volt);margin-bottom:8px}
+.mcols ol,.mcols ul{padding-left:20px;color:#e6e2d2;font-size:15px}
+.mcols li{margin-bottom:6px}
+.mistake{border-left:4px solid var(--red);padding:4px 0 4px 14px;color:#e6e2d2;font-size:15px}
+/* builder */
+.builder{display:grid;gap:22px;margin-top:28px}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:8px 8px 0 rgba(22,21,15,.14)}
+.panel h3{font-size:24px;margin-bottom:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:inherit;font-size:14px;font-weight:700;padding:9px 15px;border:2px solid var(--line);border-radius:999px;background:var(--bone);cursor:pointer}
+.seg button.on{background:var(--volt)}
+select,input[type=text],input[type=tel],input[type=number]{font:inherit;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.target{border:2px solid var(--line);border-radius:8px;padding:14px;background:var(--bone);text-align:center}
+.target b{font-family:Oswald,sans-serif;font-size:30px;display:block;line-height:1}
+.target span{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.split{list-style:none}
+.split li{display:flex;gap:12px;padding:11px 0;border-bottom:1.5px dashed #c9c3ae;font-size:15px}
+.split li:last-child{border-bottom:0}
+.split .d{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;min-width:92px}
+.split .rest{color:var(--muted)}
+.meals{list-style:none;margin-top:6px}
+.meals li{padding:12px 0;border-bottom:1.5px dashed #c9c3ae;font-size:15px}
+.meals li:last-child{border-bottom:0}
+.meals b{display:block}
+.meals .mp{float:right;font-weight:800;color:var(--volt-dark);font-size:13.5px}
+.meals small{color:var(--muted);display:block;margin-top:2px}
+.fine{font-size:12.5px;color:var(--muted);margin-top:14px}
+/* booking */
+#trial{background:#e9e4d2;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.book-grid{display:grid;gap:22px;margin-top:28px}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.datebtn{font:inherit;border:2px solid var(--line);border-radius:8px;background:#fff;padding:10px 2px;cursor:pointer;text-align:center}
+.datebtn small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.datebtn b{font-family:Oswald,sans-serif;font-size:19px}
+.datebtn.on{background:var(--volt)}
+.datebtn.on small{color:var(--ink)}
+.slots{display:flex;flex-wrap:wrap;gap:9px}
+.slot{font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border:2px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
+.slot.on{background:var(--ink);color:var(--volt)}
+.slot:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.err{color:var(--red);font-size:13.5px;font-weight:700;margin-top:7px;display:none}
+.confirm{display:none;border:2px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:24px;box-shadow:8px 8px 0 var(--volt)}
+.confirm.show{display:block}
+.confirm .code{font-family:Oswald,sans-serif;font-size:34px;letter-spacing:.06em}
+.wa{margin-top:18px;background:#e7f3dc;border:1.5px solid #9db98a;border-radius:12px;padding:14px 16px;font-size:14.5px;max-width:420px}
+.wa small{display:block;color:#5b7350;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.wa .te{font-family:"Noto Sans Telugu",sans-serif}
+/* owner desk */
+.desk-counters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 18px}
+.dcount{border:2px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:16px;text-align:center}
+.dcount b{font-family:Oswald,sans-serif;font-size:34px;display:block;line-height:1}
+.dcount span{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dcount.hot{background:var(--volt)}
+.desk-list{display:grid;gap:12px}
+.ditem{display:grid;gap:10px;border:2px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:16px 18px}
+.ditem.done{opacity:.55}
+.ditem .who{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ditem .who b{font-size:16.5px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line)}
+.tag.new{background:var(--volt)} .tag.noshow{background:#f3c1b4} .tag.absent{background:#f7e3a1} .tag.renewal{background:#cfe0f5}
+.ditem p{color:var(--ink2);font-size:14.5px}
+.ditem .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ditem .status{font-size:13px;font-weight:800;color:var(--volt-dark)}
+.acts button{font:inherit;font-size:13.5px;font-weight:800;padding:9px 16px;border:2px solid var(--line);border-radius:999px;background:var(--bone);cursor:pointer}
+.acts button.primary{background:var(--ink);color:var(--volt)}
+.acts button:disabled{opacity:.4;cursor:default}
+.desk-frame{margin-top:26px;border:2px solid var(--line);border-radius:var(--radius);background:var(--ink);color:var(--bone);padding:26px}
+.desk-frame h3{font-size:clamp(24px,5vw,34px);color:var(--volt);margin-bottom:8px}
+.desk-frame p{color:#d8d3c0;max-width:680px}
+footer{background:var(--ink);color:#b9b49e;padding:38px 0 110px;font-size:14px}
+footer .logo{color:var(--bone);margin-bottom:10px}
+footer a{color:var(--volt)}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bone);border-top:2px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.sticky-cta .btn{width:100%}
+@media(min-width:820px){
+  .navlinks{display:flex}.langtog{margin-left:0}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}
+  .hero-photo img{height:460px}
+  .tour-card{grid-template-columns:1.15fr .85fr}.tour-card img{height:100%;min-height:360px}
+  .mgrid{grid-template-columns:repeat(4,1fr)}.mcols{grid-template-columns:1.2fr .8fr .8fr}
+  .builder,.book-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .ditem{grid-template-columns:1fr auto;align-items:center}
+  .sticky-cta{display:none}
+  footer{padding-bottom:44px}
+  section{padding:72px 0}
+}
+</style>
+</head>
+<body>
+<div class="samplebar">Sample website &middot; <b>Dummy gym, dummy names</b> &middot; Built to show owners what theirs could look like</div>
+<header>
+  <div class="wrap nav">
+    <div class="logo">KADA <span>Fitness</span><small>Uppal &middot; Hyderabad</small></div>
+    <nav class="navlinks">
+      <a href="#tour" data-i18n="navTour">Tour</a>
+      <a href="#machines" data-i18n="navMachines">Machines</a>
+      <a href="#plan" data-i18n="navPlan">Your week</a>
+      <a href="#desk" data-i18n="navDesk">Owner desk</a>
+    </nav>
+    <div class="langtog" role="group" aria-label="Language">
+      <button id="langEn" class="on" type="button">EN</button>
+      <button id="langTe" type="button">తెలుగు</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="heroEyebrow">For gym owners who lose enquiries after hours</p>
+        <h1 data-i18n-html="heroH1">Your gym sells itself. <span class="hl">Even at 11 pm.</span></h1>
+        <p class="sub" data-i18n="heroSub">The shutter is down, but a new member is still deciding. Let them walk your floor, learn your machines and book a free trial from their phone — then make sure nobody who enquired is ever forgotten.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#trial" data-i18n="bookTrial">Book a free trial</a>
+          <a class="btn dark" href="#tour" data-i18n="seeTour">Walk the floor first</a>
+        </div>
+        <p class="hero-note" style="margin-top:14px" data-i18n="heroNote">Try every button on this page. It all works.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1100&q=80&auto=format&fit=crop" alt="Dumbbell rack and training floor inside a gym">
+        <div class="hero-tag"><b data-i18n="heroTagB">Open 5 am – 10 pm</b><span data-i18n="heroTagS">Morning and evening batches, all seven days.</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>4</b><span data-i18n="statZones">Training zones</span></div>
+      <div><b>8</b><span data-i18n="statMachines">Machines explained</span></div>
+      <div><b>1</b><span data-i18n="statTrial">Free trial, booked here</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="tour">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="tourEyebrow">Step 1 · The tour</p>
+    <h2 data-i18n="tourH2">See the floor before you step on it</h2>
+    <p class="lede" data-i18n="tourLede">Most people never walk in because they do not know what is inside. Show them every zone, with timings, before they ask.</p>
+    <div class="tabs" id="zoneTabs" role="tablist"></div>
+    <div class="tour-card">
+      <img id="zoneImg" src="" alt="">
+      <div class="tour-body">
+        <h3 id="zoneName"></h3>
+        <p id="zoneDesc"></p>
+        <div class="tour-meta" id="zoneMeta"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="machines">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="machEyebrow">Step 2 · Machine guide</p>
+    <h2 data-i18n="machH2">First day? Start here, not lost</h2>
+    <p class="lede" data-i18n="machLede">New members quietly quit when they feel foolish on the floor. Every station explained in plain words — with one line in Telugu.</p>
+    <div class="filters" id="machineFilters"></div>
+    <div class="mgrid" id="machineGrid"></div>
+    <div class="mdetail" id="machineDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="planEyebrow">Step 3 · Workout and food</p>
+    <h2 data-i18n="planH2">Your week, planned in ten seconds</h2>
+    <p class="lede" data-i18n="planLede">Pick a goal. The page builds a weekly split and a day of food around your weight — the same first plan a trainer would sketch on day one.</p>
+    <div class="builder">
+      <div class="panel">
+        <h3 data-i18n="planInputs">Tell us about you</h3>
+        <div class="field"><label data-i18n="lblGoal">Goal</label>
+          <div class="seg" id="segGoal">
+            <button type="button" data-v="fatloss" class="on">Lose fat</button>
+            <button type="button" data-v="muscle">Build muscle</button>
+            <button type="button" data-v="fit">Stay fit</button>
+          </div></div>
+        <div class="field"><label data-i18n="lblLevel">Experience</label>
+          <div class="seg" id="segLevel">
+            <button type="button" data-v="beginner" class="on">Beginner</button>
+            <button type="button" data-v="intermediate">6+ months</button>
+          </div></div>
+        <div class="field"><label data-i18n="lblDays">Days a week</label>
+          <div class="seg" id="segDays">
+            <button type="button" data-v="3" class="on">3 days</button>
+            <button type="button" data-v="4">4 days</button>
+            <button type="button" data-v="5">5 days</button>
+            <button type="button" data-v="6">6 days</button>
+          </div></div>
+        <div class="field"><label for="weight" data-i18n="lblWeight">Your weight (kg)</label>
+          <input type="number" id="weight" value="75" min="35" max="180" inputmode="numeric"></div>
+        <div class="field"><label data-i18n="lblFood">Food</label>
+          <div class="seg" id="segFood">
+            <button type="button" data-v="veg" class="on">Vegetarian</button>
+            <button type="button" data-v="nonveg">Non-vegetarian</button>
+          </div></div>
+        <button class="btn" id="buildPlan" type="button" data-i18n="buildBtn">Build my week</button>
+        <p class="fine">Sample plan for a healthy adult. A trainer adjusts it after seeing you train — that part stays human.</p>
+      </div>
+      <div class="panel" aria-live="polite">
+        <h3 data-i18n="planOut">Your plan</h3>
+        <div class="targets">
+          <div class="target"><b id="kcalOut">–</b><span>Calories / day</span></div>
+          <div class="target"><b id="proteinOut">–</b><span>Protein / day</span></div>
+        </div>
+        <ul class="split" id="splitOut"></ul>
+        <h3 style="margin-top:22px" data-i18n="foodOut">One day of food</h3>
+        <ul class="meals" id="mealsOut"></ul>
+        <p class="fine" id="foodTotal"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trial">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="trialEyebrow">Step 4 · Free trial</p>
+    <h2 data-i18n="trialH2">Book it now, not “sometime”</h2>
+    <p class="lede" data-i18n="trialLede">Pick a day and a time. No calls, no waiting for a reply. The booking lands on the owner’s list below the second you confirm.</p>
+    <div class="book-grid">
+      <div class="panel">
+        <div class="field"><label data-i18n="lblDay">Pick a day</label><div class="dates" id="dateRow"></div></div>
+        <div class="field"><label data-i18n="lblTime">Pick a time</label><div class="slots" id="slotRow"></div></div>
+        <div class="field"><label for="bkName" data-i18n="lblName">Your name</label>
+          <input type="text" id="bkName" placeholder="e.g. Sravani" autocomplete="name">
+          <p class="err" id="errName">Please enter your name.</p></div>
+        <div class="field"><label for="bkPhone" data-i18n="lblPhone">Mobile number</label>
+          <input type="tel" id="bkPhone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel">
+          <p class="err" id="errPhone">Enter a valid 10-digit Indian mobile number.</p></div>
+        <p class="err" id="errPick">Pick a day and a time first.</p>
+        <button class="btn" id="confirmBtn" type="button" style="margin-top:6px" data-i18n="confirmBtn">Confirm my free trial</button>
+        <p class="fine">Demo booking. Nothing is sent anywhere — watch it appear on the owner desk below instead.</p>
+      </div>
+      <div>
+        <div class="confirm" id="confirmBox" aria-live="polite"></div>
+        <div class="panel" id="beforeBox">
+          <h3 data-i18n="beforeH">Before you come</h3>
+          <ul class="meals">
+            <li><b>Carry a towel and a water bottle</b><small>Lockers and drinking water are inside.</small></li>
+            <li><b>Come 10 minutes early</b><small>The trainer walks you through the floor first.</small></li>
+            <li><b>Wear shoes you can squat in</b><small>Flat soles beat running shoes for leg day.</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="desk">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="deskEyebrow">Step 5 · The owner desk</p>
+    <h2 data-i18n="deskH2">Nobody gets forgotten</h2>
+    <p class="lede" data-i18n="deskLede">A website brings the trial. This list is what brings them back. Every morning the owner sees exactly who needs one call or one message — nothing else.</p>
+    <div class="desk-counters">
+      <div class="dcount hot"><b id="cntTodo">0</b><span data-i18n="cntTodo">To contact today</span></div>
+      <div class="dcount"><b id="cntContacted">0</b><span data-i18n="cntContacted">Contacted</span></div>
+      <div class="dcount"><b id="cntDone">0</b><span data-i18n="cntDone">Done today</span></div>
+    </div>
+    <div class="filters" id="deskFilters" style="margin-top:0"></div>
+    <div class="desk-list" id="deskList"></div>
+    <div class="desk-frame">
+      <h3 data-i18n="frameH">The website brings the trial. The desk brings the member back.</h3>
+      <p data-i18n="frameP">Trials that never show up, members who quietly stop coming, renewals that expire while nobody calls — that is where a gym actually loses money. This page catches the enquiry; the daily list makes sure a human follows it up.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">KADA <span>Fitness</span></div>
+    <p>Sample website for a dummy gym in Uppal, Hyderabad. Names, bookings and the owner list are dummy data shown to demonstrate the flow. Photos: Unsplash.</p>
+    <p style="margin-top:10px">Want this for your gym? <a href="#trial">Start with the free-trial flow above</a> — that is the part your members will actually use.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a class="btn" href="#trial" data-i18n="bookTrial">Book a free trial</a></div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ---------- language ---------- */
+var I18N={
+ en:{navTour:"Tour",navMachines:"Machines",navPlan:"Your week",navDesk:"Owner desk",
+  heroEyebrow:"For gym owners who lose enquiries after hours",
+  heroH1:'Your gym sells itself. <span class="hl">Even at 11 pm.</span>',
+  heroSub:"The shutter is down, but a new member is still deciding. Let them walk your floor, learn your machines and book a free trial from their phone — then make sure nobody who enquired is ever forgotten.",
+  bookTrial:"Book a free trial",seeTour:"Walk the floor first",heroNote:"Try every button on this page. It all works.",
+  heroTagB:"Open 5 am – 10 pm",heroTagS:"Morning and evening batches, all seven days.",
+  statZones:"Training zones",statMachines:"Machines explained",statTrial:"Free trial, booked here",
+  tourEyebrow:"Step 1 · The tour",tourH2:"See the floor before you step on it",
+  tourLede:"Most people never walk in because they do not know what is inside. Show them every zone, with timings, before they ask.",
+  machEyebrow:"Step 2 · Machine guide",machH2:"First day? Start here, not lost",
+  machLede:"New members quietly quit when they feel foolish on the floor. Every station explained in plain words — with one line in Telugu.",
+  planEyebrow:"Step 3 · Workout and food",planH2:"Your week, planned in ten seconds",
+  planLede:"Pick a goal. The page builds a weekly split and a day of food around your weight — the same first plan a trainer would sketch on day one.",
+  planInputs:"Tell us about you",lblGoal:"Goal",lblLevel:"Experience",lblDays:"Days a week",lblWeight:"Your weight (kg)",lblFood:"Food",
+  buildBtn:"Build my week",planOut:"Your plan",foodOut:"One day of food",
+  trialEyebrow:"Step 4 · Free trial",trialH2:"Book it now, not “sometime”",
+  trialLede:"Pick a day and a time. No calls, no waiting for a reply. The booking lands on the owner’s list below the second you confirm.",
+  lblDay:"Pick a day",lblTime:"Pick a time",lblName:"Your name",lblPhone:"Mobile number",confirmBtn:"Confirm my free trial",
+  beforeH:"Before you come",
+  deskEyebrow:"Step 5 · The owner desk",deskH2:"Nobody gets forgotten",
+  deskLede:"A website brings the trial. This list is what brings them back. Every morning the owner sees exactly who needs one call or one message — nothing else.",
+  cntTodo:"To contact today",cntContacted:"Contacted",cntDone:"Done today",
+  frameH:"The website brings the trial. The desk brings the member back.",
+  frameP:"Trials that never show up, members who quietly stop coming, renewals that expire while nobody calls — that is where a gym actually loses money. This page catches the enquiry; the daily list makes sure a human follows it up."},
+ te:{navTour:"టూర్",navMachines:"మెషిన్లు",navPlan:"మీ వారం",navDesk:"ఓనర్ డెస్క్",
+  heroEyebrow:"రాత్రి వచ్చే ఎంక్వైరీలు కోల్పోయే జిమ్ ఓనర్ల కోసం",
+  heroH1:'మీ జిమ్ తనను తాను అమ్ముకుంటుంది. <span class="hl">రాత్రి 11 గంటలకైనా.</span>',
+  heroSub:"షట్టర్ మూసేసినా, కొత్త మెంబర్ ఇంకా ఆలోచిస్తూనే ఉంటాడు. ఫోన్ నుంచే జిమ్ చూసి, మెషిన్లు నేర్చుకుని, ఉచిత ట్రయల్ బుక్ చేసుకోనివ్వండి — ఎంక్వైరీ చేసిన వారిని ఎవరినీ మర్చిపోకుండా చూసుకోండి.",
+  bookTrial:"ఉచిత ట్రయల్ బుక్ చేయండి",seeTour:"ముందు జిమ్ చూడండి",heroNote:"ఈ పేజీలో ప్రతి బటన్ నొక్కి చూడండి. అన్నీ పని చేస్తాయి.",
+  heroTagB:"ఉదయం 5 – రాత్రి 10",heroTagS:"ఉదయం, సాయంత్రం బ్యాచ్‌లు, వారంలో ఏడు రోజులు.",
+  statZones:"ట్రైనింగ్ జోన్లు",statMachines:"వివరించిన మెషిన్లు",statTrial:"ఇక్కడే బుక్ అయ్యే ఉచిత ట్రయల్",
+  tourEyebrow:"దశ 1 · జిమ్ టూర్",tourH2:"లోపలికి వచ్చే ముందే జిమ్ చూడండి",
+  tourLede:"లోపల ఏముందో తెలియక చాలామంది అసలు రానే రారు. వాళ్లు అడగకముందే ప్రతి జోన్, టైమింగ్స్‌తో చూపించండి.",
+  machEyebrow:"దశ 2 · మెషిన్ గైడ్",machH2:"మొదటి రోజా? ఇక్కడి నుంచి మొదలుపెట్టండి",
+  machLede:"ఫ్లోర్ మీద ఏం చేయాలో తెలియక ఇబ్బంది పడితే కొత్త మెంబర్లు మౌనంగా మానేస్తారు. ప్రతి స్టేషన్ సులభమైన మాటల్లో — తెలుగులో ఒక లైన్‌తో.",
+  planEyebrow:"దశ 3 · వర్కవుట్, ఆహారం",planH2:"మీ వారం, పది సెకన్లలో ప్లాన్",
+  planLede:"మీ లక్ష్యం ఎంచుకోండి. మీ బరువును బట్టి వారపు వర్కవుట్, ఒక రోజు ఆహారం ఈ పేజీ తయారుచేస్తుంది.",
+  planInputs:"మీ గురించి చెప్పండి",lblGoal:"లక్ష్యం",lblLevel:"అనుభవం",lblDays:"వారానికి రోజులు",lblWeight:"మీ బరువు (కిలోలు)",lblFood:"ఆహారం",
+  buildBtn:"నా వారం తయారుచేయండి",planOut:"మీ ప్లాన్",foodOut:"ఒక రోజు ఆహారం",
+  trialEyebrow:"దశ 4 · ఉచిత ట్రయల్",trialH2:"ఇప్పుడే బుక్ చేయండి, “ఎప్పుడో” కాదు",
+  trialLede:"రోజు, సమయం ఎంచుకోండి. కాల్స్ లేవు, సమాధానం కోసం ఎదురుచూడటం లేదు. మీరు కన్ఫర్మ్ చేసిన వెంటనే బుకింగ్ కింద ఓనర్ లిస్ట్‌లో కనిపిస్తుంది.",
+  lblDay:"రోజు ఎంచుకోండి",lblTime:"సమయం ఎంచుకోండి",lblName:"మీ పేరు",lblPhone:"మొబైల్ నంబర్",confirmBtn:"నా ఉచిత ట్రయల్ కన్ఫర్మ్ చేయండి",
+  beforeH:"వచ్చే ముందు",
+  deskEyebrow:"దశ 5 · ఓనర్ డెస్క్",deskH2:"ఎవరినీ మర్చిపోము",
+  deskLede:"వెబ్‌సైట్ ట్రయల్‌ను తెస్తుంది. ఈ లిస్ట్ వాళ్లను తిరిగి తెస్తుంది. ప్రతి ఉదయం ఓనర్‌కు ఎవరికి ఒక కాల్ లేదా మెసేజ్ చేయాలో స్పష్టంగా కనిపిస్తుంది.",
+  cntTodo:"ఈ రోజు సంప్రదించాల్సినవారు",cntContacted:"సంప్రదించినవారు",cntDone:"ఈ రోజు పూర్తయినవి",
+  frameH:"వెబ్‌సైట్ ట్రయల్‌ను తెస్తుంది. డెస్క్ మెంబర్‌ను తిరిగి తెస్తుంది.",
+  frameP:"రాని ట్రయల్స్, మౌనంగా రావడం మానేసే మెంబర్లు, ఎవరూ కాల్ చేయక ముగిసిపోయే రెన్యూవల్స్ — జిమ్ డబ్బు నిజంగా పోయేది అక్కడే. ఈ పేజీ ఎంక్వైరీని పట్టుకుంటుంది; రోజువారీ లిస్ట్ మనిషి ఫాలో-అప్ చేసేలా చూస్తుంది."}
+};
+function setLang(lang){
+  var d=I18N[lang];
+  $$("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k]});
+  $$("[data-i18n-html]").forEach(function(el){var k=el.getAttribute("data-i18n-html");if(d[k])el.innerHTML=d[k]});
+  $("#langEn").classList.toggle("on",lang==="en");
+  $("#langTe").classList.toggle("on",lang==="te");
+  document.documentElement.lang=(lang==="te"?"te":"en");
+}
+$("#langEn").addEventListener("click",function(){setLang("en")});
+$("#langTe").addEventListener("click",function(){setLang("te")});
+
+/* ---------- tour ---------- */
+var ZONES=[
+ {name:"Strength floor",img:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1100&q=80&auto=format&fit=crop",
+  alt:"Dumbbell rack along the strength floor",
+  desc:"Racks, benches and a full dumbbell run. This is where most members spend most of their hour — and the first thing a visitor should see.",
+  meta:["Open 5 am – 10 pm","Trainer on floor, morning and evening","Squat racks: 2"]},
+ {name:"Cardio deck",img:"https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1100&q=80&auto=format&fit=crop",
+  alt:"Treadmills and cardio machines by the windows",
+  desc:"Treadmills and cycles facing the windows, not a wall. Warm up here, finish here, and see the whole floor while you do it.",
+  meta:["Open 5 am – 10 pm","20-minute peak-hour limit","Walking-speed friendly"]},
+ {name:"Conditioning corner",img:"https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=1100&q=80&auto=format&fit=crop",
+  alt:"Battle ropes in the conditioning area",
+  desc:"Battle ropes, kettlebells and open mat space for finishers and mobility work. Short, hard, done — the part members tell their friends about.",
+  meta:["Trainer-led finisher, 7 pm batch","Kettlebells 4–24 kg","Open mat all day"]},
+ {name:"Recovery and stretch",img:"https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=1100&q=80&auto=format&fit=crop",
+  alt:"Member stretching on a mat in a quiet corner",
+  desc:"A quiet corner to stretch, breathe and cool down properly. The five minutes that decide whether a new member comes back tomorrow.",
+  meta:["Mats and foam rollers","Guided stretch, Sunday 8 am","No phones, low light"]}
+];
+var zoneTabs=$("#zoneTabs");
+ZONES.forEach(function(z,i){
+  var b=document.createElement("button");b.type="button";b.className="tab"+(i===0?" on":"");
+  b.textContent=z.name;b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.addEventListener("click",function(){showZone(i)});
+  zoneTabs.appendChild(b);
+});
+function showZone(i){
+  var z=ZONES[i];
+  $$("#zoneTabs .tab").forEach(function(t,j){t.classList.toggle("on",j===i);t.setAttribute("aria-pressed",j===i?"true":"false")});
+  var img=$("#zoneImg");img.src=z.img;img.alt=z.alt;
+  $("#zoneName").textContent=z.name;
+  $("#zoneDesc").textContent=z.desc;
+  $("#zoneMeta").innerHTML=z.meta.map(function(m){return '<span class="chip">'+esc(m)+"</span>"}).join("");
+}
+showZone(0);
+
+/* ---------- machines ---------- */
+var MACHINES=[
+ {name:"Squat rack",group:"Legs",img:"https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800&q=80&auto=format&fit=crop",
+  te:"ముందు బరువు లేకుండా ఫామ్ నేర్చుకోండి, తర్వాతే ప్లేట్లు వేయండి.",
+  steps:["Bar rests on your upper back, not your neck. Grip just outside your shoulders.","Feet shoulder-width, toes slightly out. Brace your stomach like someone is about to poke it.","Sit down between your heels until thighs are about parallel, knees tracking over toes.","Drive through the whole foot to stand. Rack the bar by walking forward, never backwards."],
+  dose:"3 sets of 6–8 reps, twice a week",mistake:"Adding plates before your form is steady. A clean bodyweight squat beats a shaky heavy one."},
+ {name:"Deadlift platform",group:"Back",img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80&auto=format&fit=crop",
+  te:"వీపు నిటారుగా ఉంచండి, బరువును కాళ్ల దగ్గరగా లాగండి.",
+  steps:["Bar over the middle of your feet, shins close to the bar.","Hinge at the hips, grip outside your knees, chest up, back flat.","Push the floor away with your legs; the bar slides up your thighs.","Lock out standing tall, then hinge back down the same way."],
+  dose:"3 sets of 5 reps, once or twice a week",mistake:"Rounding the lower back to lift more. If your back rounds, the weight is too heavy today."},
+ {name:"Pull-up bar",group:"Back",img:"https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=80&auto=format&fit=crop",
+  te:"మొదట్లో బ్యాండ్ సహాయం తీసుకోండి, అది తప్పు కాదు.",
+  steps:["Overhand grip, hands just wider than shoulders. Hang fully first.","Pull your chest towards the bar, elbows driving down to your ribs.","Lower slowly to straight arms. No swinging.","Cannot do one yet? Use a resistance band or the assisted machine — same muscles."],
+  dose:"4 sets of 4–8 reps",mistake:"Half reps from the top only. The full hang at the bottom is where the back grows."},
+ {name:"Overhead press rack",group:"Shoulders",img:"https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=80&auto=format&fit=crop",
+  te:"పొట్ట బిగించి, బరువును నేరుగా పైకి నెట్టండి.",
+  steps:["Bar at collarbone height, grip just outside shoulders, forearms vertical.","Squeeze your glutes and brace — your body is the bench here.","Press the bar up and slightly back until arms are straight overhead.","Lower to the collarbone under control. Repeat without bouncing."],
+  dose:"3 sets of 6–10 reps",mistake:"Leaning back like a limbo dancer. That turns a shoulder press into a back problem."},
+ {name:"EZ curl bar",group:"Arms",img:"https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800&q=80&auto=format&fit=crop",
+  te:"మోచేతులు శరీరానికి దగ్గరగా ఉంచి, నెమ్మదిగా దించండి.",
+  steps:["Grip the angled parts of the bar, elbows pinned to your sides.","Curl up without swinging your hips or shoulders.","Squeeze at the top for one second.","Lower slowly — three seconds down is where arms actually grow."],
+  dose:"3 sets of 10–12 reps",mistake:"Swinging the whole body to move a heavy bar. Your biceps did none of that work."},
+ {name:"Dumbbell rack",group:"Arms",img:"https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800&q=80&auto=format&fit=crop",
+  te:"రెండు చేతులకూ ఒకే బరువు తీసుకోండి, వాడిన తర్వాత స్థానంలో పెట్టండి.",
+  steps:["Pick a pair you can press or row with clean form for 8 reps.","Bench press, one-arm row, lateral raise — one rack, half your workout.","Keep wrists straight and stacked over elbows.","Re-rack in the right slot. The next member thanks you."],
+  dose:"3 sets of 8–12 reps per movement",mistake:"Grabbing the heaviest pair to impress the mirror. Form first, ego later."},
+ {name:"Battle ropes",group:"Full body",img:"https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80&auto=format&fit=crop",
+  te:"మోకాళ్లు కొద్దిగా వంచి, వేగంగా అలలు చేయండి.",
+  steps:["Athletic stance: knees soft, hips back, core braced.","Make fast alternating waves, arms working from the shoulders.","Keep the waves travelling all the way to the anchor.","Work 20 seconds, rest 40. Four rounds is a proper finisher."],
+  dose:"4 rounds of 20 seconds on, 40 off",mistake:"Standing bolt upright and only moving your wrists. Hips and core do half the work."},
+ {name:"Core mat station",group:"Core",img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&auto=format&fit=crop",
+  te:"మెడ లాగకండి, పొట్ట కండరాలతో పైకి లేవండి.",
+  steps:["Lie back, knees bent, feet flat. Hands lightly behind your head.","Curl your shoulders off the mat using your stomach, not your neck.","Exhale as you come up, inhale as you lower.","Slow beats fast: two seconds up, two seconds down."],
+  dose:"3 sets of 12–15 reps",mistake:"Yanking your head forward with your hands. Your neck is not the muscle being trained."}
+];
+var GROUPS=["All","Legs","Back","Shoulders","Arms","Full body","Core"];
+var mFilter="All", mSel=0;
+var mf=$("#machineFilters");
+GROUPS.forEach(function(g){
+  var b=document.createElement("button");b.type="button";b.className="fbtn"+(g==="All"?" on":"");b.textContent=g;
+  b.addEventListener("click",function(){mFilter=g;
+    $$("#machineFilters .fbtn").forEach(function(x){x.classList.toggle("on",x.textContent===g)});
+    renderMachines();});
+  mf.appendChild(b);
+});
+function renderMachines(){
+  var grid=$("#machineGrid");grid.innerHTML="";
+  MACHINES.forEach(function(m,i){
+    if(mFilter!=="All"&&m.group!==mFilter)return;
+    var c=document.createElement("button");c.type="button";
+    c.className="mcard"+(i===mSel?" sel":"");
+    c.innerHTML='<img src="'+m.img+'" alt="'+esc(m.name)+' in use" loading="lazy"><div class="mb"><span>'+esc(m.group)+'</span><h3>'+esc(m.name)+"</h3></div>";
+    c.addEventListener("click",function(){mSel=i;renderMachines();showMachine(i,true)});
+    grid.appendChild(c);
+  });
+}
+function showMachine(i,scroll){
+  var m=MACHINES[i];
+  $("#machineDetail").innerHTML=
+    "<h3>"+esc(m.name)+"</h3>"+
+    '<p class="te" lang="te">'+esc(m.te)+"</p>"+
+    '<div class="mcols"><div><h4>How to use it</h4><ol>'+
+      m.steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+
+    '</ol></div><div><h4>Start with</h4><p style="color:#e6e2d2;font-size:15px">'+esc(m.dose)+"</p></div>"+
+    '<div><h4>Common mistake</h4><p class="mistake">'+esc(m.mistake)+"</p></div></div>";
+  if(scroll&&window.innerWidth<820)$("#machineDetail").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+renderMachines();showMachine(0,false);
+
+/* ---------- plan builder ---------- */
+var plan={goal:"fatloss",level:"beginner",days:3,food:"veg"};
+function segWire(id,key,parse){
+  $$("#"+id+" button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $$("#"+id+" button").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");plan[key]=parse?parse(b.dataset.v):b.dataset.v;buildPlan();
+    });
+  });
+}
+segWire("segGoal","goal");segWire("segLevel","level");segWire("segFood","food");
+segWire("segDays","days",function(v){return parseInt(v,10)});
+$("#weight").addEventListener("input",buildPlan);
+$("#buildPlan").addEventListener("click",buildPlan);
+
+var SPLITS={
+ 3:[["Mon","Full body A — squat, bench press, row"],["Tue","Rest — walk 30 minutes"],["Wed","Full body B — deadlift, overhead press, pull-ups"],["Thu","Rest"],["Fri","Full body A — squat, bench press, row"],["Sat","Cardio and core, 30 minutes"],["Sun","Full rest"]],
+ 4:[["Mon","Upper body — press and row"],["Tue","Lower body — squat and Romanian deadlift"],["Wed","Rest — walk 30 minutes"],["Thu","Upper body — overhead press and pull-ups"],["Fri","Lower body — leg press and lunges"],["Sat","Cardio and core, 30 minutes"],["Sun","Full rest"]],
+ 5:[["Mon","Push — chest, shoulders, triceps"],["Tue","Pull — back and biceps"],["Wed","Legs — squat focus"],["Thu","Rest — walk 30 minutes"],["Fri","Upper body — press and row"],["Sat","Legs and core — deadlift focus"],["Sun","Full rest"]],
+ 6:[["Mon","Push — chest, shoulders, triceps"],["Tue","Pull — back and biceps"],["Wed","Legs — squat focus"],["Thu","Push — overhead press focus"],["Fri","Pull — deadlift and rows"],["Sat","Legs and core"],["Sun","Full rest"]]
+};
+function buildPlan(){
+  var w=parseFloat($("#weight").value);
+  if(!w||w<35)w=35; if(w>180)w=180;
+  var perKg=plan.goal==="fatloss"?27:(plan.goal==="muscle"?38:33);
+  var kcal=Math.round(w*perKg/10)*10;
+  kcal=Math.max(1400,Math.min(3600,kcal));
+  var protein=Math.round(w*(plan.goal==="fatloss"?2.0:(plan.goal==="muscle"?2.2:1.6)));
+  $("#kcalOut").textContent=kcal.toLocaleString("en-IN");
+  $("#proteinOut").textContent=protein+" g";
+  var split=SPLITS[plan.days];
+  var note=plan.level==="beginner"?" · 2–3 sets, learn form first":" · 3–4 sets, add weight weekly";
+  $("#splitOut").innerHTML=split.map(function(r){
+    var rest=r[1].indexOf("Rest")===0||r[1].indexOf("Full rest")===0;
+    return '<li><span class="d">'+r[0]+'</span><span class="'+(rest?"rest":"")+'">'+esc(r[1])+(rest?"":esc(note))+"</span></li>";
+  }).join("");
+  /* food: scale the main protein item so the day lands near the target */
+  var veg=plan.food==="veg";
+  var base=veg?[
+    ["Breakfast","Moong dal chilla (2) + curd 200 g","Protein to start the day, no heaviness.",26],
+    ["Lunch","Rice or 3 rotis + dal + soya curry + vegetables","Soya is the cheapest protein in the kitchen.",34],
+    ["Evening snack","Roasted chana 60 g + buttermilk","Keeps you full till dinner.",14],
+    ["Dinner","Paneer bhurji + 2 rotis + big salad","Light on the stomach, heavy on protein.",30]
+  ]:[
+    ["Breakfast","Eggs (3 whole + 2 whites) + 2 idli or toast","Fast, cheap, and it actually fills you.",30],
+    ["Lunch","Rice or 3 rotis + chicken curry + dal + vegetables","Chicken breast or thigh, skin removed.",42],
+    ["Evening snack","Curd 200 g + roasted chana 40 g","Protein plus something to chew.",16],
+    ["Dinner","Fish or chicken + 2 rotis + big salad","Keep dinner lighter than lunch.",36]
+  ];
+  var baseTotal=base.reduce(function(a,m){return a+m[3]},0);
+  var scale=protein/baseTotal;
+  var total=0;
+  $("#mealsOut").innerHTML=base.map(function(m){
+    var p=Math.round(m[3]*scale);total+=p;
+    return '<li><span class="mp">'+p+' g protein</span><b>'+esc(m[0])+" — "+esc(m[1])+"</b><small>"+esc(m[2])+"</small></li>";
+  }).join("");
+  $("#foodTotal").textContent="That day lands near "+total+" g protein against a "+protein+" g target, at roughly "+kcal.toLocaleString("en-IN")+" calories. Portions of rice and roti move up or down with the calorie target — protein stays.";
+}
+buildPlan();
+
+/* ---------- booking ---------- */
+var SLOTS=["6:00 am","7:00 am","8:00 am","5:00 pm","6:00 pm","7:00 pm"];
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var booking={date:null,slot:null};
+var dates=[];
+(function(){
+  var row=$("#dateRow");
+  for(var i=1;i<=7;i++){
+    var d=new Date();d.setDate(d.getDate()+i);dates.push(d);
+    (function(d,idx){
+      var b=document.createElement("button");b.type="button";b.className="datebtn";
+      b.innerHTML="<small>"+DAYS[d.getDay()]+"</small><b>"+d.getDate()+"</b><small>"+MONTHS[d.getMonth()]+"</small>";
+      b.addEventListener("click",function(){
+        booking.date=d;booking.slot=null;
+        $$("#dateRow .datebtn").forEach(function(x){x.classList.remove("on")});
+        b.classList.add("on");renderSlots(idx);hideErr("#errPick");
+      });
+      row.appendChild(b);
+    })(d,i);
+  }
+})();
+function renderSlots(dayIdx){
+  var row=$("#slotRow");row.innerHTML="";
+  SLOTS.forEach(function(s,i){
+    var full=((dayIdx*2+i)%7===3); /* a couple of slots shown full, like a real batch */
+    var b=document.createElement("button");b.type="button";b.className="slot";
+    b.textContent=full?s+" · full":s;b.disabled=full;
+    b.addEventListener("click",function(){
+      booking.slot=s;
+      $$("#slotRow .slot").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");hideErr("#errPick");
+    });
+    row.appendChild(b);
+  });
+}
+renderSlots(1);
+function showErr(id){$(id).style.display="block"}
+function hideErr(id){$(id).style.display="none"}
+function fmtDate(d){return DAYS[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()]}
+$("#confirmBtn").addEventListener("click",function(){
+  var name=$("#bkName").value.trim();
+  var phone=$("#bkPhone").value.replace(/[\s-]/g,"").replace(/^\+91/,"").replace(/^91(?=\d{10}$)/,"");
+  var ok=true;
+  if(name.length<2){showErr("#errName");ok=false}else hideErr("#errName");
+  if(!/^[6-9]\d{9}$/.test(phone)){showErr("#errPhone");ok=false}else hideErr("#errPhone");
+  if(!booking.date||!booking.slot){showErr("#errPick");ok=false}else hideErr("#errPick");
+  if(!ok)return;
+  var seed=name+phone+fmtDate(booking.date)+booking.slot,h=0;
+  for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+  var code="KADA-"+(1000+(h%9000));
+  var when=fmtDate(booking.date)+" at "+booking.slot;
+  var box=$("#confirmBox");
+  box.innerHTML="<p class='eyebrow'>Trial booked</p>"+
+    "<p style='font-size:17px'>See you soon, <b>"+esc(name)+"</b>. Your free trial is on <b>"+esc(when)+"</b>.</p>"+
+    "<p class='code'>"+code+"</p>"+
+    "<p style='color:var(--muted);font-size:14px'>Show this code at the desk. In the live version this arrives on WhatsApp — here is exactly what that message looks like:</p>"+
+    "<div class='wa'><small>WhatsApp preview · not sent in this demo</small>"+
+    "<span class='te' lang='te'>నమస్తే "+esc(name)+" గారు, మీ ఉచిత ట్రయల్ "+esc(fmtDate(booking.date))+" "+esc(booking.slot)+" కి కన్ఫర్మ్ అయింది. కోడ్: "+code+". టవల్, వాటర్ బాటిల్ తెచ్చుకోండి. — KADA Fitness, Uppal</span></div>"+
+    "<p style='margin-top:16px'><a class='btn small dark' href='#desk'>See it on the owner desk</a></p>";
+  box.classList.add("show");
+  $("#beforeBox").style.display="none";
+  addDeskItem({cat:"new",name:name,note:"Free trial booked for "+when+" · code "+code+" · just now from the website",status:"todo"});
+});
+
+/* ---------- owner desk ---------- */
+var CATS={new:"New trial",noshow:"Trial no-show",absent:"Absent 7 days",renewal:"Renewal due"};
+var desk=[
+ {cat:"new",name:"Sravani (dummy)",note:"Booked a trial for tomorrow, 7:00 am. Send one reminder tonight.",status:"todo"},
+ {cat:"noshow",name:"Ramesh (dummy)",note:"Trial was yesterday 6:00 pm, did not come. One friendly call usually fixes this.",status:"todo"},
+ {cat:"absent",name:"Priya (dummy)",note:"Regular 6 am member, not seen for 7 days. Check in before she quietly drops.",status:"todo"},
+ {cat:"absent",name:"Anil (dummy)",note:"Joined last month, absent 7 days. Ask if the batch timing is the problem.",status:"todo"},
+ {cat:"renewal",name:"Kavitha (dummy)",note:"Membership ends in 3 days. Renewal talk before it expires, not after.",status:"todo"},
+ {cat:"renewal",name:"Venkatesh (dummy)",note:"Membership ends in 3 days. He trains evenings — catch him after his session.",status:"todo"}
+];
+var deskFilter="all";
+(function(){
+  var row=$("#deskFilters");
+  [["all","All"],["new","New trials"],["noshow","No-shows"],["absent","Absent"],["renewal","Renewals"]].forEach(function(f){
+    var b=document.createElement("button");b.type="button";b.className="tab"+(f[0]==="all"?" on":"");b.textContent=f[1];
+    b.addEventListener("click",function(){deskFilter=f[0];
+      $$("#deskFilters .tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");renderDesk();});
+    row.appendChild(b);
+  });
+})();
+function renderDesk(){
+  var list=$("#deskList");list.innerHTML="";
+  var todo=0,contacted=0,done=0;
+  desk.forEach(function(it){if(it.status==="todo")todo++;else if(it.status==="contacted")contacted++;else done++});
+  $("#cntTodo").textContent=todo;$("#cntContacted").textContent=contacted;$("#cntDone").textContent=done;
+  desk.forEach(function(it,idx){
+    if(deskFilter!=="all"&&it.cat!==deskFilter)return;
+    var d=document.createElement("div");d.className="ditem"+(it.status==="done"?" done":"");
+    var statusTxt=it.status==="todo"?"":(it.status==="contacted"?"Contacted — waiting for reply":"Done for today");
+    d.innerHTML='<div><div class="who"><b>'+esc(it.name)+'</b><span class="tag '+it.cat+'">'+CATS[it.cat]+"</span></div><p>"+esc(it.note)+"</p>"+
+      (statusTxt?'<p class="status">'+statusTxt+"</p>":"")+"</div>"+
+      '<div class="acts">'+
+      (it.status==="todo"?'<button type="button" class="primary" data-a="contact" data-i="'+idx+'">Mark contacted</button>':"")+
+      (it.status!=="done"?'<button type="button" data-a="done" data-i="'+idx+'">Done</button>':"")+
+      "</div>";
+    list.appendChild(d);
+  });
+  if(!list.children.length)list.innerHTML='<p style="color:var(--muted);font-weight:600">Nothing in this list right now.</p>';
+  $$("#deskList button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var it=desk[parseInt(b.dataset.i,10)];
+      it.status=(b.dataset.a==="contact")?"contacted":"done";
+      renderDesk();
+    });
+  });
+}
+function addDeskItem(it){desk.unshift(it);renderDesk()}
+renderDesk();
+</script>
+</body>
+</html>
