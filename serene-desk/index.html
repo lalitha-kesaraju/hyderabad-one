@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serene Resort & Convention — Wedding Enquiry Desk · Sample</title>
+<meta name="description" content="Sample wedding enquiry desk built around Serene Resort & Convention, Shamshabad.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#faf5ee;--paper:#fffdf9;--ink:#2a1c22;--mut:#7a6870;--clay:#a44a36;--clay2:#7e3425;--blush:#eed9cd;--line:#e7d8cd;--teal:#315c5a;--amber:#b7791f;--ok:#2e7d4f;--r:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+body:before{content:"SAMPLE";position:fixed;inset:0;display:grid;place-items:center;font:650 22vw Fraunces,Georgia,serif;color:rgba(164,74,54,.045);transform:rotate(-18deg);pointer-events:none;z-index:0;letter-spacing:.08em}
+.wrap{max-width:1120px;margin:auto;padding:0 18px 70px;position:relative;z-index:1}
+header{padding:26px 0 8px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font:650 15px Fraunces,Georgia,serif;letter-spacing:.14em;text-transform:uppercase}.brand small{display:block;font:600 10px Inter;letter-spacing:.22em;color:var(--clay);margin-top:3px}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;color:var(--mut)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:end;padding:34px 0 26px}
+h1{font:650 clamp(38px,6vw,68px)/1.02 Fraunces,Georgia,serif;margin:0 0 16px}h1 em{color:var(--clay);font-style:italic}
+.lede{font-size:17px;line-height:1.65;color:#54434c;max-width:560px;margin:0}
+.heroCard{background:linear-gradient(160deg,#3a232c,#5a2d2a 55%,#8a4636);color:#fdf3ea;border-radius:24px;padding:24px;box-shadow:0 24px 50px rgba(90,45,42,.25)}
+.heroCard h3{font:650 21px Fraunces,Georgia,serif;margin:0 0 6px}.heroCard p{font-size:13.5px;line-height:1.6;color:#f3ddd2;margin:0 0 16px}
+.statRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px}.stat b{font:650 24px Fraunces,serif;display:block}.stat span{font-size:11px;color:#f0d5c8;line-height:1.35;display:block;margin-top:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px;position:sticky;top:0;background:var(--ivory);padding:12px 0;z-index:5}
+.tab{border:1px solid var(--line);background:var(--paper);padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mut)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.view{display:none}.view.on{display:block}
+h2{font:650 clamp(26px,3.6vw,38px) Fraunces,Georgia,serif;margin:26px 0 8px}.sub{color:var(--mut);line-height:1.6;max-width:680px;margin:0 0 20px}
+.spaces{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.space{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;cursor:pointer;transition:.15s}
+.space:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(42,28,34,.09)}.space.sel{border-color:var(--clay);box-shadow:0 0 0 2px var(--blush)}
+.space .tag{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--clay)}
+.space h3{font:650 21px Fraunces,serif;margin:7px 0 5px}.space p{font-size:13px;color:var(--mut);line-height:1.55;margin:0 0 12px}
+.meta{display:flex;gap:8px;flex-wrap:wrap}.meta span{background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card h3{font:650 21px Fraunces,serif;margin:0 0 4px}.card .hint{font-size:13px;color:var(--mut);line-height:1.55;margin:0 0 16px}
+label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--blush);border-color:var(--clay)}
+.btn{background:var(--clay);color:#fff;border:0;padding:14px 20px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;width:100%;margin-top:18px}
+.btn:hover{background:var(--clay2)}.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line);width:auto;margin:0;padding:10px 16px;font-size:13px}
+.phone{background:#ece5dd;border-radius:26px;padding:16px;border:1px solid var(--line)}
+.phoneTop{font-weight:700;font-size:13px;padding:2px 4px 12px}.phoneTop small{display:block;color:var(--ok);font-weight:600}
+.bubble{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:0 1px 2px rgba(0,0,0,.08);margin-bottom:10px;white-space:pre-line}
+.bubble.me{background:#d9f2c7;border-radius:14px 4px 14px 14px;margin-left:34px}
+.bubble time{display:block;text-align:right;font-size:10.5px;color:#999;margin-top:5px}
+.note{font-size:12px;color:var(--mut);line-height:1.55}
+.list{display:grid;gap:10px}
+.enq{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px 17px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.enq b{font-size:15px}.enq p{margin:3px 0 0;font-size:13px;color:var(--mut);line-height:1.5}
+.chip{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.c-new{background:#fde8e0;color:var(--clay2)}.c-wait{background:#fdf0d5;color:#8a5d10}.c-visit{background:#dff2e4;color:var(--ok)}.c-hot{background:#f9dede;color:#9c2b2b}.c-done{background:#e6e2ef;color:#4c3d78}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filters button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer}.filters button.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+.tl{border-left:2px solid var(--blush);margin-left:8px;padding-left:20px;display:grid;gap:18px}
+.tl div{position:relative}.tl div:before{content:"";position:absolute;left:-27px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--clay);border:3px solid var(--ivory)}
+.tl b{font-size:14px}.tl p{margin:3px 0 0;font-size:13.5px;color:var(--mut);line-height:1.6}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal div{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;padding:7px;font-size:12px;background:#fff;position:relative}
+.cal .dow{aspect-ratio:auto;border:0;background:none;font-weight:700;color:var(--mut);text-align:center;padding:2px}
+.cal .muh{background:#fde8e0;border-color:#eec3b2}.cal .muh:after{content:"muhurat";position:absolute;left:7px;bottom:6px;font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--clay2);text-transform:uppercase}
+.cal .busy{background:var(--ink);color:#fff}.cal .busy:after{content:"enquiries";position:absolute;left:7px;bottom:6px;font-size:9px;font-weight:700;color:var(--blush);text-transform:uppercase}
+input[type=range]{padding:0;accent-color:var(--clay)}
+.big{font:650 clamp(30px,4.5vw,44px) Fraunces,serif;color:var(--clay2)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;font-size:12.5px;color:var(--mut);line-height:1.7}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.3s;z-index:9;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:820px){.hero,.grid2{grid-template-columns:1fr}.spaces{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.spaces{grid-template-columns:1fr}.statRow{grid-template-columns:repeat(3,1fr)}.cal div{padding:5px;font-size:11px}.cal .muh:after,.cal .busy:after{display:none}}
+</style></head><body><div class="wrap">
+<header><div class="brand">Serene Resort &amp; Convention<small>Shamshabad · Peddashapur · Hyderabad</small></div>
+<span class="pill">Sample enquiry desk · prepared for Serene's team</span></header>
+
+<section class="hero"><div>
+<h1>Every wedding enquiry, answered <em>the same day.</em></h1>
+<p class="lede">Calls, WhatsApp and Instagram enquiries for Kamalika, Vivaha Mandapam and your other spaces — collected into one daily list, answered with your approved details, and followed up until the date is booked or clearly lost. Your team keeps every pricing and date decision.</p></div>
+<div class="heroCard"><h3>What changes on day one</h3><p>No enquiry sitting unanswered in one person's phone. One list your whole team can see, every morning.</p>
+<div class="statRow"><div class="stat"><b>6</b><span>spaces, one enquiry list</span></div>
+<div class="stat"><b>Same day</b><span>first reply, every enquiry</span></div>
+<div class="stat"><b>Daily</b><span>follow-up until booked / lost</span></div></div></div></section>
+
+<nav class="tabs">
+<button class="tab on" data-v="guest">1 · What a family sees</button>
+<button class="tab" data-v="desk">2 · Your daily desk</button>
+<button class="tab" data-v="owner">3 · Owner view</button></nav>
+
+<!-- GUEST -->
+<section class="view on" id="guest">
+<h2>Pick a space by guest count — enquire in one minute</h2>
+<p class="sub">Your six real spaces, exactly as published on sereneresort.in. A family taps a space, gives a date and guest count, and gets a proper reply — not silence, not a brochure dump.</p>
+<div class="spaces" id="spaces"></div>
+
+<div class="grid2" style="margin-top:22px">
+<div class="card"><h3>Wedding enquiry</h3><p class="hint">Try it — this sample form feeds the desk list in tab 2, live.</p>
+<label>Your name</label><input id="fName" placeholder="e.g. Priya Sharma">
+<label>Function</label><select id="fFn"><option>Wedding</option><option>Reception</option><option>Haldi / Mehendi</option><option>Sangeet</option><option>Engagement</option><option>Corporate event</option></select>
+<label>Preferred date</label><input id="fDate" type="date">
+<label>Expected guests</label><input id="fGuests" type="number" min="20" placeholder="e.g. 450">
+<label>Space</label><select id="fSpace"></select>
+<button class="btn" id="sendBtn">Send enquiry</button>
+<p class="note" style="margin-top:12px">Sample only — nothing is sent anywhere. In the live desk this lands on your team's list the same minute, with the date checked against your calendar.</p></div>
+
+<div><div class="phone"><div class="phoneTop">Serene Resort &amp; Convention<small>online · replies same day</small></div>
+<div id="chat"><div class="bubble">Namaste, welcome to Serene Resort &amp; Convention, Shamshabad. Tell us your function date and guest count, and we will share the right space and details for your celebration.<time>9:02 am</time></div></div></div>
+<p class="note" style="margin-top:12px">Replies use only details your team approves — spaces, capacities, what is included. Pricing and date confirmation always stay with your team.</p></div>
+</div></section>
+
+<!-- DESK -->
+<section class="view" id="desk">
+<h2>One list. Every enquiry. Nothing buried.</h2>
+<p class="sub">This is the morning list your team opens — sample enquiries shown. Each one has an owner, a next step and a follow-up date. If a reply is due, it says so.</p>
+<div class="filters" id="filters">
+<button class="on" data-f="all">All</button><button data-f="new">New today</button><button data-f="wait">Waiting on family</button><button data-f="visit">Visit booked</button><button data-f="hot">Muhurat date</button></div>
+<div class="list" id="enqList"></div>
+
+<div class="grid2" style="margin-top:26px">
+<div class="card"><h3>Follow-up rhythm</h3><p class="hint">The chasing your team never has to remember.</p>
+<div class="tl">
+<div><b>Same day</b><p>First reply with the right space for their guest count, approved details, and one clear next step — a visit or a call.</p></div>
+<div><b>Day 2</b><p>Gentle check-in if no reply. One new, useful detail — never the same message again.</p></div>
+<div><b>Day 5</b><p>Date-hold reminder if their muhurat is filling. Honest urgency only, from your real calendar.</p></div>
+<div><b>Day 10</b><p>Warm close: if the date is gone or they booked elsewhere, it is marked lost with the reason — so you finally know why.</p></div>
+</div></div>
+<div class="card"><h3>Replies that sound like your team</h3><p class="hint">Short, respectful, specific. Samples:</p>
+<div class="phone" style="background:#ece5dd"><div class="bubble me">Hello mam, Kamalika lawn for 800 guests on our date — is it available?<time>8:47 pm</time></div>
+<div class="bubble">Namaste mam, thank you for thinking of Serene. Kamalika is our 40,000 sq. ft. lawn and comfortably hosts 800 guests. I have noted your date for our team to confirm, and I will update you by tomorrow morning. Would a visit this weekend help you see the lawn and Vivaha Mandapam together?<time>9:15 pm · same evening</time></div>
+<div class="bubble">Good morning mam, a small update — two families have asked for the same muhurat weekend. Your date is still open with us. Shall I keep a tentative hold while you decide?<time>Day 5 follow-up</time></div></div>
+<p class="note" style="margin-top:12px">How replies are prepared and checked is part of the desk's daily operation — that working detail stays with us, so your team just sees clean, ready replies.</p></div>
+</div></section>
+
+<!-- OWNER -->
+<section class="view" id="owner">
+<h2>Where enquiries leak — in your own numbers</h2>
+<p class="sub">Move the sliders with your real enquiry volume. The point is simple: a venue like Serene does not need more enquiries first — it needs the ones already coming to be answered and followed up.</p>
+<div class="grid2">
+<div class="card"><h3>Enquiry leakage check</h3><p class="hint">Illustrative defaults — replace with your numbers.</p>
+<label>Wedding / banquet enquiries per month · <span id="vEnq">60</span></label><input type="range" id="rEnq" min="10" max="300" value="60">
+<label>Share answered late or never followed up · <span id="vMiss">35%</span></label><input type="range" id="rMiss" min="0" max="80" value="35">
+<label>Average booking value (₹ lakh) · <span id="vVal">4</span></label><input type="range" id="rVal" min="1" max="15" value="4">
+<p style="margin:20px 0 2px" class="note">Enquiries at risk every month</p><div class="big" id="outRisk">21 enquiries</div>
+<p style="margin:14px 0 2px" class="note">Booking value sitting in those unanswered enquiries</p><div class="big" id="outMoney">₹84 lakh</div>
+<p class="note" style="margin-top:14px">Even if only one in ten of those families would have booked, that is roughly <b id="outOne">₹8.4 lakh a month</b> decided by who replied first.</p></div>
+
+<div class="card"><h3>Muhurat demand, February 2027</h3><p class="hint">Sample view — auspicious dates fill first, so those enquiries get answered first.</p>
+<div class="cal" id="cal"></div>
+<p class="note" style="margin-top:12px">In the live desk this calendar carries your real holds and confirmed bookings, so a family is never promised a date that is already gone.</p></div>
+</div>
+
+<div class="card" style="margin-top:18px"><h3>What you see every week</h3><p class="hint" style="margin-bottom:0">Enquiries received · answered same day · visits booked · dates held · bookings confirmed · lost with reason. One short report, no dashboard homework for your team. The desk runs daily; you only step in for pricing, date confirmation and the visit.</p></div>
+</section>
+
+<footer>Sample prepared for Serene Resort &amp; Convention, Shamshabad, Hyderabad — space names, sizes and capacities from sereneresort.in. Enquiry names and dates shown are samples. This page demonstrates the guest experience and daily workflow only; operating detail is shared during the pilot setup.<br>SA Technologies, Hyderabad.</footer>
+</div><div class="toast" id="toast">Added to today's desk list — see tab 2</div>
+
+<script>
+const SPACES=[
+{name:"Kamalika",tag:"Grand lawn",sq:"40,000 sq. ft.",cap:1000,desc:"Your largest lawn — big-fat Indian weddings and galas under open sky."},
+{name:"Vivaha Mandapam",tag:"Indoor hall",sq:"9,000 sq. ft. + 6,000 verandah",cap:600,desc:"Glass-architecture wedding hall with seating for 600 guests."},
+{name:"Samvada Vedika",tag:"Indoor venue",sq:"3,610 sq. ft. + verandah",cap:200,desc:"Refined hall for corporate gatherings and lavish social affairs."},
+{name:"Indralok",tag:"Garden lawn",sq:"6,000 sq. ft.",cap:200,desc:"Tranquil garden for elegant receptions and celebrations."},
+{name:"Chitravarna",tag:"Garden lawn",sq:"5,000 sq. ft.",cap:150,desc:"Intimate lawn for mehendi, sangeet and pre-wedding ceremonies."},
+{name:"Chandra Teertham",tag:"Poolside",sq:"2,250 sq. ft.",cap:100,desc:"Poolside setting for cocktail soirées and intimate evenings."}];
+const spacesEl=document.getElementById('spaces'),fSpace=document.getElementById('fSpace');
+SPACES.forEach((s,i)=>{const d=document.createElement('div');d.className='space'+(i===0?' sel':'');
+d.innerHTML=`<div class="tag">${s.tag}</div><h3>${s.name}</h3><p>${s.desc}</p><div class="meta"><span>${s.sq}</span><span>up to ${s.cap} guests</span></div>`;
+d.onclick=()=>{document.querySelectorAll('.space').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');fSpace.value=s.name;};
+spacesEl.appendChild(d);const o=document.createElement('option');o.textContent=s.name;fSpace.appendChild(o);});
+document.getElementById('fGuests').addEventListener('input',e=>{const g=+e.target.value;if(!g)return;
+const fit=SPACES.filter(s=>s.cap>=g).sort((a,b)=>a.cap-b.cap)[0]||SPACES[0];fSpace.value=fit.name;
+document.querySelectorAll('.space').forEach((x,i)=>x.classList.toggle('sel',SPACES[i].name===fit.name));});
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===t.dataset.v));window.scrollTo({top:0,behavior:'smooth'});});
+
+let ENQ=[
+{n:"Sample — Ananya & Rohan",d:"Wedding · Kamalika · 800 guests · Feb muhurat weekend",s:"hot",label:"Muhurat date"},
+{n:"Sample — Family from Kompally",d:"Reception · Vivaha Mandapam · 550 guests · visit Saturday 11 am",s:"visit",label:"Visit booked"},
+{n:"Sample — Corporate offsite",d:"Samvada Vedika · 180 guests · details sent, awaiting HR reply",s:"wait",label:"Waiting · day 2"},
+{n:"Sample — Haldi enquiry",d:"Chitravarna · 120 guests · came on Instagram last night",s:"new",label:"New today"},
+{n:"Sample — Engagement",d:"Indralok · 200 guests · date hold requested",s:"wait",label:"Waiting · day 5"},
+{n:"Sample — Sangeet evening",d:"Chandra Teertham · 90 guests · answered same evening",s:"new",label:"New today"}];
+const chipCls={new:'c-new',wait:'c-wait',visit:'c-visit',hot:'c-hot',done:'c-done'};
+function renderEnq(f='all'){const el=document.getElementById('enqList');el.innerHTML='';
+ENQ.filter(e=>f==='all'||e.s===f).forEach(e=>{const d=document.createElement('div');d.className='enq';
+d.innerHTML=`<div><b>${e.n}</b><p>${e.d}</p></div><span class="chip ${chipCls[e.s]}">${e.label}</span>`;el.appendChild(d);});
+if(!el.children.length)el.innerHTML='<p class="note">Nothing in this bucket today — that is the point.</p>';}
+renderEnq();
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderEnq(b.dataset.f);});
+
+document.getElementById('sendBtn').onclick=()=>{
+const name=document.getElementById('fName').value.trim()||'Guest',fn=document.getElementById('fFn').value,
+date=document.getElementById('fDate').value,g=document.getElementById('fGuests').value,sp=fSpace.value;
+const nice=date?new Date(date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'your date';
+const chat=document.getElementById('chat');
+chat.insertAdjacentHTML('beforeend',`<div class="bubble me">Hello, I am ${name}. We are planning our ${fn.toLowerCase()} on ${nice}${g?` for about ${g} guests`:''}. Is ${sp} available?<time>now</time></div>`);
+setTimeout(()=>{chat.insertAdjacentHTML('beforeend',`<div class="bubble">Namaste ${name.split(' ')[0]}, thank you for thinking of Serene. ${sp} is a lovely fit${g?` for ${g} guests`:''}. I have noted ${nice} for our team to confirm against the calendar, and we will update you by tomorrow morning. Would you like to visit this weekend and see the space in person?<time>same day</time></div>`);
+chat.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});},700);
+ENQ.unshift({n:"Just now — "+name,d:`${fn} · ${sp}${g?' · '+g+' guests':''} · ${nice}`,s:'new',label:'New today'});renderEnq();
+const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3400);};
+
+const cal=document.getElementById('cal');['S','M','T','W','T','F','S'].forEach(d=>cal.innerHTML+=`<div class="dow">${d}</div>`);
+for(let i=0;i<1;i++)cal.innerHTML+='<div style="border:0;background:none"></div>';
+const muh=[4,5,11,12,18,19,25,26],busy=[6,13,20,27];
+for(let d=1;d<=28;d++)cal.innerHTML+=`<div class="${muh.includes(d)?'muh':busy.includes(d)?'busy':''}">${d}</div>`;
+
+function calc(){const e=+rEnq.value,m=+rMiss.value,v=+rVal.value;
+vEnq.textContent=e;vMiss.textContent=m+'%';vVal.textContent=v;
+const risk=Math.round(e*m/100);outRisk.textContent=risk+' enquiries';
+outMoney.textContent='₹'+(risk*v)+' lakh';outOne.textContent='₹'+(risk*v/10).toFixed(1)+' lakh a month';}
+['rEnq','rMiss','rVal'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script></body></html>
