@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Owner Pack — Tap-Send | SA Technologies</title>
+<meta name="description" content="Internal tap-send pack: gym owner first touches, follow-ups and visit script around the KADA Fitness sample.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#f4f1e8;--paper:#fbf9f3;--ink:#16150f;--ink2:#3d3b31;--volt:#c8f31d;--volt-dark:#5d7a00;--muted:#6d6a5c;--red:#c93a22;--radius:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:1.05;letter-spacing:.01em}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+.topbar{background:var(--ink);color:var(--bone);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 12px}
+.topbar b{color:var(--volt)}
+header{padding:34px 0 22px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--volt-dark);margin-bottom:10px}
+h1{font-size:clamp(38px,9vw,64px);font-weight:700}
+h1 .hl{background:var(--volt);padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{color:var(--ink2);margin-top:14px;max-width:640px;font-size:16px}
+.sub a{color:var(--ink);font-weight:700}
+section{padding:36px 0 8px}
+h2{font-size:clamp(26px,6vw,38px);font-weight:600;margin-bottom:8px}
+.lede{color:var(--ink2);margin-bottom:18px;max-width:640px}
+.board{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+@media(min-width:640px){.board{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:14px;box-shadow:4px 4px 0 var(--ink)}
+.stat .n{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;line-height:1}
+.stat .l{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:5px}
+.stat.warn .n{color:var(--red)}
+.note{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:16px 18px;margin:16px 0;box-shadow:4px 4px 0 var(--volt)}
+.note b.t{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:17px;margin-bottom:6px}
+.note ul{margin-left:18px;color:var(--ink2)}
+.note li{margin:4px 0}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:18px;margin:16px 0;box-shadow:5px 5px 0 var(--ink)}
+.card.done{opacity:.62;box-shadow:5px 5px 0 var(--volt-dark)}
+.card .rank{display:inline-block;background:var(--volt);border:2px solid var(--ink);border-radius:999px;font-weight:800;font-size:12.5px;padding:2px 11px;margin-bottom:10px}
+.card .rank.old{background:var(--bone)}
+.card h3{font-size:25px;font-weight:600}
+.meta{color:var(--ink2);font-size:14.5px;margin:6px 0 2px}
+.meta b{color:var(--ink)}
+.hook{margin:10px 0;padding:10px 13px;border-left:5px solid var(--volt);background:var(--bone);font-size:14.5px;color:var(--ink2)}
+.hook b{color:var(--ink)}
+.msg{background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:13px 15px;font-size:15px;white-space:pre-wrap;margin:12px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{display:inline-block;background:var(--volt);color:var(--ink);border:2px solid var(--ink);border-radius:999px;font-weight:800;font-size:14.5px;padding:11px 20px;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--ink);font-family:inherit}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:var(--paper)}
+.tick{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;margin-left:auto;cursor:pointer;padding:8px 4px}
+.tick input{width:22px;height:22px;accent-color:var(--volt-dark);cursor:pointer}
+.progress{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bone);padding:11px 16px;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;gap:12px}
+.progress b{color:var(--volt)}
+.script{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:18px;margin:16px 0;box-shadow:5px 5px 0 var(--ink)}
+.script h3{font-size:21px;margin-bottom:8px}
+.script p{color:var(--ink2);margin:8px 0}
+.script .say{background:var(--bone);border-left:5px solid var(--volt);padding:10px 13px;margin:10px 0;color:var(--ink);font-size:15px}
+.script ol,.script ul{margin:8px 0 8px 20px;color:var(--ink2)}
+.script li{margin:5px 0}
+footer{padding:36px 0 48px;color:var(--muted);font-size:13.5px;border-top:2px solid var(--ink);margin-top:36px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--volt);font-weight:800;padding:11px 20px;border-radius:999px;transition:transform .2s;z-index:50;font-size:14.5px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="topbar">Internal pack for Rohith · <b>Nothing is sent from this page</b> · You tap, you send</div>
+<div class="progress"><span>Sent this wave: <b id="sentCount">0 / 10</b></span><span>Max 10 a day</span></div>
+
+<header><div class="wrap">
+  <div class="eyebrow">SA Technologies · Gym lane</div>
+  <h1>Gym owners<br><span class="hl">tap-send pack</span></h1>
+  <p class="sub">First touches for 10 new Hyderabad gyms around the <a href="https://lalitha-kesaraju.github.io/hyderabad-one/kada-fitness/">KADA Fitness sample</a>. First message carries no link and no price, on purpose. The sample link goes only in the Day 2 follow-up or when they ask.</p>
+  <div class="board">
+    <div class="stat"><div class="n">10</div><div class="l">New gyms this wave</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">Already contacted, one follow-up only</div></div>
+    <div class="stat warn"><div class="n">1</div><div class="l">Do not contact — Trivas</div></div>
+    <div class="stat"><div class="n">5</div><div class="l">Backup shortlist, held</div></div>
+  </div>
+  <div class="note"><b class="t">Sending discipline</b>
+    <ul>
+      <li>Max 10 a day. Send in a morning batch or an evening batch, not through the day.</li>
+      <li>Tap WhatsApp, read the prefilled message once, then send. Tick the card right after sending.</li>
+      <li>No reply: Day 2 value follow-up with the sample link, then Day 5 breakup. That is it.</li>
+      <li>Silence twice means visit in person or stop. No third chase on WhatsApp.</li>
+      <li>Price, payment or a call commitment in any reply comes back to you before answering.</li>
+    </ul>
+  </div>
+  <div class="note"><b class="t">Status, so nobody gets a wrong touch</b>
+    <ul>
+      <li><b>New (10):</b> R Fitness, Deadlift Fitness Studio, Banda's Fitness World, Ram's Target Gym, Krunch Fitness Studio, Live It Fitness, RAN Fitness, Daksha Fitness Nacharam, Oxygen fitness studio, 101 Gym and Fitness. None contacted yet.</li>
+      <li><b>Already contacted (2):</b> V2 Fitness Zone and ARC FIT Uppal, in their own section below. One closing follow-up each, in the existing thread. No fresh pitch.</li>
+      <li><b>Do not contact:</b> Trivas Neuron Miyapur said a polite no. CFS9 Madhapur gave an auto-reply only and is not in this wave.</li>
+      <li><b>Held as backup:</b> Retro Fit Gym, Force fitness studio, Fitness Pro Gym, Inner Strength, Right Now Fitness Gym. Next wave only if this one gets replies.</li>
+      <li>Owner names were not in the source data for any gym, so every message says sir. If a woman owner replies, switch to mam from that message on.</li>
+    </ul>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="eyebrow">Wave 1 · In priority order</div>
+  <h2>10 new gyms</h2>
+  <p class="lede">Top of the list first: Uppal, Malkajgiri, Tarnaka, Nagole, then Habsiguda and Nacharam. Each message names one real detail from that gym's own listing.</p>
+  <div id="gymCards"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Already contacted</div>
+  <h2>One follow-up each, then stop</h2>
+  <p class="lede">V2 Fitness Zone and ARC FIT already got samples on 21 Dec. These are closing messages for the existing WhatsApp thread, not a new pitch. Their numbers are not in the source files, so there is no tap link here on purpose. Copy, paste into the same thread, send once.</p>
+  <div id="oldCards"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">If there is no reply</div>
+  <h2>Follow-up sequence</h2>
+  <p class="lede">Two messages, then stop. The sample link goes in the Day 2 message because it adds something new.</p>
+  <div id="seqCards"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">If they reply</div>
+  <h2>Reply bank</h2>
+  <p class="lede">Copy, adjust one line if needed, send. No number is quoted in any of these.</p>
+  <div id="replyCards"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Silence twice, or no WhatsApp</div>
+  <h2>2-minute visit</h2>
+  <div class="script">
+    <h3>When to go</h3>
+    <p>Avoid peak floor hours, roughly 6 to 9 in the morning and 5 to 9 in the evening. Late morning or early afternoon, between batches, is when the owner can actually talk. Ask for the owner, stand, and ask for two minutes by name of the time.</p>
+    <h3>What to say</h3>
+    <div class="say">"Good morning, sir. I am Rohith, from SA Technologies here in Hyderabad. Can I take two minutes? I will not take more."</div>
+    <div class="say">"Sir, one thing I keep seeing in gyms. The member does not cancel and go. He stops coming first. Two weeks, three weeks absent. Then the renewal date comes and he quietly does not renew. Same with trial enquiries, they sit in the phone and nobody calls back."</div>
+    <div class="say">"We set up a simple page for the gym, tour, trial booking, workout and food plan, so a new person can see the gym and book a trial from his phone. And behind it a daily follow-up list for you, new trials, trial no-shows, members who stopped coming, renewals coming up, so nobody is forgotten."</div>
+    <div class="say">"Your software and your trainers stay exactly as they are, sir. This sits beside them and does the follow-up work. I am not asking you to change anything today. We start with a 14-day pilot for 20 members, absent, lapsed and enquiries, and you judge it on who actually came back."</div>
+    <h3>What to show on the phone, in this order</h3>
+    <ol>
+      <li>KADA sample tour zones. Ten seconds, just so he sees his gym looking like this.</li>
+      <li>Trial booking. Pick a day and slot in front of him, show the booking code.</li>
+      <li>Owner desk at the bottom. Show the booking landing in the follow-up list, then the no-show, absent and renewal rows. This is the part he is buying.</li>
+    </ol>
+    <p>If he is busy: "No problem, sir. What time tomorrow is better for two minutes, morning or afternoon?" Take the time he gives. Do not pitch the front desk instead, and leave nothing with a price on it, there is none.</p>
+    <p><b>Pilot one-liner:</b> 14 days, 20 members chosen by the owner, one short list to him every night, judged only on who came back and paid.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  SA Technologies, Hyderabad. Gym names, areas, phones and Instagram handles are from the 19 Dec 2026 pilot shortlist place data. Member counts, owner names and fees were not in that data and are not claimed here. Sample: <a href="https://lalitha-kesaraju.github.io/hyderabad-one/kada-fitness/">KADA Fitness</a>, a dummy gym with dummy names.
+</div></footer>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+var SAMPLE = "https://lalitha-kesaraju.github.io/hyderabad-one/kada-fitness/";
+
+var GYMS = [
+ {id:"r-fitness", rank:1, name:"R Fitness", area:"Uppal", phoneDisplay:"+91 73961 30212", phone:"917396130212", ig:"@rfitness_gym",
+  hook:"Main-road 3rd-floor gym near Gandhi statue, open 5:30 AM to 10 PM. Zumba, personal training, CrossFit, nutrition and cardio batches, so many renewal dates, not one flat list.",
+  msg:"Hello sir, I am Rohith from SA Technologies, Hyderabad. I saw R Fitness in Uppal runs Zumba, CrossFit and personal training batches through the day. With that many batches, trial enquiries and members who quietly stop coming are easy to lose track of, and renewals slip the same way. We set up a simple gym page with a tour and trial booking, plus a daily follow-up list so no enquiry, trial no-show or renewal is forgotten. Can I share a small sample so you can see how it would look for your gym, sir?"},
+ {id:"deadlift", rank:2, name:"Deadlift Fitness Studio", area:"Malkajgiri / Safilguda", phoneDisplay:"+91 77022 97173", phone:"917702297173", ig:"@deadlift_fitness_studio",
+  hook:"Near Safilguda Railway Station Road, above LUCID DIAGNOSTIC. Cardio, weight loss, muscle gain, Zumba, CrossFit and strength under one roof, split hours, owner-run feel.",
+  msg:"Hello sir, I am Rohith from SA Technologies, Hyderabad. I saw Deadlift Fitness Studio near Safilguda runs everything from Zumba and weight-loss batches to CrossFit and strength training. Every format loses people at a different point, usually after the first month, and most gyms have nobody calling those members back. We set up a simple gym page with a tour and trial booking, plus a daily follow-up list for trial no-shows, absent members and renewals. Can I share a small sample so you can see how it would look for your gym, sir?"},
+ {id:"bandas", rank:3, name:"Banda's Fitness World", area:"Tarnaka", phoneDisplay:"+91 73309 70333", phone:"917330970333", ig:"@bandas_fitnessworld",
+  hook:"Tarnaka Main Road, above Telugu Aromas. Already has a member web app, so they are software-aware. Pitch is the follow-up layer software does not do, never a replacement.",
+  msg:"Hello sir, I am Rohith from SA Technologies, Hyderabad. I saw Banda's Fitness World on Tarnaka Main Road already has a member web app, so this is not about replacing anything. The gap I see in most gyms is after the enquiry or the trial, when nobody follows up, and again when a member stops coming before renewal. We add a gym page with tour and trial booking, plus a daily follow-up list that sits beside your existing system. Can I share a small sample so you can see how it would look for your gym, sir?"},
+ {id:"rams-target", rank:4, name:"Ram's Target Gym", area:"Nagole / Alkapuri", phoneDisplay:"+91 96763 93848", phone:"919676393848", ig:"",
+  hook:"Alkapuri Road Number 3, split hours 6 to 10:30 AM and 5 to 9:30 PM. Listing promises personal care for every member, owner or trainer led floor.",
+  msg:"Hello sir, I am Rohith from SA Technologies, Hyderabad. I saw Ram's Target Gym in Alkapuri talks about personal care for every member. That care is hardest to keep when a member misses a week or two and nobody notices until the renewal date has passed. We set up a simple gym page with a tour and trial booking, plus a daily follow-up list so absent members and renewals get a call in time. Can I share a small sample so you can see how it would look for your gym, sir?"},
+ {id:"krunch", rank:5, name:"Krunch Fitness Studio", area:"Nagole / Alkapuri", phoneDisplay:"+91 99481 40999", phone:"919948140999", ig:"",
+  hook:"Sai Nagar Colony Road, Alkapuri, 5 AM to 10 PM. Personal training, Zumba, dance fitness, strength and cardio. Class formats where absence shows batch by batch.",
+  msg:"Hello sir, I am Rohith from SA Technologies, Hyderabad. I saw Krunch Fitness Studio in Alkapuri runs Zumba, dance fitness, strength and cardio batches. In class-based gyms, a member who misses two weeks usually never comes back, because nobody calls and asks what happened. We set up a simple gym page with a tour and trial booking, plus a daily follow-up list for enquiries, trial no-shows and members who went quiet. Can I share a small sample so you can see how it would look for your gym, sir?"},
+ {id:"live-it", rank:6, name:"Live It Fitness", area:"Uppal / Prashanthinagar", phoneDisplay:"+91 75695 88804", phone:"917569588804", ig:"@live_it_fitness",
+  hook:"Prashanthinagar Main Road, split hours 5:30 AM to 1:30 PM and 4:30 to 9:30 PM. Same number also listed for a kickboxing setup nearby, verify on visit, do not claim it in the message.",
+  msg:"Hello sir, I am Rohith from SA Technologies, Hyderabad. I saw Live It Fitness on Prashanthinagar Main Road runs morning and evening batches. With split hours, trial enquiries that come in during the day and members who stop coming are easy to miss, and the renewal is lost quietly. We set up a simple gym page with a tour and trial booking, plus a daily follow-up list so every enquiry and renewal gets followed up. Can I share a small sample so you can see how it would look for your gym, sir?"},
+ {id:"ran", rank:7, name:"RAN Fitness", area:"Habsiguda", phoneDisplay:"+91 96663 45644", phone:"919666345644", ig:"",
+  hook:"3rd floor, Street no 8, Captain Veera Raja Reddy Marg. Already has its own website, so someone there invested in being found online. No Instagram handle in source data.",
+  msg:"Hello sir, I am Rohith from SA Technologies, Hyderabad. I saw RAN Fitness in Habsiguda already has its own website to bring enquiries in. The part most gyms miss is after that, the enquiry that does not join in the first week, and the member who stops coming in the second month. We add trial booking on the page and a daily follow-up list behind it, so those people get a call instead of going cold. Can I share a small sample so you can see how it would look for your gym, sir?"},
+ {id:"daksha", rank:8, name:"Daksha Fitness Nacharam", area:"Nacharam", phoneDisplay:"+91 96666 56167", phone:"919666656167", ig:"",
+  hook:"3rd floor above CS Brothers, Nacharam-Mallapur Road, split shifts 5 AM to 12 PM and 5 to 10 PM. No website or Instagram in source data, follow-up is likely phone and memory. Walk-in pairs well with Oxygen.",
+  msg:"Hello sir, I am Rohith from SA Technologies, Hyderabad. I saw Daksha Fitness on Nacharam-Mallapur Road runs morning and evening shifts. When the same team is on the floor both shifts, calling absent members and chasing renewals is the first thing that gets dropped. We set up a simple gym page with a tour and trial booking, plus a daily follow-up list we run for you, so you only see who replied and who came back. Can I share a small sample so you can see how it would look for your gym, sir?"},
+ {id:"oxygen", rank:9, name:"Oxygen fitness studio", area:"Nacharam", phoneDisplay:"+91 98859 56906", phone:"919885956906", ig:"",
+  hook:"3rd floor beside Nacharam police station, long day 5 AM to 9:30 PM. No website or Instagram in source data. Same road as Daksha, one visit covers both.",
+  msg:"Hello sir, I am Rohith from SA Technologies, Hyderabad. I saw Oxygen fitness studio beside Nacharam police station is open from early morning to night. With a day that long, the floor team rarely gets a spare hour for trial follow-ups and renewal calls, and members slip away quietly. We set up a simple gym page with a tour and trial booking, plus a daily follow-up list so no enquiry or renewal is forgotten. Can I share a small sample so you can see how it would look for your gym, sir?"},
+ {id:"101-gym", rank:10, name:"101 Gym and Fitness", area:"Habsiguda", phoneDisplay:"+91 93815 44986", phone:"919381544986", ig:"",
+  hook:"3rd floor, South Indian Bank building, Captain Veera Raja Reddy Marg, opposite ISI. Split hours 5 AM to 12 PM and 4 to 9 PM. Same street as RAN Fitness, pair both in one Habsiguda round.",
+  msg:"Hello sir, I am Rohith from SA Technologies, Hyderabad. I saw 101 Gym and Fitness in Habsiguda runs morning and evening batches opposite ISI. In most gyms the renewal depends on the member remembering, because nobody calls before the plan ends or when he stops coming. We set up a simple gym page with a tour and trial booking, plus a daily follow-up list for absent members and renewals. Can I share a small sample so you can see how it would look for your gym, sir?"}
+];
+
+var OLD = [
+ {id:"v2", name:"V2 Fitness Zone", area:"Already contacted 21 Dec, sample tracker sent, replied Will let you know, silent since",
+  hook:"One closing follow-up in the existing thread. If this also gets silence, stop. Do not send the KADA link as a fresh pitch.",
+  msg:"Hello sir, Rohith from SA Technologies. I shared the sample tracker for V2 Fitness Zone earlier, and I do not want to keep disturbing you about it. I will close this from my side. If trial follow-ups or renewals become a priority later, just message me here and we can start with a small 14-day pilot for 20 members. Thank you for your time, sir."},
+ {id:"arc", name:"ARC FIT", area:"Uppal. Replied Yes for the sample on 21 Dec, sample sent and seen, no human reply after",
+  hook:"One follow-up in the existing thread, with a visit as the channel switch. Silence after this means stop or walk in once, no more messages.",
+  msg:"Hello sir, Rohith from SA Technologies. You had asked to see the sample for ARC FIT and I shared it here. No problem at all if the timing is not right. If it is easier, I can show it in person in two minutes at a quiet time, the trial booking and the follow-up list together. Would a short visit this week be okay, sir?"}
+];
+
+var SEQ = [
+ {id:"day2", name:"Day 2 follow-up, with the sample link", area:"Send only if the first message got no reply",
+  hook:"This one adds something new, the working sample, so it is not a reminder. Names in the sample are dummy, say so plainly.",
+  msg:"Hello sir, Rohith from SA Technologies. I made a small sample so you can see the idea properly instead of me explaining it in messages. It is a dummy gym page with the tour, trial booking and the owner follow-up list together, and the names inside are dummy: " + SAMPLE + " Please see the owner desk part at the bottom also, that is the main part for you. Can I show you how the same would look with your gym name and timings, sir?"},
+ {id:"day5", name:"Day 5 breakup", area:"Last message. Silence after this means visit once or stop",
+  hook:"Polite close, door open, no guilt and no chasing language. After this, the next touch is a visit, never a third message.",
+  msg:"Hello sir, Rohith from SA Technologies. I will close this from my side so I am not disturbing you. If trial follow-ups or renewals ever become a headache, just message me here and I will set up the sample for your gym first, no commitment. Thank you for your time, sir."}
+];
+
+var REPLIES = [
+ {id:"r-price", name:"They ask the price", area:"Deflect to pilot scope, no number in chat",
+  hook:"Pricing is confirmed by you after understanding the gym. Never quote loosely in a first reply.",
+  msg:"Sir, I do not want to quote a number loosely before understanding your gym. We start with a small 14-day pilot for 20 members, and I will confirm the exact terms with you in writing before anything starts. Can we do a short call tomorrow so I understand your member count and how follow-up happens today, sir?"},
+ {id:"r-software", name:"We already have software or a website", area:"Desk sits beside it, never replaces it",
+  hook:"Agree with what they have. The gap is the daily calling and follow-up work, not records.",
+  msg:"That is good, sir, please keep it. This sits beside your software, not instead of it. Software keeps the records, we do the daily follow-up work, trial booking, absent members and renewals, and you get one short list every day. Can I share the sample so you can see the difference, sir?"},
+ {id:"r-link", name:"They ask for the link", area:"Send the sample, point them to the owner desk",
+  hook:"Dummy gym, dummy names. The owner desk at the bottom is the part to open.",
+  msg:"Sure sir, here it is. It is a dummy gym sample and the names inside are dummy, but the tour, trial booking and owner follow-up list work exactly like this: " + SAMPLE + " Please open the owner desk part at the bottom also, that is the main part for you, sir."},
+ {id:"r-no", name:"Polite no", area:"Warm close, then stop completely",
+  hook:"Thank them, leave the door open, no argument and no follow-up after this.",
+  msg:"No problem at all, sir. Thank you for replying. If it ever becomes useful later, just message me here. All the best for the gym, sir."}
+];
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function cardHTML(item, opts){
+  opts = opts || {};
+  var meta = "";
+  if(item.phoneDisplay) meta += "<b>Phone:</b> " + esc(item.phoneDisplay) + " &nbsp;·&nbsp; ";
+  if(item.ig) meta += "<b>Instagram:</b> " + esc(item.ig);
+  else if(item.phoneDisplay) meta += "<b>Instagram:</b> not in source data";
+  var rank = item.rank ? "Priority " + item.rank + " of 10" : (opts.rankLabel || "");
+  var wa = "";
+  if(item.phone){
+    wa = '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + item.phone + '?text=' + encodeURIComponent(item.msg) + '">WhatsApp tap-send</a>';
+  }
+  var tick = opts.tick ? '<label class="tick"><input type="checkbox" data-tick="' + item.id + '"> Sent</label>' : "";
+  return '<article class="card" id="card-' + item.id + '">' +
+    (rank ? '<span class="rank' + (item.rank ? "" : " old") + '">' + esc(rank) + '</span>' : "") +
+    "<h3>" + esc(item.name) + "</h3>" +
+    '<p class="meta"><b>' + esc(item.area) + "</b></p>" +
+    (meta ? '<p class="meta">' + meta + "</p>" : "") +
+    '<div class="hook"><b>Hook:</b> ' + esc(item.hook) + "</div>" +
+    '<div class="msg">' + esc(item.msg) + "</div>" +
+    '<div class="actions">' + wa +
+    '<button class="btn ghost" data-copy="' + item.id + '">Copy message</button>' + tick +
+    "</div></article>";
+}
+
+var ALL = {};
+GYMS.concat(OLD).concat(SEQ).concat(REPLIES).forEach(function(x){ ALL[x.id] = x; });
+
+document.getElementById("gymCards").innerHTML = GYMS.map(function(g){ return cardHTML(g,{tick:true}); }).join("");
+document.getElementById("oldCards").innerHTML = OLD.map(function(g){ return cardHTML(g,{tick:true, rankLabel:"One follow-up only"}); }).join("");
+document.getElementById("seqCards").innerHTML = SEQ.map(function(g){ return cardHTML(g,{rankLabel:"Copy and send"}); }).join("");
+document.getElementById("replyCards").innerHTML = REPLIES.map(function(g){ return cardHTML(g,{rankLabel:"Copy and send"}); }).join("");
+
+var KEY = "gym-pack-sent-v1";
+function loadSent(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+function saveSent(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
+function refresh(){
+  var s = loadSent(), n = 0;
+  GYMS.forEach(function(g){ if(s[g.id]) n++; });
+  document.getElementById("sentCount").textContent = n + " / 10";
+  document.querySelectorAll("[data-tick]").forEach(function(cb){
+    cb.checked = !!s[cb.getAttribute("data-tick")];
+    var card = document.getElementById("card-" + cb.getAttribute("data-tick"));
+    if(card) card.classList.toggle("done", cb.checked);
+  });
+}
+document.querySelectorAll("[data-tick]").forEach(function(cb){
+  cb.addEventListener("change", function(){
+    var s = loadSent();
+    s[cb.getAttribute("data-tick")] = cb.checked;
+    saveSent(s); refresh();
+  });
+});
+
+var toast = document.getElementById("toast"), toastTimer = null;
+function showToast(t){
+  toast.textContent = t; toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 1600);
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise(function(resolve, reject){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); resolve(); } catch(e){ reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var item = ALL[btn.getAttribute("data-copy")];
+    if(!item) return;
+    copyText(item.msg).then(function(){ showToast("Copied — " + item.name); },
+      function(){ showToast("Copy failed, long-press the message"); });
+  });
+});
+
+refresh();
+</script>
+</body>
+</html>
