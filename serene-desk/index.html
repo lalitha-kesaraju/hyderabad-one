@@ -2,248 +2,186 @@
 <title>Serene Resort &amp; Convention — Wedding Enquiry Desk · Sample</title>
 <meta name="description" content="Sample wedding enquiry desk built around Serene Resort & Convention, Shamshabad, Hyderabad.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,700;1,9..144,480;1,9..144,640&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
---ivory:#f7efe4;--paper:#fffaf2;--ink:#2b171d;--ink2:#4a2b33;--mut:#836a6d;--clay:#a84a34;--clay2:#7c2f22;--maroon:#4a1f28;--deep:#2a1118;
---blush:#eecdb8;--sand:#e8d5bf;--line:#e3cdb8;--gold:#c08a3e;--ok:#2e7d4f;--r:22px;
---shadow:0 30px 70px rgba(58,24,28,.22);--shadow2:0 14px 34px rgba(58,24,28,.13)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink);overflow-x:hidden}
-::selection{background:var(--clay);color:#fff}
-body:before{content:"SAMPLE";position:fixed;inset:0;display:grid;place-items:center;font:700 24vw Fraunces,Georgia,serif;color:rgba(168,74,52,.05);transform:rotate(-16deg);pointer-events:none;z-index:60;letter-spacing:.1em}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:59;opacity:.5;mix-blend-mode:overlay;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
-/* ---------- HERO ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;color:#fdf1e3;
-background:linear-gradient(180deg,#241016 0%,#3d1822 34%,#6b2a2c 58%,#a85438 78%,#d98a5a 100%)}
-.heroSky{position:absolute;inset:0;background:
-radial-gradient(60% 42% at 50% 76%,rgba(255,196,130,.55),transparent 70%),
-radial-gradient(38% 30% at 82% 18%,rgba(238,205,184,.20),transparent 70%),
-radial-gradient(30% 26% at 12% 26%,rgba(192,138,62,.18),transparent 70%)}
-.sun{position:absolute;left:50%;bottom:16%;width:min(46vw,420px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
-background:radial-gradient(circle,#ffe3b8 0%,#f7b877 42%,rgba(247,160,90,.0) 72%);filter:blur(2px);animation:sunPulse 7s ease-in-out infinite}
-@keyframes sunPulse{0%,100%{opacity:.92;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.045)}}
-.arches{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:min(1500px,190vw);opacity:.96}
-.petals{position:absolute;inset:0;pointer-events:none}
-.petal{position:absolute;top:-4vh;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#f3c6a5,#c96a4a);opacity:0;animation:fall linear infinite}
-@keyframes fall{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}8%{opacity:.75}50%{transform:translate3d(3.5vw,52vh,0) rotate(210deg)}92%{opacity:.55}100%{transform:translate3d(-2vw,108vh,0) rotate(420deg);opacity:0}}
-.topbar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:26px clamp(18px,4vw,52px)}
-.brand{font:700 15px Fraunces,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
-.brand small{display:block;font:700 10px Inter;letter-spacing:.3em;color:var(--blush);margin-top:4px}
-.samplePill{border:1px solid rgba(253,241,227,.4);background:rgba(42,17,24,.32);backdrop-filter:blur(8px);border-radius:999px;padding:9px 15px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.heroInner{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px 20px 30vh}
-.eyebrow{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--blush)}
-.eyebrow:before,.eyebrow:after{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--blush))}
-.eyebrow:after{background:linear-gradient(90deg,var(--blush),transparent)}
-h1{font:560 clamp(44px,8.6vw,104px)/1.02 Fraunces,Georgia,serif;margin:22px 0 20px;max-width:13ch;text-wrap:balance;text-shadow:0 18px 50px rgba(20,6,10,.45)}
-h1 em{font-style:italic;font-weight:640;color:#ffd9ae}
-.lede{font-size:clamp(15.5px,2vw,18.5px);line-height:1.7;color:#f6dfcd;max-width:640px;margin:0;text-wrap:pretty}
-.heroCtas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
-.cta{border:0;cursor:pointer;border-radius:999px;padding:16px 28px;font:700 15px Inter;transition:transform .18s,box-shadow .18s,background .18s}
+:root{--paper:#f7f2e9;--card:#fffdf8;--ink:#17233b;--ink2:#33415e;--mut:#6d7285;--amber:#b96f2e;--amber2:#96551d;--line:#e2d7c4;--ok:#22714c;--r:20px;--shadow:0 28px 64px rgba(23,35,59,.18);--shadow2:0 12px 30px rgba(23,35,59,.10)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+::selection{background:var(--amber);color:#fff}
+body:before{content:"SAMPLE";position:fixed;inset:0;display:grid;place-items:center;font:700 23vw "Cormorant Garamond",Georgia,serif;color:rgba(185,111,46,.055);transform:rotate(-15deg);pointer-events:none;z-index:60;letter-spacing:.08em}
+img{display:block;max-width:100%}
+/* HERO — real Serene night photograph, full bleed */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#f8efe0;overflow:hidden;background:#0d1526}
+.heroPhoto{position:absolute;inset:-4% 0;background:url('assets/hero-night.jpg') center 58%/cover no-repeat;animation:kb 28s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.4%)}}
+.heroShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,32,.66) 0%,rgba(10,16,32,.12) 36%,rgba(10,16,32,.10) 54%,rgba(10,16,32,.86) 100%),linear-gradient(90deg,rgba(10,16,32,.55),transparent 62%)}
+.topbar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:26px clamp(18px,4vw,54px)}
+.brand{font:700 19px "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;text-transform:uppercase;line-height:1.3}
+.brand small{display:block;font:700 10px Inter;letter-spacing:.3em;color:#e8cf9f;margin-top:5px}
+.samplePill{border:1px solid rgba(248,239,224,.45);background:rgba(10,16,32,.38);backdrop-filter:blur(8px);border-radius:999px;padding:9px 15px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.heroInner{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:20px clamp(18px,4vw,54px) 34px;max-width:1240px;width:100%;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#e8cf9f}
+.eyebrow:before{content:"";width:46px;height:1px;background:#e8cf9f}
+h1{font:600 clamp(46px,8.4vw,102px)/1.0 "Cormorant Garamond",Georgia,serif;margin:20px 0 18px;max-width:12.5ch;text-wrap:balance;text-shadow:0 10px 44px rgba(0,0,0,.55)}
+h1 em{font-style:italic;color:#f2c98a}
+.lede{font-size:clamp(15.5px,2vw,18px);line-height:1.72;color:#f3e7d2;max-width:620px;margin:0;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+.heroCtas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.cta{border:0;cursor:pointer;border-radius:999px;padding:16px 28px;font:700 15px Inter;transition:transform .18s,background .18s}
 .cta:active{transform:scale(.97)}
-.cta.solid{background:#fdf1e3;color:var(--maroon);box-shadow:0 18px 40px rgba(20,6,10,.35)}
+.cta.solid{background:#f8efe0;color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .cta.solid:hover{transform:translateY(-2px)}
-.cta.ghost{background:rgba(42,17,24,.3);color:#fdf1e3;border:1px solid rgba(253,241,227,.45);backdrop-filter:blur(8px)}
-.cta.ghost:hover{background:rgba(42,17,24,.48)}
-.heroStats{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);max-width:980px;width:calc(100% - 36px);margin:0 auto -46px;background:rgba(255,250,242,.94);backdrop-filter:blur(14px);border:1px solid rgba(227,205,184,.9);border-radius:24px;box-shadow:var(--shadow);color:var(--ink);overflow:hidden}
-.hstat{padding:22px 24px;text-align:center}
-.hstat+.hstat{border-left:1px solid var(--line)}
-.hstat b{font:700 clamp(26px,4vw,40px) Fraunces,serif;color:var(--clay2);display:block;line-height:1}
-.hstat span{font-size:12px;font-weight:600;color:var(--mut);display:block;margin-top:7px;line-height:1.45}
-.marquee{margin-top:86px;border-block:1px solid var(--line);padding:15px 0;overflow:hidden;white-space:nowrap;background:rgba(255,250,242,.55)}
-.marqueeTrack{display:inline-block;animation:mq 34s linear infinite;font:italic 560 19px Fraunces,serif;color:var(--ink2)}
-.marqueeTrack b{font-style:normal;color:var(--clay);margin:0 20px;font-size:14px}
-@keyframes mq{to{transform:translateX(-50%)}}
-/* ---------- LAYOUT ---------- */
-.wrap{max-width:1160px;margin:auto;padding:0 18px 80px;position:relative}
-.tabs{position:sticky;top:12px;z-index:40;display:flex;gap:6px;justify-content:center;margin:34px auto 8px;background:rgba(43,23,29,.92);backdrop-filter:blur(14px);border-radius:999px;padding:6px;width:fit-content;max-width:100%;box-shadow:0 20px 44px rgba(43,23,29,.3)}
-.tab{border:0;background:transparent;color:#e9d3c2;padding:12px 20px;border-radius:999px;font:700 13.5px Inter;cursor:pointer;transition:.2s;white-space:nowrap}
-.tab.on{background:#fdf1e3;color:var(--maroon)}
+.cta.ghost{background:rgba(10,16,32,.34);color:#f8efe0;border:1px solid rgba(248,239,224,.5);backdrop-filter:blur(8px)}
+.heroStats{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);max-width:1240px;width:calc(100% - 36px);margin:26px auto -48px;background:rgba(255,253,248,.96);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);color:var(--ink);overflow:hidden}
+.hstat{padding:22px 24px}.hstat+.hstat{border-left:1px solid var(--line)}
+.hstat b{font:700 clamp(27px,4vw,42px) "Cormorant Garamond",serif;color:var(--amber2);display:block;line-height:1}
+.hstat span{font-size:12.5px;font-weight:600;color:var(--mut);display:block;margin-top:7px;line-height:1.5}
+.credit{position:relative;z-index:3;text-align:right;padding:0 clamp(18px,4vw,54px);margin-top:-8px;font-size:11px;color:rgba(248,239,224,.75);letter-spacing:.04em}
+/* SHOWCASE */
+.showcase{max-width:1240px;margin:104px auto 0;padding:0 clamp(18px,4vw,54px)}
+.kick{font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--amber)}
+.showcase h2,.secHead h2{font:600 clamp(34px,5vw,56px)/1.08 "Cormorant Garamond",Georgia,serif;margin:12px 0 12px;text-wrap:balance}
+h2 em{font-style:italic;color:var(--amber2)}
+.showGrid{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr;gap:16px;margin-top:26px}
+.showCard{position:relative;border-radius:24px;overflow:hidden;min-height:236px;box-shadow:var(--shadow2);margin:0}
+.showCard.big{grid-row:span 2;min-height:492px}
+.showCard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.showCard:hover img{transform:scale(1.055)}
+.showCard figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 24px 20px;color:#f8efe0;background:linear-gradient(transparent,rgba(10,16,32,.85));font:600 26px "Cormorant Garamond",serif}
+.showCard figcaption small{display:block;font:600 12.5px Inter;opacity:.88;margin-top:4px;letter-spacing:.03em}
+.note{font-size:12.5px;color:var(--mut);line-height:1.65}
+/* LAYOUT */
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(18px,4vw,54px) 84px}
+.tabs{position:sticky;top:12px;z-index:40;display:flex;gap:6px;justify-content:center;margin:44px auto 8px;background:rgba(23,35,59,.94);backdrop-filter:blur(14px);border-radius:999px;padding:6px;width:fit-content;max-width:100%;box-shadow:0 20px 44px rgba(23,35,59,.32)}
+.tab{border:0;background:transparent;color:#d8dcea;padding:12px 22px;border-radius:999px;font:700 13.5px Inter;cursor:pointer;transition:.2s;white-space:nowrap}
+.tab.on{background:#f8efe0;color:var(--ink)}
 .view{display:none}.view.on{display:block;animation:viewIn .5s cubic-bezier(.2,.8,.25,1)}
 @keyframes viewIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.secHead{max-width:760px;margin:54px 0 28px}
-.secHead .kick{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--clay)}
-h2{font:560 clamp(32px,5vw,54px)/1.08 Fraunces,Georgia,serif;margin:12px 0 12px;text-wrap:balance}
-h2 em{font-style:italic;color:var(--clay)}
-.sub{color:#6d4f55;font-size:16px;line-height:1.7;margin:0;text-wrap:pretty}
+.secHead{max-width:780px;margin:56px 0 30px}
+.sub{color:#565d72;font-size:16px;line-height:1.72;margin:0}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.25,1),transform .7s cubic-bezier(.2,.8,.25,1)}
 .rv.in{opacity:1;transform:none}
-/* ---------- SPACES ---------- */
+/* SPACES */
 .spaces{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.space{position:relative;border-radius:24px;overflow:hidden;cursor:pointer;border:2px solid transparent;background:var(--paper);box-shadow:var(--shadow2);transition:transform .25s cubic-bezier(.2,.8,.25,1),box-shadow .25s,border-color .25s;text-align:left;padding:0;font:inherit;color:inherit;width:100%}
+.space{position:relative;border-radius:22px;overflow:hidden;cursor:pointer;border:2px solid transparent;background:var(--card);box-shadow:var(--shadow2);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;text-align:left;padding:0;font:inherit;color:inherit;width:100%}
 .space:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.space.sel{border-color:var(--clay)}
-.space .scene{height:168px;position:relative;overflow:hidden}
-.space .scene svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.25,1)}
-.space:hover .scene svg{transform:scale(1.07)}
-.space .capBadge{position:absolute;top:12px;right:12px;background:rgba(42,17,24,.72);color:#fdf1e3;backdrop-filter:blur(6px);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800;letter-spacing:.04em}
-.space .fitBadge{position:absolute;top:12px;left:12px;background:#fdf1e3;color:var(--clay2);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;opacity:0;transform:translateY(-6px);transition:.25s}
+.space.sel{border-color:var(--amber)}
+.space .scene{height:196px;position:relative;overflow:hidden}
+.space .scene img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.space:hover .scene img{transform:scale(1.06)}
+.capBadge{position:absolute;top:12px;right:12px;background:rgba(10,16,32,.74);color:#f8efe0;backdrop-filter:blur(6px);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800}
+.fitBadge{position:absolute;top:12px;left:12px;background:#f8efe0;color:var(--amber2);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;opacity:0;transform:translateY(-6px);transition:.25s}
 .space.fit .fitBadge{opacity:1;transform:none}
 .space .body{padding:18px 20px 20px}
-.space .tag{font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--clay)}
-.space h3{font:640 24px Fraunces,serif;margin:6px 0 6px}
-.space p{font-size:13.5px;color:var(--mut);line-height:1.6;margin:0 0 14px;min-height:43px}
-.capBar{height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
-.capBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--clay));transition:width 1s cubic-bezier(.2,.8,.25,1)}
-.space .meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink2);margin-top:9px}
-/* ---------- WIZARD + PHONE ---------- */
+.space .tag{font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.space h3{font:700 27px "Cormorant Garamond",serif;margin:5px 0 6px}
+.space p{font-size:13.5px;color:var(--mut);line-height:1.62;margin:0 0 14px;min-height:44px}
+.capBar{height:6px;border-radius:99px;background:#eadfc9;overflow:hidden}
+.capBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d99a4e,var(--amber));transition:width 1s}
+.space .meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;color:var(--ink2);margin-top:9px}
+/* WIZARD + PHONE */
 .grid2{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:start;margin-top:26px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow2)}
-.card h3{font:640 25px Fraunces,serif;margin:0 0 6px}
-.card .hint{font-size:13.5px;color:var(--mut);line-height:1.6;margin:0 0 8px}
-.steps{display:flex;gap:6px;margin:18px 0 22px}
-.steps i{flex:1;height:5px;border-radius:99px;background:var(--sand);transition:.4s}
-.steps i.done{background:var(--clay)}
-.stepPane{display:none}.stepPane.on{display:block;animation:viewIn .4s cubic-bezier(.2,.8,.25,1)}
-.qLabel{font:640 20px Fraunces,serif;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow2)}
+.card h3{font:700 28px "Cormorant Garamond",serif;margin:0 0 6px}
+.card .hint{font-size:13.5px;color:var(--mut);line-height:1.62;margin:0 0 8px}
+.steps{display:flex;gap:6px;margin:18px 0 22px}.steps i{flex:1;height:5px;border-radius:99px;background:#eadfc9;transition:.4s}.steps i.done{background:var(--amber)}
+.stepPane{display:none}.stepPane.on{display:block;animation:viewIn .4s}
+.qLabel{font:700 23px "Cormorant Garamond",serif;margin:0 0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chipBtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:12px 18px;font:600 14.5px Inter;cursor:pointer;transition:.18s;color:var(--ink2)}
-.chipBtn:hover{border-color:var(--clay);transform:translateY(-1px)}
-.chipBtn.on{background:var(--maroon);border-color:var(--maroon);color:#fdf1e3}
-label.f{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.chipBtn:hover{border-color:var(--amber);transform:translateY(-1px)}
+.chipBtn.on{background:var(--ink);border-color:var(--ink);color:#f8efe0}
 input[type=text],input[type=date]{width:100%;padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
-input:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 4px rgba(168,74,52,.14)}
-input[type=range]{width:100%;accent-color:var(--clay);height:34px}
-.guestBig{font:700 46px Fraunces,serif;color:var(--clay2);line-height:1}
+input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(185,111,46,.15)}
+input[type=range]{width:100%;accent-color:var(--amber);height:34px}
+.guestBig{font:700 52px "Cormorant Garamond",serif;color:var(--amber2);line-height:1}
 .guestBig small{font:600 14px Inter;color:var(--mut)}
-.fitNote{background:linear-gradient(135deg,#fdf3e7,#f7e3d2);border:1px solid var(--blush);border-radius:16px;padding:15px 17px;font-size:14px;line-height:1.6;color:var(--ink2);margin-top:12px}
-.fitNote b{color:var(--clay2)}
+.fitNote{background:linear-gradient(135deg,#fdf6ea,#f7e8d2);border:1px solid #ecd9ba;border-radius:16px;padding:15px 17px;font-size:14px;line-height:1.62;color:var(--ink2);margin-top:12px}
+.fitNote b{color:var(--amber2)}
 .wizNav{display:flex;gap:10px;margin-top:24px}
 .btn{border:0;cursor:pointer;border-radius:999px;padding:16px 24px;font:700 15px Inter;transition:.18s;flex:1}
 .btn:active{transform:scale(.98)}
-.btn.primary{background:linear-gradient(135deg,var(--clay),var(--clay2));color:#fff;box-shadow:0 16px 34px rgba(124,47,34,.32)}
+.btn.primary{background:linear-gradient(135deg,#c97e35,var(--amber2));color:#fff;box-shadow:0 16px 34px rgba(150,85,29,.32)}
 .btn.primary:hover{transform:translateY(-2px)}
 .btn.back{flex:0 0 auto;background:#fff;border:1.5px solid var(--line);color:var(--ink2)}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.note{font-size:12.5px;color:var(--mut);line-height:1.6}
 .phoneWrap{position:sticky;top:92px}
-.phone{background:linear-gradient(180deg,#efe6da,#e9dcc9);border-radius:34px;padding:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
-.phoneInner{background:#ece1d2;border-radius:24px;overflow:hidden}
-.phoneTop{background:var(--maroon);color:#fdf1e3;padding:15px 18px;display:flex;gap:12px;align-items:center}
-.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--clay));display:grid;place-items:center;font:700 17px Fraunces,serif;color:#fff;flex:0 0 auto}
-.phoneTop b{font-size:14.5px;display:block}
-.phoneTop small{color:#bfe3c8;font-weight:600;font-size:12px}
+.phone{background:linear-gradient(180deg,#ece5d8,#e2d6c0);border-radius:34px;padding:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.phoneInner{background:#e9e2d4;border-radius:24px;overflow:hidden}
+.phoneTop{background:var(--ink);color:#f8efe0;padding:15px 18px;display:flex;gap:12px;align-items:center}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#d99a4e,var(--amber2));display:grid;place-items:center;font:700 19px "Cormorant Garamond",serif;color:#fff;flex:0 0 auto}
+.phoneTop b{font-size:14.5px;display:block}.phoneTop small{color:#a8dcb8;font-weight:600;font-size:12px}
 .chat{padding:18px 14px 8px;min-height:300px;max-height:460px;overflow-y:auto;scroll-behavior:smooth}
-.bubble{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;line-height:1.62;box-shadow:0 2px 6px rgba(58,24,28,.1);margin-bottom:10px;max-width:88%;animation:bubIn .35s cubic-bezier(.2,.8,.25,1);white-space:pre-line}
-.bubble.me{background:#d8ecc4;border-radius:16px 4px 16px 16px;margin-left:auto}
+.bubble{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;line-height:1.62;box-shadow:0 2px 6px rgba(23,35,59,.1);margin-bottom:10px;max-width:88%;animation:bubIn .35s}
+.bubble.me{background:#dcecc9;border-radius:16px 4px 16px 16px;margin-left:auto}
 .bubble time{display:block;text-align:right;font-size:10.5px;color:#9a8a7a;margin-top:5px}
 @keyframes bubIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-.typing{display:inline-flex;gap:5px;padding:14px 16px}
-.typing i{width:8px;height:8px;border-radius:50%;background:#b39a8a;animation:ty 1.1s infinite}
+.typing{display:inline-flex;gap:5px;padding:14px 16px}.typing i{width:8px;height:8px;border-radius:50%;background:#b3a18a;animation:ty 1.1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes ty{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
-/* ---------- DESK ---------- */
+/* DESK */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
-.kpi{background:var(--maroon);color:#fdf1e3;border-radius:20px;padding:20px;box-shadow:var(--shadow2)}
-.kpi:nth-child(2){background:linear-gradient(140deg,#6b2a2c,#8a3b2e)}
-.kpi:nth-child(3){background:linear-gradient(140deg,#7c2f22,#a84a34)}
-.kpi:nth-child(4){background:linear-gradient(140deg,#4a2b33,#6b3a44)}
-.kpi b{font:700 36px Fraunces,serif;display:block;line-height:1}
-.kpi span{font-size:12px;font-weight:600;color:#f0d5c2;display:block;margin-top:7px;line-height:1.45}
+.kpi{background:var(--ink);color:#f8efe0;border-radius:20px;padding:20px;box-shadow:var(--shadow2)}
+.kpi:nth-child(2){background:linear-gradient(140deg,#22335a,#31477a)}
+.kpi:nth-child(3){background:linear-gradient(140deg,#8a551f,#b96f2e)}
+.kpi:nth-child(4){background:linear-gradient(140deg,#2c3a5c,#46598a)}
+.kpi b{font:700 42px "Cormorant Garamond",serif;display:block;line-height:1}
+.kpi span{font-size:12px;font-weight:600;color:#e6d9c2;display:block;margin-top:7px;line-height:1.45}
+.dayStrip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.dayStrip div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.dayStrip b{font:700 21px "Cormorant Garamond",serif;color:var(--amber2)}
+.dayStrip span{display:block;font-size:13px;color:var(--mut);margin-top:4px;line-height:1.5}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.filters button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 17px;font:700 13px Inter;cursor:pointer;transition:.18s;color:var(--ink2)}
-.filters button.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+.filters button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 17px;font:700 13px Inter;cursor:pointer;transition:.18s;color:var(--ink2)}
+.filters button.on{background:var(--amber);color:#fff;border-color:var(--amber)}
 .list{display:grid;gap:12px}
-.enq{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;box-shadow:0 8px 22px rgba(58,24,28,.06);animation:bubIn .4s both}
-.enq .ini{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 16px Fraunces,serif;color:#fff;background:linear-gradient(135deg,var(--gold),var(--clay))}
+.enq{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;box-shadow:0 8px 22px rgba(23,35,59,.06);animation:bubIn .4s both}
+.enq .ini{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 17px "Cormorant Garamond",serif;color:#fff;background:linear-gradient(135deg,#d99a4e,var(--amber2))}
 .enq b{font-size:15.5px}.enq p{margin:3px 0 0;font-size:13px;color:var(--mut);line-height:1.55}
-.enq .next{font-size:12.5px;font-weight:700;color:var(--clay2);margin-top:6px}
-.chip{font-size:11px;font-weight:800;padding:7px 12px;border-radius:999px;white-space:nowrap;letter-spacing:.03em}
-.c-new{background:#fde3d5;color:var(--clay2)}.c-wait{background:#fbf0d2;color:#8a5d10}.c-visit{background:#dcf0e0;color:var(--ok)}.c-hot{background:#f9d8d8;color:#9c2b2b}
-.tl{border-left:2px solid var(--blush);margin:8px 0 0 8px;padding-left:24px;display:grid;gap:22px}
-.tl div{position:relative}
-.tl div:before{content:"";position:absolute;left:-32px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--clay);border:3.5px solid var(--paper);box-shadow:0 0 0 2px var(--blush)}
-.tl b{font:640 17px Fraunces,serif}.tl p{margin:4px 0 0;font-size:13.5px;color:var(--mut);line-height:1.65}
-/* ---------- OWNER ---------- */
-.big{font:700 clamp(34px,5vw,50px) Fraunces,serif;color:var(--clay2);line-height:1.05}
+.enq .next{font-size:12.5px;font-weight:700;color:var(--amber2);margin-top:6px}
+.chip{font-size:11px;font-weight:800;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.c-new{background:#fdeeda;color:var(--amber2)}.c-wait{background:#fbf0d2;color:#8a5d10}.c-visit{background:#dcf0e0;color:var(--ok)}.c-hot{background:#f9dcdc;color:#9c2b2b}
+.tl{border-left:2px solid #ecd9ba;margin:8px 0 0 8px;padding-left:24px;display:grid;gap:22px}
+.tl div{position:relative}.tl div:before{content:"";position:absolute;left:-32px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--amber);border:3.5px solid var(--card);box-shadow:0 0 0 2px #ecd9ba}
+.tl b{font:700 19px "Cormorant Garamond",serif}.tl p{margin:4px 0 0;font-size:13.5px;color:var(--mut);line-height:1.65}
+.photoBand{position:relative;border-radius:24px;overflow:hidden;min-height:300px;margin-top:20px;box-shadow:var(--shadow2)}
+.photoBand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photoBand figcaption{position:absolute;left:0;right:0;bottom:0;padding:64px 26px 22px;color:#f8efe0;background:linear-gradient(transparent,rgba(10,16,32,.86));font:600 clamp(24px,3.4vw,34px)/1.2 "Cormorant Garamond",serif}
+.photoBand figcaption small{display:block;font:600 13px Inter;opacity:.9;margin-top:6px;max-width:560px;line-height:1.6}
+/* OWNER */
+.big{font:700 clamp(38px,5vw,54px) "Cormorant Garamond",serif;color:var(--amber2);line-height:1.05}
 .sliderRow{margin-top:20px}
 .sliderRow label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:2px}
-.sliderRow label output{color:var(--clay2);font-family:Fraunces,serif;font-size:17px}
+.sliderRow label output{color:var(--amber2);font-family:"Cormorant Garamond",serif;font-size:20px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal div{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;padding:7px;font-size:12.5px;font-weight:600;background:#fff;position:relative;transition:.2s}
 .cal div:hover{transform:scale(1.06)}
 .cal .dow{aspect-ratio:auto;border:0;background:none;font-weight:800;color:var(--mut);text-align:center;padding:2px}
-.cal .muh{background:linear-gradient(150deg,#fde3d5,#f6cdb2);border-color:#e8b894;color:var(--clay2)}
-.cal .muh:after{content:"muhurat";position:absolute;left:7px;bottom:6px;font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.cal .busy{background:var(--maroon);color:#fdf1e3;border-color:var(--maroon)}
-.cal .busy:after{content:"holds";position:absolute;left:7px;bottom:6px;font-size:8.5px;font-weight:800;color:var(--blush);text-transform:uppercase}
+.cal .muh{background:linear-gradient(150deg,#fdeeda,#f6d3ac);border-color:#e8bc86;color:var(--amber2)}
+.cal .muh:after{content:"muhurat";position:absolute;left:7px;bottom:6px;font-size:8.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.cal .busy{background:var(--ink);color:#f8efe0;border-color:var(--ink)}
+.cal .busy:after{content:"holds";position:absolute;left:7px;bottom:6px;font-size:8.5px;font-weight:800;color:#e8cf9f;text-transform:uppercase}
 .bars{display:grid;gap:13px;margin-top:8px}
-.barRow{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
-.barTrack{height:12px;border-radius:99px;background:var(--sand);overflow:hidden}
-.barTrack i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--clay));transition:width 1.2s cubic-bezier(.2,.8,.25,1)}
-footer{margin-top:70px;border-top:1px solid var(--line);padding-top:24px;font-size:12.5px;color:var(--mut);line-height:1.75}
-.toast{position:fixed;left:50%;bottom:26px;opacity:0;pointer-events:none;transform:translate(-50%,90px);background:var(--ink);color:#fdf1e3;padding:15px 24px;border-radius:999px;font-weight:700;font-size:14px;transition:.4s cubic-bezier(.2,.8,.25,1);z-index:70;box-shadow:0 20px 44px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.barRow{display:grid;grid-template-columns:160px 1fr 44px;gap:12px;align-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
+.barTrack{height:12px;border-radius:99px;background:#eadfc9;overflow:hidden}
+.barTrack i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d99a4e,var(--amber));transition:width 1.2s cubic-bezier(.2,.8,.25,1)}
+footer{margin-top:70px;border-top:1px solid var(--line);padding-top:24px;font-size:12.5px;color:var(--mut);line-height:1.78}
+.toast{position:fixed;left:50%;bottom:26px;opacity:0;pointer-events:none;transform:translate(-50%,90px);background:var(--ink);color:#f8efe0;padding:15px 24px;border-radius:999px;font-weight:700;font-size:14px;transition:.4s;z-index:70;box-shadow:0 20px 44px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px){.spaces{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.phoneWrap{position:static}.kpis{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){
-.spaces{grid-template-columns:1fr}.space p{min-height:0}.space .scene{height:150px}
-.heroInner{padding-bottom:26vh}.heroStats{grid-template-columns:1fr 1fr 1fr;margin-bottom:-40px}
-.hstat{padding:16px 8px}.hstat span{font-size:10.5px}
+@media(max-width:900px){.spaces{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.phoneWrap{position:static}.kpis{grid-template-columns:1fr 1fr}.dayStrip{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.spaces{grid-template-columns:1fr}.space p{min-height:0}.space .scene{height:210px}
+.showGrid{grid-template-columns:1fr;grid-template-rows:none}.showCard.big{min-height:330px}.showCard{min-height:220px}
+.heroStats{grid-template-columns:1fr 1fr 1fr;width:calc(100% - 24px)}.hstat{padding:15px 10px}.hstat b{font-size:23px;white-space:nowrap}.hstat span{font-size:10.5px}
 .tabs{width:100%}.tab{flex:1;padding:12px 6px;font-size:12px}
 .card{padding:22px 18px}.enq{grid-template-columns:auto 1fr}.enq .chip{grid-column:2;justify-self:start}
-.barRow{grid-template-columns:104px 1fr 38px;font-size:12px}
+.barRow{grid-template-columns:108px 1fr 38px;font-size:12px}
 .cal .muh:after,.cal .busy:after{display:none}.cal div{padding:5px;font-size:11px}
-.samplePill{display:none}.topbar{justify-content:center;text-align:center}.brand small{letter-spacing:.22em}
+.samplePill{display:none}.credit{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
-
-/* ===== v3 award layer ===== */
-.hero{background:#1d0a10}
-.heroPhoto{position:absolute;inset:-6% 0;background:url('assets/hero.jpg') center 62%/cover no-repeat;animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
-@keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.12) translateY(-1.6%)}}
-.heroShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,10,16,.72) 0%,rgba(42,17,24,.34) 34%,rgba(42,17,24,.18) 52%,rgba(29,10,16,.78) 100%),radial-gradient(70% 50% at 50% 42%,transparent,rgba(29,10,16,.45))}
-.hero .sun,.hero .arches{display:none}
-.heroInner{padding-bottom:34vh}
-h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
-.lede{text-shadow:0 2px 18px rgba(0,0,0,.6)}
-.topbar{text-shadow:0 2px 14px rgba(0,0,0,.55)}
-.showcase{max-width:1180px;margin:64px auto 8px;padding:0 20px}
-.showcase .kick{letter-spacing:.32em}
-.showGrid{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr;gap:16px;margin-top:22px}
-.showCard{position:relative;border-radius:26px;overflow:hidden;min-height:230px;box-shadow:var(--shadow2)}
-.showCard.big{grid-row:span 2;min-height:480px}
-.showCard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.showCard:hover img{transform:scale(1.06)}
-.showCard figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;color:#fdf1e3;background:linear-gradient(transparent,rgba(29,10,16,.82));font-family:Fraunces,Georgia,serif;font-size:21px}
-.showCard figcaption small{display:block;font-family:Inter,sans-serif;font-size:12.5px;opacity:.85;margin-top:3px;letter-spacing:.04em}
-.spaces .space .scene svg{opacity:0}.spaces .space .scene{height:190px;background-size:cover!important;background-position:center!important}
-.spaces .space:nth-child(1) .scene{background-image:linear-gradient(rgba(42,17,24,.08),rgba(42,17,24,.28)),url('assets/hero.jpg')!important}
-.spaces .space:nth-child(2) .scene{background-image:linear-gradient(rgba(42,17,24,.08),rgba(42,17,24,.28)),url('assets/hall.jpg')!important}
-.spaces .space:nth-child(3) .scene{background-image:linear-gradient(rgba(42,17,24,.08),rgba(42,17,24,.28)),url('assets/pool.jpg')!important}
-.spaces .space:nth-child(4) .scene{background-image:linear-gradient(rgba(42,17,24,.14),rgba(42,17,24,.34)),url('assets/hall.jpg')!important;background-position:center 78%!important}
-.spaces .space:nth-child(5) .scene{background-image:linear-gradient(rgba(42,17,24,.14),rgba(42,17,24,.34)),url('assets/hero.jpg')!important;background-position:22% 70%!important}
-.spaces .space:nth-child(6) .scene{background-image:linear-gradient(rgba(42,17,24,.1),rgba(42,17,24,.3)),url('assets/pool.jpg')!important;background-position:center 30%!important}
-.space{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
-.space:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-.dayStrip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
-.dayStrip div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
-.dayStrip b{font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--clay2)}
-.dayStrip span{display:block;font-size:13px;color:var(--mut);margin-top:4px;line-height:1.45}
-@media(max-width:760px){.showGrid{grid-template-columns:1fr;grid-template-rows:none}.showCard.big{min-height:320px}.showCard{min-height:210px}.dayStrip{grid-template-columns:1fr 1fr}.heroInner{padding-bottom:30vh}}
-@media(prefers-reduced-motion:reduce){.heroPhoto{animation:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.heroPhoto{animation:none}}
 </style></head>
 <body>
-<div class="grain"></div>
 <header class="hero" id="top">
-<div class="heroPhoto" aria-hidden="true"></div><div class="heroShade" aria-hidden="true"></div><div class="heroSky"></div><div class="sun"></div>
-<svg class="arches" viewBox="0 0 1500 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1822"/><stop offset="1" stop-color="#1d0a10"/></linearGradient></defs>
-<g fill="url(#sil)">
-<path d="M0 340 V300 Q180 268 360 292 T720 286 T1080 292 T1500 282 V340 Z" opacity=".55"/>
-<path d="M120 340 V210 q0-70 62-70 t62 70 V340 h-26 V214 q0-46-36-46 t-36 46 V340 Z"/>
-<path d="M420 340 V160 q0-96 88-96 t88 96 V340 h-34 V166 q0-62-54-62 t-54 62 V340 Z"/>
-<path d="M742 340 V118 q0-110 102-110 t102 110 V340 h-38 V126 q0-74-64-74 t-64 74 V340 Z"/>
-<path d="M1080 340 V176 q0-84 76-84 t76 84 V340 h-30 V182 q0-54-46-54 t-46 54 V340 Z"/>
-<path d="M1330 340 V226 q0-58 52-58 t52 58 V340 h-22 V230 q0-38-30-38 t-30 38 V340 Z"/>
-<rect x="0" y="326" width="1500" height="14"/></g>
-<g fill="#ffd9ae"><circle cx="750" cy="26" r="5"/><circle cx="508" cy="70" r="4"/><circle cx="1156" cy="98" r="4"/><circle cx="182" cy="146" r="3.5"/><circle cx="1382" cy="174" r="3.5"/></g>
-<g stroke="#f3c6a5" stroke-width="1.6" opacity=".65" fill="none">
-<path d="M182 146 Q400 210 508 128"/><path d="M508 128 Q640 196 750 84"/><path d="M750 84 Q960 190 1156 150"/><path d="M1156 150 Q1280 206 1382 208"/></g>
-<g fill="#ffe3b8"><circle cx="330" cy="186" r="3"/><circle cx="630" cy="150" r="3"/><circle cx="950" cy="146" r="3"/><circle cx="1270" cy="190" r="3"/></g>
-</svg>
-<div class="petals" id="petals"></div>
+<div class="heroPhoto" aria-hidden="true"></div><div class="heroShade" aria-hidden="true"></div>
 <div class="topbar">
 <div class="brand">Serene Resort &amp; Convention<small>Shamshabad · Peddashapur · Hyderabad</small></div>
 <span class="samplePill">Sample enquiry desk</span>
@@ -257,6 +195,7 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 <button class="cta ghost" data-go="desk">Open the daily desk</button>
 </div>
 </div>
+<p class="credit">Photograph: Serene Resort &amp; Convention, from sereneresort.in</p>
 <div class="heroStats">
 <div class="hstat"><b data-count="6">0</b><span>real spaces, one enquiry list</span></div>
 <div class="hstat"><b>Same day</b><span>first reply to every enquiry</span></div>
@@ -264,18 +203,17 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 </div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div class="marqueeTrack" id="mq"></div></div>
-
-<section class="showcase rv" aria-label="Sample imagery">
-<div class="kick">The evening your enquiry is about</div>
-<h2 style="font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.4vw,46px);margin:10px 0 0;line-height:1.12">A family is not booking a hall.<br><em style="color:var(--clay)">They are booking this evening.</em></h2>
+<section class="showcase rv" aria-label="Serene Resort photographs">
+<div class="kick">Your property, as families see it</div>
+<h2>A family is not booking a hall.<br><em>They are booking this evening.</em></h2>
 <div class="showGrid">
-<figure class="showCard big" style="margin:0"><img src="assets/hero.jpg" alt="Illustrative sample imagery of a wedding lawn at dusk" loading="lazy"><figcaption>Kamalika at dusk<small>40,000 sq.ft. lawn · up to 1,000 guests · illustrative sample imagery</small></figcaption></figure>
-<figure class="showCard" style="margin:0"><img src="assets/hall.jpg" alt="Illustrative sample imagery of a banquet hall" loading="lazy"><figcaption>Vivaha Mandapam<small>Up to 600 guests · illustrative sample imagery</small></figcaption></figure>
-<figure class="showCard" style="margin:0"><img src="assets/pool.jpg" alt="Illustrative sample imagery of a poolside reception" loading="lazy"><figcaption>Chandra Teertham<small>Poolside · up to 100 guests · illustrative sample imagery</small></figcaption></figure>
+<figure class="showCard big"><img src="assets/glass-hall.jpg" alt="Vivaha Mandapam glass hall at Serene Resort, photographed from the lawn" loading="lazy"><figcaption>Vivaha Mandapam<small>Glass-architecture hall · 9,000 sq. ft. + 6,000 sq. ft. verandah · up to 600 guests</small></figcaption></figure>
+<figure class="showCard"><img src="assets/pool-night.jpg" alt="Serene Resort swimming pool lit at night" loading="lazy"><figcaption>Chandra Teertham<small>Poolside evenings · up to 100 guests</small></figcaption></figure>
+<figure class="showCard"><img src="assets/room.jpg" alt="A luxury room at Serene Resort" loading="lazy"><figcaption>Rooms for the family<small>Guests stay where they celebrate</small></figcaption></figure>
 </div>
-<p class="note" style="margin-top:14px">Imagery on this sample is illustrative, created for this desk preview — your live desk uses Serene's own approved photographs.</p>
+<p class="note" style="margin-top:14px">Every photograph on this sample is Serene's own, taken from sereneresort.in — no stock, no illustration. Your live desk uses the same approved photographs.</p>
 </section>
+
 <main class="wrap">
 <nav class="tabs" aria-label="Sample views">
 <button class="tab on" data-v="guest">1 · Family view</button>
@@ -283,26 +221,21 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 <button class="tab" data-v="owner">3 · Owner view</button>
 </nav>
 
-<!-- ============ GUEST ============ -->
 <section class="view on" id="guest">
 <div class="secHead rv"><div class="kick">What a family sees</div>
 <h2>Six spaces. One enquiry. <em>A reply the same day.</em></h2>
 <p class="sub">Your six real spaces, exactly as published on sereneresort.in. Move the guest count and watch the right space light up — then send a sample enquiry and see the reply a family receives.</p></div>
-
 <div class="spaces" id="spaces"></div>
-
 <div class="grid2">
 <div class="card rv" id="wizCard">
 <h3>Wedding enquiry</h3>
 <p class="hint">Sixty seconds, four taps. This sample feeds the desk list in tab 2, live.</p>
 <div class="steps"><i class="done"></i><i></i><i></i><i></i></div>
-
 <div class="stepPane on" data-step="0">
 <p class="qLabel">What are we celebrating?</p>
 <div class="chips" id="fnChips"></div>
 <div class="wizNav"><button class="btn primary" data-next>Continue</button></div>
 </div>
-
 <div class="stepPane" data-step="1">
 <p class="qLabel">How many guests?</p>
 <div class="guestBig"><span id="guestNum">450</span> <small>guests expected</small></div>
@@ -310,14 +243,12 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 <div class="fitNote" id="fitNote"></div>
 <div class="wizNav"><button class="btn back" data-back>Back</button><button class="btn primary" data-next>Continue</button></div>
 </div>
-
 <div class="stepPane" data-step="2">
 <p class="qLabel">Your preferred date</p>
 <input type="date" id="fDate" aria-label="Preferred date">
 <div class="fitNote" id="dateNote">Muhurat weekends fill first at Serene. Pick a date and we will show how the desk treats it.</div>
 <div class="wizNav"><button class="btn back" data-back>Back</button><button class="btn primary" data-next>Continue</button></div>
 </div>
-
 <div class="stepPane" data-step="3">
 <p class="qLabel">Almost done — your name</p>
 <input type="text" id="fName" placeholder="e.g. Priya Sharma" autocomplete="name">
@@ -326,7 +257,6 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 <p class="note" style="margin-top:14px">Sample only — nothing leaves this page. In the live desk this lands on your team's list the same minute, date checked against your real calendar.</p>
 </div>
 </div>
-
 <div class="phoneWrap rv">
 <div class="phone"><div class="phoneInner">
 <div class="phoneTop"><div class="avatar">S</div><div><b>Serene Resort &amp; Convention</b><small>● online · replies same day</small></div></div>
@@ -339,19 +269,16 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 </div>
 </section>
 
-<!-- ============ DESK ============ -->
 <section class="view" id="desk">
 <div class="secHead"><div class="kick">Your daily desk</div>
 <h2>One list. Every enquiry. <em>Nothing buried in a phone.</em></h2>
 <p class="sub">The morning list your team opens — sample enquiries shown. Every line has a next step and a follow-up date. If a reply is due today, it says so.</p></div>
-
 <div class="kpis">
 <div class="kpi"><b data-count="14">0</b><span>enquiries this week, all channels</span></div>
 <div class="kpi"><b data-count="14">0</b><span>answered the same day</span></div>
 <div class="kpi"><b data-count="5">0</b><span>visits booked this weekend</span></div>
 <div class="kpi"><b data-count="3">0</b><span>muhurat dates on tentative hold</span></div>
 </div>
-
 <div class="dayStrip">
 <div><b>9:00 am</b><span>Morning list opens — yesterday's enquiries, today's follow-ups, muhurat holds.</span></div>
 <div><b>Same day</b><span>Every new call, WhatsApp and Instagram enquiry answered with approved details.</span></div>
@@ -362,7 +289,6 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 <button class="on" data-f="all">All enquiries</button><button data-f="new">New today</button><button data-f="wait">Waiting on family</button><button data-f="visit">Visit booked</button><button data-f="hot">Muhurat date</button>
 </div>
 <div class="list" id="enqList"></div>
-
 <div class="grid2">
 <div class="card"><h3>The follow-up rhythm</h3><p class="hint">The chasing your team never has to remember.</p>
 <div class="tl">
@@ -371,7 +297,6 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 <div><b>Day 5</b><p>A date-hold reminder if their muhurat is filling. Honest urgency only, from your real calendar.</p></div>
 <div><b>Day 10</b><p>A warm close. If they booked elsewhere, it is marked lost with the reason — so you finally know why.</p></div>
 </div></div>
-
 <div class="card"><h3>Replies that sound like your team</h3><p class="hint">Short, respectful, specific. A real evening at the desk:</p>
 <div class="phone" style="box-shadow:none"><div class="phoneInner"><div class="chat" style="min-height:0">
 <div class="bubble me">Hello mam, Kamalika lawn for 800 guests on our date — is it available?<time>8:47 pm</time></div>
@@ -381,14 +306,14 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 <p class="note" style="margin-top:14px">How replies are prepared and checked is part of the desk's daily operation — that working detail stays with us. Your team simply sees clean, ready replies and a list that is always current.</p>
 </div>
 </div>
+<figure class="photoBand"><img src="assets/reception.jpg" alt="Serene Resort reception team welcoming guests" loading="lazy">
+<figcaption>The first reply should feel like this welcome.<small>Warm, named, same day — whether the enquiry arrives at the desk, on WhatsApp, or on Instagram at 9 pm.</small></figcaption></figure>
 </section>
 
-<!-- ============ OWNER ============ -->
 <section class="view" id="owner">
 <div class="secHead"><div class="kick">Owner view</div>
 <h2>Where enquiries leak — <em>in your own numbers.</em></h2>
 <p class="sub">Move the sliders with your real enquiry volume. A venue like Serene rarely needs more enquiries first — it needs the ones already arriving to be answered and followed up.</p></div>
-
 <div class="grid2">
 <div class="card"><h3>Enquiry leakage check</h3><p class="hint">Illustrative defaults — replace them with your numbers.</p>
 <div class="sliderRow"><label>Wedding / banquet enquiries per month <output id="vEnq">60</output></label>
@@ -403,13 +328,11 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 <div class="big" id="outMoney">₹84 lakh</div>
 <p class="note" style="margin-top:16px">Even if only one in ten of those families would have booked, that is roughly <b id="outOne">₹8.4 lakh a month</b> decided by who replied first.</p>
 </div>
-
 <div class="card"><h3>Muhurat demand · February 2027</h3><p class="hint">Sample view — auspicious dates fill first, so those enquiries are answered first.</p>
 <div class="cal" id="cal"></div>
 <p class="note" style="margin-top:14px">In the live desk this calendar carries your real holds and confirmed bookings, so a family is never promised a date that is already gone.</p>
 </div>
 </div>
-
 <div class="card" style="margin-top:20px"><h3>What lands on your desk every week</h3>
 <p class="hint">One short report. No dashboard homework for your team.</p>
 <div class="bars" id="bars">
@@ -422,65 +345,38 @@ h1{text-shadow:0 6px 44px rgba(0,0,0,.55);letter-spacing:-.015em}
 </div>
 <p class="note" style="margin-top:16px">The desk runs daily. You step in only where it matters — pricing, date confirmation, and the visit itself.</p>
 </div>
+<figure class="photoBand"><img src="assets/aerial.jpg" alt="Serene Resort grounds and lawns at sunset" loading="lazy">
+<figcaption>Forty thousand square feet of Kamalika, five minutes from the airport.<small>The enquiries are already coming. The desk makes sure none of them wait.</small></figcaption></figure>
 </section>
 
-<footer>Sample prepared for Serene Resort &amp; Convention, Shamshabad, Hyderabad — space names, sizes and capacities from sereneresort.in. Enquiry names, dates and figures shown are samples, and the artwork is illustrative, not photographs of the property. This page demonstrates the guest experience and daily workflow only; operating detail is shared during the pilot setup.<br><b>SA Technologies, Hyderabad.</b></footer>
+<footer>Sample prepared for Serene Resort &amp; Convention, Shamshabad, Hyderabad — space names, sizes, capacities and photographs from sereneresort.in. Enquiry names, dates and figures shown are samples. This page demonstrates the guest experience and daily workflow only; operating detail is shared during the pilot setup.<br><b>SA Technologies, Hyderabad.</b></footer>
 </main>
 <div class="toast" id="toast">Added to today's desk list — open tab 2 to see it</div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-
-/* petals */
-(()=>{const box=$('#petals');for(let i=0;i<22;i++){const p=document.createElement('i');p.className='petal';
-const sz=7+Math.random()*11;p.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz*1.25}px;animation-duration:${11+Math.random()*14}s;animation-delay:-${Math.random()*16}s`;
-box.appendChild(p);}})();
-
-/* marquee */
-(()=>{const items=['Kamalika · 40,000 sq. ft. lawn','Vivaha Mandapam · 600 guests','Samvada Vedika','Indralok','Chitravarna','Chandra Teertham · poolside','Same-day replies','Muhurat dates answered first'];
-const half=items.map(t=>`<span>${t}</span><b>✦</b>`).join('');$('#mq').innerHTML=half+half;})();
-
-/* space scenes — illustrative artwork, not property photos */
-function scene(kind,a,b){const arch=(x,w,h,o)=>`<path fill-rule="evenodd" d="M${x} 190 V${190-h} q0-${w/2} ${w/2}-${w/2} t${w/2} ${w/2} V190 h-${w*.16} V${190-h+6} q0-${w*.34} ${w*.34}-${w*.34} t${w*.34} ${w*.34} V190 Z" fill="${o}"/>`;
-const base=`<defs><linearGradient id="g${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="190" fill="url(#g${kind})"/><circle cx="200" cy="128" r="46" fill="#ffe3b8" opacity=".85"/>`;
-const ground=`<path d="M0 190 V168 Q120 150 220 162 T400 158 V190 Z" fill="#2a1118" opacity=".82"/>`;
-const lights=`<g stroke="#f3c6a5" stroke-width="1.3" fill="none" opacity=".8"><path d="M20 40 Q200 96 380 36"/></g><g fill="#ffe3b8"><circle cx="90" cy="62" r="3"/><circle cx="200" cy="74" r="3"/><circle cx="310" cy="58" r="3"/></g>`;
-let mid='';
-if(kind==='lawn')mid=arch(52,64,86,'#3a1822')+arch(168,84,112,'#2a1118')+arch(292,64,86,'#3a1822')+lights;
-if(kind==='glass')mid=`<g fill="#2a1118"><path d="M90 190 V70 L200 26 L310 70 V190 h-18 V78 L200 44 L108 78 V190 Z"/></g><g stroke="#f6dfcd" stroke-width="2" opacity=".55"><path d="M140 190 V62 M200 190 V44 M260 190 V62 M108 112 H292"/></g>`+lights;
-if(kind==='hall')mid=arch(70,70,96,'#3a1822')+arch(165,70,110,'#2a1118')+arch(260,70,96,'#3a1822');
-if(kind==='garden')mid=`<g fill="#2a1118"><circle cx="70" cy="104" r="42"/><circle cx="330" cy="98" r="48"/><rect x="64" y="128" width="12" height="62"/><rect x="324" y="124" width="12" height="66"/></g>`+arch(158,84,104,'#33141d')+lights;
-if(kind==='mehendi')mid=`<g fill="none" stroke="#f3c6a5" stroke-width="2" opacity=".8"><circle cx="200" cy="96" r="52"/><circle cx="200" cy="96" r="38" stroke-dasharray="3 7"/><circle cx="200" cy="96" r="24"/></g>`+arch(60,54,72,'#3a1822')+arch(288,54,72,'#3a1822');
-if(kind==='pool')mid=`<g fill="none" stroke="#f6dfcd" stroke-width="2.4" opacity=".75"><path d="M0 150 q25-12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/><path d="M0 168 q25-12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" opacity=".6"/></g>`+arch(158,84,104,'#2a1118')+lights;
-return `<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${base}${mid}${ground}</svg>`;}
-
 const SPACES=[
-{name:"Kamalika",tag:"Grand lawn",sq:"40,000 sq. ft.",cap:1000,kind:"lawn",a:"#8a4636",b:"#d98a5a",desc:"Your largest lawn — big-fat Indian weddings and galas under open sky."},
-{name:"Vivaha Mandapam",tag:"Indoor hall",sq:"9,000 sq. ft. + 6,000 verandah",cap:600,kind:"glass",a:"#5a2d3a",b:"#b06a4a",desc:"Glass-architecture wedding hall with seating for 600 guests."},
-{name:"Samvada Vedika",tag:"Indoor venue",sq:"3,610 sq. ft. + verandah",cap:200,kind:"hall",a:"#6b2a2c",b:"#c07a52",desc:"Refined hall for corporate gatherings and lavish social affairs."},
-{name:"Indralok",tag:"Garden lawn",sq:"6,000 sq. ft.",cap:200,kind:"garden",a:"#7c3a30",b:"#d99a68",desc:"Tranquil garden for elegant receptions and celebrations."},
-{name:"Chitravarna",tag:"Garden lawn",sq:"5,000 sq. ft.",cap:150,kind:"mehendi",a:"#8a4a3a",b:"#e0a878",desc:"Intimate lawn for mehendi, sangeet and pre-wedding ceremonies."},
-{name:"Chandra Teertham",tag:"Poolside",sq:"2,250 sq. ft.",cap:100,kind:"pool",a:"#4a2b44",b:"#a86a6a",desc:"Poolside setting for cocktail soirées and intimate evenings."}];
-
+{name:"Kamalika",tag:"Grand lawn",sq:"40,000 sq. ft.",cap:1000,img:"assets/lawn-kamalika.jpg",pos:"center",alt:"Kamalika grand lawn at Serene Resort at sunset",desc:"Your largest lawn — big-fat Indian weddings and galas under open sky."},
+{name:"Vivaha Mandapam",tag:"Indoor hall",sq:"9,000 sq. ft. + 6,000 verandah",cap:600,img:"assets/glass-hall.jpg",pos:"center",alt:"Vivaha Mandapam glass hall at Serene Resort",desc:"Glass-architecture wedding hall with seating for 600 guests."},
+{name:"Samvada Vedika",tag:"Indoor venue",sq:"3,610 sq. ft. + verandah",cap:200,img:"assets/banquet.jpg",pos:"center",alt:"Banquet hall set for an event at Serene Resort",desc:"Refined hall for corporate gatherings and lavish social affairs."},
+{name:"Indralok",tag:"Garden lawn",sq:"6,000 sq. ft.",cap:200,img:"assets/lawn-indralok.jpg",pos:"center",alt:"Indralok garden lawn at Serene Resort",desc:"Tranquil garden for elegant receptions and celebrations."},
+{name:"Chitravarna",tag:"Garden lawn",sq:"5,000 sq. ft.",cap:150,img:"assets/lawn-chitravarna.jpg",pos:"center",alt:"Chitravarna lawn at Serene Resort",desc:"Intimate lawn for mehendi, sangeet and pre-wedding ceremonies."},
+{name:"Chandra Teertham",tag:"Poolside",sq:"2,250 sq. ft.",cap:100,img:"assets/pool-sunset.jpg",pos:"center",alt:"Serene Resort pool at sunset",desc:"Poolside setting for cocktail soirées and intimate evenings."}];
 const state={fn:'Wedding',guests:450,date:'',space:'Vivaha Mandapam',name:''};
 const spacesEl=$('#spaces');
 SPACES.forEach(s=>{const d=document.createElement('button');d.className='space rv';d.dataset.name=s.name;
-d.innerHTML=`<div class="scene">${scene(s.kind,s.a,s.b)}<span class="fitBadge">Best fit for you</span><span class="capBadge">up to ${s.cap} guests</span></div>
+d.innerHTML=`<div class="scene"><img src="${s.img}" alt="${s.alt}" loading="lazy" style="object-position:${s.pos}"><span class="fitBadge">Best fit for you</span><span class="capBadge">up to ${s.cap} guests</span></div>
 <div class="body"><div class="tag">${s.tag}</div><h3>${s.name}</h3><p>${s.desc}</p>
 <div class="capBar"><i style="width:${Math.max(9,s.cap/10)}%"></i></div>
 <div class="meta"><span>${s.sq}</span><span>${s.cap} guests</span></div></div>`;
 d.onclick=()=>{state.space=s.name;paintSpaces();summary();document.getElementById('wizCard').scrollIntoView({behavior:'smooth',block:'center'});};
 spacesEl.appendChild(d);});
-
 function bestFit(g){return SPACES.filter(s=>s.cap>=g).sort((a,b)=>a.cap-b.cap)[0]||SPACES[0];}
-function paintSpaces(){$$('.space').forEach(el=>{el.classList.toggle('sel',el.dataset.name===state.space);
-el.classList.toggle('fit',el.dataset.name===bestFit(state.guests).name);});}
+function paintSpaces(){$$('.space').forEach(el=>{el.classList.toggle('sel',el.dataset.name===state.space);el.classList.toggle('fit',el.dataset.name===bestFit(state.guests).name);});}
 function fitText(){const f=bestFit(state.guests);
 $('#fitNote').innerHTML=state.guests>1000?`For <b>${state.guests} guests</b>, Kamalika's 40,000 sq. ft. lawn is your space — the desk flags it for your team's confirmation.`
 :`For <b>${state.guests} guests</b>, <b>${f.name}</b> (${f.tag.toLowerCase()}, up to ${f.cap}) is the natural fit. The desk suggests it automatically — your team still confirms.`;}
 function summary(){const nice=state.date?new Date(state.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'date to be decided';
 $('#summaryNote').innerHTML=`<b>${state.fn}</b> · <b>${state.guests} guests</b> · <b>${state.space}</b> · ${nice}.<br>Send it and watch the reply a family receives — and the desk list it lands on.`;}
-
-/* wizard */
 const FNS=['Wedding','Reception','Haldi / Mehendi','Sangeet','Engagement','Corporate event'];
 FNS.forEach(f=>{const b=document.createElement('button');b.className='chipBtn'+(f===state.fn?' on':'');b.textContent=f;
 b.onclick=()=>{state.fn=f;$$('#fnChips .chipBtn').forEach(x=>x.classList.toggle('on',x===b));summary();};$('#fnChips').appendChild(b);});
@@ -490,28 +386,20 @@ $$('.stepPane').forEach(p=>p.classList.toggle('on',+p.dataset.step===step));
 $$('.steps i').forEach((s,i)=>s.classList.toggle('done',i<=step));summary();}
 $$('[data-next]').forEach(b=>b.onclick=()=>goStep(step+1));
 $$('[data-back]').forEach(b=>b.onclick=()=>goStep(step-1));
-
 const gr=$('#guestRange');
-gr.addEventListener('input',()=>{state.guests=+gr.value;$('#guestNum').textContent=state.guests;
-state.space=bestFit(state.guests).name;paintSpaces();fitText();summary();});
+gr.addEventListener('input',()=>{state.guests=+gr.value;$('#guestNum').textContent=state.guests;state.space=bestFit(state.guests).name;paintSpaces();fitText();summary();});
 $('#fDate').addEventListener('change',e=>{state.date=e.target.value;
-if(state.date){const d=new Date(state.date+'T00:00'),day=d.toLocaleDateString('en-IN',{weekday:'long'});
-const wknd=[0,6].includes(d.getDay());
+if(state.date){const d=new Date(state.date+'T00:00'),day=d.toLocaleDateString('en-IN',{weekday:'long'});const wknd=[0,6].includes(d.getDay());
 $('#dateNote').innerHTML=wknd?`That is a <b>${day}</b> — prime wedding time. The desk answers weekend and muhurat enquiries first, and flags the date for a tentative hold.`
 :`That is a <b>${day}</b>. Weekday celebrations often get better space choices — the desk says so honestly in the reply.`;}
 summary();});
-
-/* tabs */
 function show(v){$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
 $$('.view').forEach(s=>s.classList.toggle('on',s.id===v));
 if(v==='desk'||v==='owner')runCounters();
 if(v==='owner')setTimeout(()=>$$('#bars i').forEach(i=>i.style.width=i.dataset.w+'%'),120);
 observeRv();}
 $$('.tab').forEach(t=>t.onclick=()=>{show(t.dataset.v);window.scrollTo({top:document.querySelector('.tabs').offsetTop-70,behavior:'smooth'});});
-$$('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);
-window.scrollTo({top:document.querySelector('.tabs').offsetTop-70,behavior:'smooth'});});
-
-/* desk */
+$$('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo({top:document.querySelector('.tabs').offsetTop-70,behavior:'smooth'});});
 let ENQ=[
 {n:"Ananya & Rohan",d:"Wedding · Kamalika · 800 guests · February muhurat weekend",next:"Next: tentative hold confirmed with family today",s:"hot",label:"Muhurat date"},
 {n:"Family from Kompally",d:"Reception · Vivaha Mandapam · 550 guests",next:"Next: visit Saturday 11 am, lawn + hall walkthrough",s:"visit",label:"Visit booked"},
@@ -528,8 +416,6 @@ el.appendChild(d);});
 if(!el.children.length)el.innerHTML='<p class="note">Nothing in this bucket today — that is the point.</p>';}
 renderEnq();
 $$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderEnq(b.dataset.f);});
-
-/* send enquiry -> chat + desk */
 $('#sendBtn').onclick=()=>{
 state.name=$('#fName').value.trim()||'Guest';
 const first=state.name.split(' ')[0];
@@ -537,23 +423,17 @@ const nice=state.date?new Date(state.date+'T00:00').toLocaleDateString('en-IN',{
 const chat=$('#chat');
 chat.insertAdjacentHTML('beforeend',`<div class="bubble me">Hello, I am ${state.name}. We are planning our ${state.fn.toLowerCase()} on ${nice} for about ${state.guests} guests. Is ${state.space} available?<time>now</time></div>`);
 chat.scrollTop=chat.scrollHeight;
-setTimeout(()=>{chat.insertAdjacentHTML('beforeend','<div class="bubble typing" id="typing"><i></i><i></i><i></i></div>');
-chat.scrollTop=chat.scrollHeight;},450);
+setTimeout(()=>{chat.insertAdjacentHTML('beforeend','<div class="bubble typing" id="typing"><i></i><i></i><i></i></div>');chat.scrollTop=chat.scrollHeight;},450);
 setTimeout(()=>{const t=$('#typing');if(t)t.remove();
 chat.insertAdjacentHTML('beforeend',`<div class="bubble">Namaste ${first}, thank you for thinking of Serene. ${state.space} is a lovely fit for ${state.guests} guests. I have noted ${nice} for our team to confirm against the calendar, and we will update you by tomorrow morning. Would you like to visit this weekend and see the space in person?<time>same day</time></div>`);
 chat.scrollTop=chat.scrollHeight;},1900);
-ENQ.unshift({n:state.name+" · just now",d:`${state.fn} · ${state.space} · ${state.guests} guests · ${nice}`,
-next:"Next: first reply sent, date confirmation with your team",s:'new',label:'New today'});
+ENQ.unshift({n:state.name+" · just now",d:`${state.fn} · ${state.space} · ${state.guests} guests · ${nice}`,next:"Next: first reply sent, date confirmation with your team",s:'new',label:'New today'});
 renderEnq();$$('#filters button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));
 const toast=$('#toast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3600);};
-
-/* calendar Feb 2027 */
 (()=>{const cal=$('#cal');['S','M','T','W','T','F','S'].forEach(d=>cal.innerHTML+=`<div class="dow">${d}</div>`);
-cal.innerHTML+='<div style="border:0;background:none"></div>'; /* 1 Feb 2027 is a Monday */
+cal.innerHTML+='<div style="border:0;background:none"></div>';
 const muh=[4,5,11,12,18,19,25,26],busy=[6,13,20,27];
 for(let d=1;d<=28;d++)cal.innerHTML+=`<div class="${muh.includes(d)?'muh':busy.includes(d)?'busy':''}">${d}</div>`;})();
-
-/* calculator */
 function calc(){const e=+$('#rEnq').value,m=+$('#rMiss').value,v=+$('#rVal').value;
 $('#vEnq').textContent=e;$('#vMiss').textContent=m+'%';$('#vVal').textContent='₹'+v+' lakh';
 const risk=Math.round(e*m/100);
@@ -561,14 +441,11 @@ $('#outRisk').textContent=risk+' enquiries';
 $('#outMoney').textContent='₹'+(risk*v).toLocaleString('en-IN')+' lakh';
 $('#outOne').textContent='₹'+(risk*v/10).toFixed(1)+' lakh a month';}
 ['rEnq','rMiss','rVal'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
-
-/* counters + reveal */
 let counted=new WeakSet();
 function runCounters(){$$('[data-count]').forEach(el=>{if(counted.has(el))return;counted.add(el);
 const target=+el.dataset.count,t0=performance.now();
-(function tick(t){const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
-if(p<1)requestAnimationFrame(tick);})(t0);});}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+(function tick(t){const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);})(t0);});}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
 function observeRv(){$$('.rv:not(.in)').forEach(el=>io.observe(el));}
 observeRv();runCounters();paintSpaces();fitText();summary();
 </script></body></html>
