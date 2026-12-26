@@ -16,14 +16,14 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,"Noto Sans Telugu",system-ui,sans-serif;background:var(--bone);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}body{font-family:Inter,"Noto Sans Telugu",system-ui,sans-serif;background:var(--bone);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 h1,h2,h3,.display{font-family:Oswald,"Noto Sans Telugu",sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 .samplebar{background:var(--ink);color:var(--bone);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 14px}
 .samplebar b{color:var(--volt)}
 header{position:sticky;top:0;z-index:50;background:var(--bone);border-bottom:2px solid var(--line)}
-.nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+.nav{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
 .logo{font-family:Oswald,sans-serif;font-weight:700;font-size:26px;letter-spacing:.04em;text-transform:uppercase}
 .logo span{background:var(--volt);padding:0 7px;border:2px solid var(--line)}
 .logo small{display:block;font-family:Inter,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--muted);margin-top:1px}
@@ -54,7 +54,7 @@ h2{font-size:clamp(30px,6vw,46px);font-weight:600;margin-bottom:12px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .hero-note{font-size:13px;color:var(--muted);font-weight:600}
 .hero-photo{position:relative}
-.hero-photo img{width:100%;height:340px;object-fit:cover;border:2px solid var(--line);border-radius:var(--radius);box-shadow:10px 10px 0 var(--volt)}
+.hero-photo img{width:100%;height:340px;object-fit:cover;background:#d8d3c0;border:2px solid var(--line);border-radius:var(--radius);box-shadow:10px 10px 0 var(--volt)}
 .hero-tag{position:absolute;left:14px;bottom:14px;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;max-width:270px}
 .hero-tag b{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:16px;letter-spacing:.03em}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:34px;background:var(--paper)}
@@ -168,7 +168,19 @@ footer{background:var(--ink);color:#b9b49e;padding:38px 0 110px;font-size:14px}
 footer .logo{color:var(--bone);margin-bottom:10px}
 footer a{color:var(--volt)}
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bone);border-top:2px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
-.sticky-cta .btn{width:100%}
+.sticky-cta{display:grid;grid-template-columns:1.25fr .75fr;gap:10px}.sticky-cta .btn{width:100%;padding-left:10px;padding-right:10px}
+.owner-strip{margin-top:18px;background:var(--ink);color:var(--bone);border:2px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:8px 8px 0 var(--volt)}
+.owner-strip h2{font-size:clamp(24px,5vw,34px);color:var(--volt);margin:0 0 6px}
+.owner-strip p{color:#d8d3c0;max-width:720px}
+.owner-grid{display:grid;gap:10px;margin-top:16px}
+.owner-grid div{border:1.5px solid #454233;border-radius:8px;padding:14px;background:#201f16}
+.owner-grid b{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em;display:block;color:#fff}
+.owner-grid span{font-size:13.5px;color:#cfcaba}
+.owner-strip .btn{margin-top:16px}
+.book-summary{margin:14px 0 2px;font-weight:800;background:var(--bone);border:1.5px dashed var(--line);border-radius:8px;padding:11px 13px}
+:focus-visible{outline:3px solid var(--volt-dark);outline-offset:2px}
+@media(max-width:560px){.logo{font-size:21px}.logo small{font-size:9px;letter-spacing:.16em}.langtog button{padding:6px 9px;font-size:12px}.nav{gap:8px}.dates{grid-template-columns:repeat(4,1fr)}.hero{padding-top:26px}.hero-photo img{height:290px}.stats span{font-size:10.5px}.owner-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 @media(min-width:820px){
   .navlinks{display:flex}.langtog{margin-left:0}
   .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}
@@ -177,6 +189,7 @@ footer a{color:var(--volt)}
   .mgrid{grid-template-columns:repeat(4,1fr)}.mcols{grid-template-columns:1.2fr .8fr .8fr}
   .builder,.book-grid{grid-template-columns:1fr 1fr;align-items:start}
   .ditem{grid-template-columns:1fr auto;align-items:center}
+  .owner-grid{grid-template-columns:repeat(3,1fr)}
   .sticky-cta{display:none}
   footer{padding-bottom:44px}
   section{padding:72px 0}
@@ -210,7 +223,7 @@ footer a{color:var(--volt)}
         <p class="sub" data-i18n="heroSub">The shutter is down, but a new member is still deciding. Let them walk your floor, learn your machines and book a free trial from their phone — then make sure nobody who enquired is ever forgotten.</p>
         <div class="hero-ctas">
           <a class="btn" href="#trial" data-i18n="bookTrial">Book a free trial</a>
-          <a class="btn dark" href="#tour" data-i18n="seeTour">Walk the floor first</a>
+          <a class="btn dark" href="#desk" data-i18n="seeDesk">See the owner desk</a>
         </div>
         <p class="hero-note" style="margin-top:14px" data-i18n="heroNote">Try every button on this page. It all works.</p>
       </div>
@@ -223,6 +236,17 @@ footer a{color:var(--volt)}
       <div><b>4</b><span data-i18n="statZones">Training zones</span></div>
       <div><b>8</b><span data-i18n="statMachines">Machines explained</span></div>
       <div><b>1</b><span data-i18n="statTrial">Free trial, booked here</span></div>
+    </div>
+    <div class="owner-strip">
+      <p class="eyebrow" style="color:var(--volt)" data-i18n="ownerEyebrow">For the owner · Dummy list</p>
+      <h2 data-i18n="ownerH">Tomorrow morning, this is your call list</h2>
+      <p data-i18n="ownerP">Not a dashboard to admire. One short list of people who need one message today, before they disappear.</p>
+      <div class="owner-grid">
+        <div><b data-i18n="owner1B">New trials</b><span data-i18n="owner1S">Booked last night, reminded before the batch.</span></div>
+        <div><b data-i18n="owner2B">No-shows + absent</b><span data-i18n="owner2S">Missed the trial or stopped coming for 7 days.</span></div>
+        <div><b data-i18n="owner3B">Renewals due</b><span data-i18n="owner3S">Ending in 3 days, spoken to before expiry.</span></div>
+      </div>
+      <a class="btn" href="#desk" data-i18n="ownerBtn">Open the owner desk</a>
     </div>
   </div>
 </div>
@@ -321,6 +345,7 @@ footer a{color:var(--volt)}
         <div class="field"><label for="bkPhone" data-i18n="lblPhone">Mobile number</label>
           <input type="tel" id="bkPhone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel">
           <p class="err" id="errPhone">Enter a valid 10-digit Indian mobile number.</p></div>
+        <p class="book-summary" id="bookSummary" aria-live="polite">Pick a day and time — your trial summary will appear here.</p>
         <p class="err" id="errPick">Pick a day and a time first.</p>
         <button class="btn" id="confirmBtn" type="button" style="margin-top:6px" data-i18n="confirmBtn">Confirm my free trial</button>
         <p class="fine">Demo booking. Nothing is sent anywhere — watch it appear on the owner desk below instead.</p>
@@ -367,7 +392,7 @@ footer a{color:var(--volt)}
   </div>
 </footer>
 
-<div class="sticky-cta"><a class="btn" href="#trial" data-i18n="bookTrial">Book a free trial</a></div>
+<div class="sticky-cta"><a class="btn" href="#trial" data-i18n="bookTrial">Book a free trial</a><a class="btn dark" href="#desk" data-i18n="navDesk">Owner desk</a></div>
 
 <script>
 "use strict";
@@ -381,7 +406,7 @@ var I18N={
   heroEyebrow:"For gym owners who lose enquiries after hours",
   heroH1:'Your gym sells itself. <span class="hl">Even at 11 pm.</span>',
   heroSub:"The shutter is down, but a new member is still deciding. Let them walk your floor, learn your machines and book a free trial from their phone — then make sure nobody who enquired is ever forgotten.",
-  bookTrial:"Book a free trial",seeTour:"Walk the floor first",heroNote:"Try every button on this page. It all works.",
+  bookTrial:"Book a free trial",seeTour:"Walk the floor first",seeDesk:"See the owner desk",ownerEyebrow:"For the owner · Dummy list",ownerH:"Tomorrow morning, this is your call list",ownerP:"Not a dashboard to admire. One short list of people who need one message today, before they disappear.",owner1B:"New trials",owner1S:"Booked last night, reminded before the batch.",owner2B:"No-shows + absent",owner2S:"Missed the trial or stopped coming for 7 days.",owner3B:"Renewals due",owner3S:"Ending in 3 days, spoken to before expiry.",ownerBtn:"Open the owner desk",heroNote:"Try every button on this page. It all works.",
   heroTagB:"Open 5 am – 10 pm",heroTagS:"Morning and evening batches, all seven days.",
   statZones:"Training zones",statMachines:"Machines explained",statTrial:"Free trial, booked here",
   tourEyebrow:"Step 1 · The tour",tourH2:"See the floor before you step on it",
@@ -403,9 +428,9 @@ var I18N={
   frameP:"Trials that never show up, members who quietly stop coming, renewals that expire while nobody calls — that is where a gym actually loses money. This page catches the enquiry; the daily list makes sure a human follows it up."},
  te:{navTour:"టూర్",navMachines:"మెషిన్లు",navPlan:"మీ వారం",navDesk:"ఓనర్ డెస్క్",
   heroEyebrow:"రాత్రి వచ్చే ఎంక్వైరీలు కోల్పోయే జిమ్ ఓనర్ల కోసం",
-  heroH1:'మీ జిమ్ తనను తాను అమ్ముకుంటుంది. <span class="hl">రాత్రి 11 గంటలకైనా.</span>',
-  heroSub:"షట్టర్ మూసేసినా, కొత్త మెంబర్ ఇంకా ఆలోచిస్తూనే ఉంటాడు. ఫోన్ నుంచే జిమ్ చూసి, మెషిన్లు నేర్చుకుని, ఉచిత ట్రయల్ బుక్ చేసుకోనివ్వండి — ఎంక్వైరీ చేసిన వారిని ఎవరినీ మర్చిపోకుండా చూసుకోండి.",
-  bookTrial:"ఉచిత ట్రయల్ బుక్ చేయండి",seeTour:"ముందు జిమ్ చూడండి",heroNote:"ఈ పేజీలో ప్రతి బటన్ నొక్కి చూడండి. అన్నీ పని చేస్తాయి.",
+  heroH1:'మీ జిమ్ తనంతట తానే సభ్యులను తెస్తుంది. <span class="hl">రాత్రి 11 గంటలకైనా.</span>',
+  heroSub:"షట్టర్ మూసినా, కొత్త మెంబర్ ఇంకా ఆలోచిస్తూనే ఉంటాడు. ఫోన్ నుంచే జిమ్ చూసి, మెషిన్లు నేర్చుకుని, ఉచిత ట్రయల్ బుక్ చేసుకోనివ్వండి — ఎంక్వైరీ చేసినవారిలో ఎవరినీ మర్చిపోకుండా చూసుకోండి.",
+  bookTrial:"ఉచిత ట్రయల్ బుక్ చేయండి",seeTour:"ముందు జిమ్ చూడండి",seeDesk:"ఓనర్ డెస్క్ చూడండి",ownerEyebrow:"ఓనర్ కోసం · డమ్మీ లిస్ట్",ownerH:"రేపు ఉదయం, ఇదే మీ కాల్ లిస్ట్",ownerP:"చూసి మురిసే డాష్‌బోర్డ్ కాదు. మాయమయ్యే ముందు ఈ రోజు ఒక మెసేజ్ చేయాల్సిన వారి చిన్న లిస్ట్.",owner1B:"కొత్త ట్రయల్స్",owner1S:"రాత్రి బుక్ చేసినవారు, బ్యాచ్ ముందు గుర్తు చేయాలి.",owner2B:"రానివారు + గైర్హాజరు",owner2S:"ట్రయల్‌కు రాలేదు లేదా 7 రోజులుగా రావడం లేదు.",owner3B:"రెన్యూవల్ దగ్గర",owner3S:"3 రోజుల్లో ముగుస్తుంది, ముగిసే ముందే మాట్లాడాలి.",ownerBtn:"ఓనర్ డెస్క్ తెరవండి",heroNote:"ఈ పేజీలో ప్రతి బటన్ నొక్కి చూడండి. అన్నీ పని చేస్తాయి.",
   heroTagB:"ఉదయం 5 – రాత్రి 10",heroTagS:"ఉదయం, సాయంత్రం బ్యాచ్‌లు, వారంలో ఏడు రోజులు.",
   statZones:"ట్రైనింగ్ జోన్లు",statMachines:"వివరించిన మెషిన్లు",statTrial:"ఇక్కడే బుక్ అయ్యే ఉచిత ట్రయల్",
   tourEyebrow:"దశ 1 · జిమ్ టూర్",tourH2:"లోపలికి వచ్చే ముందే జిమ్ చూడండి",
@@ -618,7 +643,7 @@ var dates=[];
       b.addEventListener("click",function(){
         booking.date=d;booking.slot=null;
         $$("#dateRow .datebtn").forEach(function(x){x.classList.remove("on")});
-        b.classList.add("on");renderSlots(idx);hideErr("#errPick");
+        b.classList.add("on");renderSlots(idx);hideErr("#errPick");updateSummary();
       });
       row.appendChild(b);
     })(d,i);
@@ -633,15 +658,19 @@ function renderSlots(dayIdx){
     b.addEventListener("click",function(){
       booking.slot=s;
       $$("#slotRow .slot").forEach(function(x){x.classList.remove("on")});
-      b.classList.add("on");hideErr("#errPick");
+      b.classList.add("on");hideErr("#errPick");updateSummary();
     });
     row.appendChild(b);
   });
 }
-renderSlots(1);
+renderSlots(1);updateSummary();
 function showErr(id){$(id).style.display="block"}
 function hideErr(id){$(id).style.display="none"}
 function fmtDate(d){return DAYS[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()]}
+function updateSummary(){
+  var el=$("#bookSummary");if(!el)return;
+  el.textContent=booking.date?(booking.slot?("Your free trial: "+fmtDate(booking.date)+" at "+booking.slot+". Add your name and mobile to confirm."):("Day picked: "+fmtDate(booking.date)+". Now pick a time.")):"Pick a day and time — your trial summary will appear here.";
+}
 $("#confirmBtn").addEventListener("click",function(){
   var name=$("#bkName").value.trim();
   var phone=$("#bkPhone").value.replace(/[\s-]/g,"").replace(/^\+91/,"").replace(/^91(?=\d{10}$)/,"");
