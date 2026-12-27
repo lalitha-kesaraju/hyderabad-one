@@ -18,20 +18,27 @@ h1 em{font-style:normal;color:#f5a623}
 .note{color:#7e8da3;font-size:13.5px;margin:0 0 20px}
 /* stage */
 .stage{background:#101a2e;border:1px solid #22314f;border-radius:18px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.cam{position:relative;border-radius:12px;overflow:hidden;background:#0a1424;border:1px solid #26365a}
-.cam svg{display:block;width:100%;height:auto}
-.camtag{position:absolute;top:10px;left:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#dbe7ff;background:rgba(5,10,20,.65);padding:3px 8px;border-radius:6px}
-.rec{position:absolute;top:10px;right:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#ffb4a2;background:rgba(5,10,20,.65);padding:3px 8px;border-radius:6px}
+.cam{position:relative;border-radius:12px;overflow:hidden;background:#05090f;border:1px solid #26365a;aspect-ratio:16/9}
+.cam img.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.stage[data-step="1"] img.f1{opacity:1}
+.stage[data-step="2"] img.f2{opacity:1}
+.stage[data-step="3"] img.f3,.stage[data-step="4"] img.f3,.stage[data-step="5"] img.f3{opacity:1}
+.cam .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.cam .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.42) 100%)}
+.zone{position:absolute;left:58%;top:52%;width:27%;height:17%;border:2px dashed rgba(245,166,35,.95);background:rgba(245,166,35,.10);transform:skewX(-14deg);border-radius:4px;opacity:.55;transition:opacity .6s}
+.zone span{position:absolute;top:-22px;left:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.14em;color:#ffd27a;background:rgba(5,10,20,.7);padding:2px 7px;border-radius:5px;transform:skewX(14deg);white-space:nowrap}
+.stage[data-step="2"] .zone,.stage[data-step="3"] .zone,.stage[data-step="4"] .zone,.stage[data-step="5"] .zone{opacity:1}
+.detbox{position:absolute;border:2.5px solid #f5a623;border-radius:4px;opacity:0;transition:all .9s ease;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.detbox b{position:absolute;top:-24px;left:-2px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:#f5a623;color:#1a1205;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.stage[data-step="2"] .detbox{left:55.6%;top:38.5%;width:6.4%;height:22.5%;opacity:1}
+.stage[data-step="3"] .detbox,.stage[data-step="4"] .detbox,.stage[data-step="5"] .detbox{left:65.8%;top:39.5%;width:6.2%;height:21.5%;opacity:1}
+.stage[data-step="3"] .detbox b,.stage[data-step="4"] .detbox b,.stage[data-step="5"] .detbox b{left:auto;right:-2px}
+.camtag{position:absolute;top:10px;left:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#dbe7ff;background:rgba(5,10,20,.65);padding:3px 8px;border-radius:6px;z-index:3}
+.rec{position:absolute;top:10px;right:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#ffb4a2;background:rgba(5,10,20,.65);padding:3px 8px;border-radius:6px;z-index:3}
 .rec i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d3d;margin-right:6px;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.25}}
-.sampletag{position:absolute;bottom:10px;right:12px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#0b1220;background:#f5a623;padding:3px 9px;border-radius:6px}
-#person{transition:transform 1.6s ease-in-out}
-#zone{transition:opacity .6s}
-#detbox{opacity:0;transition:opacity .5s}
-.stage[data-step="1"] #person{transform:translateX(-150px)}
-.stage[data-step="2"] #person,.stage[data-step="3"] #person,.stage[data-step="4"] #person,.stage[data-step="5"] #person{transform:translateX(0)}
-.stage[data-step="2"] #detbox,.stage[data-step="3"] #detbox,.stage[data-step="4"] #detbox,.stage[data-step="5"] #detbox{opacity:1}
-.stage[data-step="1"] #zone{opacity:.45}
+.camclock{position:absolute;bottom:10px;left:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#dbe7ff;background:rgba(5,10,20,.65);padding:3px 8px;border-radius:6px;z-index:3}
+.sampletag{position:absolute;bottom:10px;right:12px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#0b1220;background:#f5a623;padding:3px 9px;border-radius:6px;z-index:3}
 /* caption + controls */
 .caption{min-height:96px;padding:16px 4px 2px}
 .stepk{font-family:ui-monospace,Menlo,Consolas,monospace;color:#f5a623;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
@@ -56,12 +63,15 @@ button:active{transform:translateY(1px)}
 @keyframes pop{from{transform:translateY(8px)}}
 .alert h3{margin:0 0 2px;font-size:16px;color:#ffd27a}
 .alert p{margin:0 0 10px;font-size:13.5px;color:#c4d2e6}
-.snap{border-radius:9px;overflow:hidden;border:1px solid #33456b}
-.snap svg{display:block;width:100%;height:auto}
+.snap{position:relative;border-radius:9px;overflow:hidden;border:1px solid #33456b;aspect-ratio:16/10;background:#05090f}
+.snap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;opacity:0;transition:opacity .45s ease}
+.snap img.on{opacity:1}
+.snap .sdet{position:absolute;left:63%;top:34%;width:11%;height:38%;border:2px solid #f5a623;border-radius:3px}
+.snap .stag{position:absolute;bottom:6px;right:7px;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:#0b1220;background:#f5a623;padding:2px 6px;border-radius:4px}
 .clipbar{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:12.5px;color:#aebacd}
 .play{flex:0 0 30px;height:30px;border-radius:50%;background:#f5a623;color:#1a1205;display:flex;align-items:center;justify-content:center;font-size:12px}
 .track{flex:1;height:5px;border-radius:99px;background:#2a3a5c;overflow:hidden}
-.track i{display:block;height:100%;width:38%;background:#f5a623;border-radius:99px}
+.track i{display:block;height:100%;width:0;background:#f5a623;border-radius:99px;transition:width .45s linear}
 .actions{display:flex;gap:9px;margin-top:12px}
 .actions button{flex:1;padding:12px 6px;font-size:14px}
 #confirmBtn{background:#1e9e6a;border-color:#1e9e6a;color:#fff}
@@ -74,7 +84,7 @@ button:active{transform:translateY(1px)}
 .stage[data-step="5"] .esc{display:block;animation:pop .5s ease}
 .side{flex:1;min-width:220px;color:#aebacd;font-size:15px;padding-top:6px}
 .side b{color:#e8edf5}
-@media(max-width:640px){.phoneRow{flex-direction:column}.phone{flex:none;width:280px}.side{min-width:0}}
+@media(max-width:640px){.phoneRow{flex-direction:column}.phone{flex:none;width:280px}.side{min-width:0}.zone span{display:none}}
 /* below */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
 .card{background:#101a2e;border:1px solid #22314f;border-radius:14px;padding:18px}
@@ -93,53 +103,19 @@ footer{margin-top:30px;color:#62748f;font-size:13px;display:flex;justify-content
 
 <h1>One night alert,<br>start to <em>finish.</em></h1>
 <p class="lede">Your existing CCTV cameras, watched after hours. When someone enters a restricted area at night, the guard gets a snapshot and a short clip on his phone — not a recording to search through the next morning.</p>
-<p class="note">This is a sample walkthrough with a simulated camera view — not footage from any client site. Tap through it; it takes about a minute.</p>
+<p class="note">This is a sample walkthrough — the camera view is a sample scene, not footage from any client site. Tap through it; it takes about a minute.</p>
 
 <div class="stage" id="stage" data-step="1">
-  <div class="cam" aria-label="Simulated night camera view of a gate and restricted yard">
-    <svg viewBox="0 0 800 420" role="img">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1626"/><stop offset="1" stop-color="#13263f"/></linearGradient>
-        <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
-      </defs>
-      <rect width="800" height="420" fill="url(#sky)"/>
-      <circle cx="700" cy="52" r="20" fill="#e8eef7" opacity=".85"/>
-      <circle cx="120" cy="40" r="2" fill="#cbd5e1"/><circle cx="300" cy="66" r="2" fill="#cbd5e1"/><circle cx="520" cy="34" r="2" fill="#cbd5e1"/><circle cx="430" cy="90" r="1.6" fill="#cbd5e1"/>
-      <!-- building / godown -->
-      <rect x="470" y="120" width="300" height="190" fill="#182a45"/>
-      <rect x="470" y="104" width="300" height="18" fill="#22365a"/>
-      <g fill="#0d1a2e"><rect x="500" y="160" width="52" height="70"/><rect x="575" y="160" width="52" height="70"/><rect x="650" y="160" width="52" height="70"/></g>
-      <g stroke="#2c4268" stroke-width="3"><path d="M500 185h52M500 210h52M575 185h52M575 210h52M650 185h52M650 210h52"/></g>
-      <!-- lamp -->
-      <rect x="238" y="120" width="6" height="190" fill="#33456b"/>
-      <circle cx="241" cy="112" r="11" fill="#ffd27a"/>
-      <polygon points="241,118 150,330 335,330" fill="url(#lamp)"/>
-      <!-- fence + gate -->
-      <g stroke="#3d557f" stroke-width="4"><path d="M0 300h800"/></g>
-      <g stroke="#2c4268" stroke-width="3"><path d="M40 268v42M110 268v42M180 268v42M250 268v42M320 268v42M390 268v42M460 268v42M530 268v42M600 268v42M670 268v42M740 268v42"/></g>
-      <!-- ground -->
-      <rect y="310" width="800" height="110" fill="#0c1830"/>
-      <path d="M0 356h800M0 392h800" stroke="#16263f" stroke-width="8"/>
-      <!-- restricted zone -->
-      <g id="zone">
-        <polygon points="330,318 640,318 720,408 250,408" fill="#f5a623" fill-opacity=".10" stroke="#f5a623" stroke-width="2.5" stroke-dasharray="10 7"/>
-        <text x="486" y="338" text-anchor="middle" font-family="monospace" font-size="15" letter-spacing="3" fill="#ffd27a">RESTRICTED AREA · AFTER HOURS</text>
-      </g>
-      <!-- person -->
-      <g id="person">
-        <ellipse cx="486" cy="398" rx="30" ry="7" fill="#000" opacity=".45"/>
-        <circle cx="486" cy="288" r="14" fill="#d9e4f2"/>
-        <path d="M486 302 v44 M486 316 l-24 20 M486 316 l24 16 M486 346 l-18 48 M486 346 l20 48" stroke="#d9e4f2" stroke-width="11" stroke-linecap="round" fill="none"/>
-      </g>
-      <!-- detection box -->
-      <g id="detbox">
-        <rect x="438" y="262" width="96" height="142" fill="none" stroke="#f5a623" stroke-width="3" rx="4"/>
-        <rect x="438" y="234" width="150" height="26" fill="#f5a623" rx="4"/>
-        <text x="448" y="252" font-family="monospace" font-size="15" font-weight="bold" fill="#1a1205">PERSON · 11:42 PM</text>
-      </g>
-    </svg>
-    <div class="camtag">CAM 03 · BACK GATE</div>
+  <div class="cam" aria-label="Sample night camera view of a basement parking and restricted shutter area">
+    <img class="frame f1" src="frame1.jpg" alt="Sample CCTV view: empty basement parking at night">
+    <img class="frame f2" src="frame2.jpg" alt="Sample CCTV view: a person walks toward the restricted shutter area">
+    <img class="frame f3" src="frame3.jpg" alt="Sample CCTV view: the person stands in front of the closed shutter">
+    <div class="zone"><span>RESTRICTED AREA · AFTER HOURS</span></div>
+    <div class="detbox"><b>PERSON · 11:42 PM</b></div>
+    <div class="scan"></div><div class="vig"></div>
+    <div class="camtag">CAM 03 · BASEMENT / SHUTTER</div>
     <div class="rec"><i></i>REC</div>
+    <div class="camclock" id="camClock">11:40 PM</div>
     <div class="sampletag">SAMPLE</div>
   </div>
 
@@ -149,17 +125,14 @@ footer{margin-top:30px;color:#62748f;font-size:13px;display:flex;justify-content
       <div class="clock">11:42 PM · alert received</div>
       <div class="alert">
         <h3>⚠ Person in restricted area</h3>
-        <p>Cam 03 · Back gate · 11:42 PM<br>Snapshot + 10-second clip attached.</p>
-        <div class="snap"><svg viewBox="0 0 800 420" aria-hidden="true">
-          <rect width="800" height="420" fill="#13263f"/><rect x="470" y="120" width="300" height="190" fill="#182a45"/>
-          <circle cx="241" cy="112" r="14" fill="#ffd27a"/><polygon points="241,118 150,330 335,330" fill="#ffd27a" opacity=".18"/>
-          <rect y="310" width="800" height="110" fill="#0c1830"/>
-          <polygon points="330,318 640,318 720,408 250,408" fill="#f5a623" fill-opacity=".12" stroke="#f5a623" stroke-width="4" stroke-dasharray="14 9"/>
-          <circle cx="486" cy="288" r="15" fill="#d9e4f2"/>
-          <path d="M486 302 v44 M486 316 l-24 20 M486 316 l24 16 M486 346 l-18 48 M486 346 l20 48" stroke="#d9e4f2" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <rect x="438" y="262" width="96" height="142" fill="none" stroke="#f5a623" stroke-width="5" rx="4"/>
-        </svg></div>
-        <div class="clipbar"><span class="play">▶</span><span class="track"><i></i></span><span>0:10 clip</span></div>
+        <p>Cam 03 · Basement shutter · 11:42 PM<br>Snapshot + 10-second clip attached.</p>
+        <div class="snap" id="snap">
+          <img src="frame1.jpg" alt="Alert snapshot frame 1">
+          <img src="frame2.jpg" alt="Alert snapshot frame 2">
+          <img src="frame3.jpg" class="on" alt="Alert snapshot: person at the shutter">
+          <div class="stag">SAMPLE</div>
+        </div>
+        <div class="clipbar"><span class="play">▶</span><span class="track"><i id="clipFill"></i></span><span>0:10 clip</span></div>
         <div class="actions">
           <button id="confirmBtn" type="button">✓ Confirm</button>
           <button id="falseBtn" type="button">False alarm</button>
@@ -185,39 +158,51 @@ footer{margin-top:30px;color:#62748f;font-size:13px;display:flex;justify-content
 </div>
 
 <div class="grid">
-  <div class="card"><div class="n">01 · YOUR CAMERAS</div><h3>No new cameras to buy</h3><p>It works with the CCTV cameras already on your site. We mark the areas and hours that matter — back gate after 10 PM, godown yard on Sundays, and so on.</p></div>
+  <div class="card"><div class="n">01 · YOUR CAMERAS</div><h3>No new cameras to buy</h3><p>It works with the CCTV cameras already on your site. We mark the areas and hours that matter — shutter area after 10 PM, godown yard on Sundays, and so on.</p></div>
   <div class="card"><div class="n">02 · FEW, USEFUL ALERTS</div><h3>Only when it matters</h3><p>Alerts are for a person in a marked area during marked hours — not every vehicle, shadow or stray dog that crosses the frame.</p></div>
   <div class="card"><div class="n">03 · A PERSON DECIDES</div><h3>Guard confirms, always</h3><p>The system raises the alert; your guard confirms or marks it a false alarm. If nobody responds, it escalates to the supervisor. Nothing is left sitting unread.</p></div>
 </div>
 
-<div class="honest"><b>What this page is:</b> a sample walkthrough by SA Technologies, Hyderabad, using a simulated camera view so you can see the flow in a minute. It is not footage from a real site, and it makes no claim about any other company's system. The real test is simple: point it at one of your own cameras for a short pilot and judge the alerts yourself.</div>
+<div class="honest"><b>What this page is:</b> a sample walkthrough by SA Technologies, Hyderabad, using a sample camera scene so you can see the flow in a minute. It is not footage from a real site, and it makes no claim about any other company's system. The real test is simple: point it at one of your own cameras for a short pilot and judge the alerts yourself.</div>
 
 <div class="cta"><h2>Want to see it on your own camera?</h2><p>Reply to our email and we will set up a short pilot on one camera at your site — your gate, your hours, your guard's phone.</p></div>
 
-<footer><span>SA Technologies · Hyderabad</span><span>Sample demo — simulated view, no client footage</span></footer>
+<footer><span>SA Technologies · Hyderabad</span><span>Sample demo — sample scene, no client footage</span></footer>
 </div>
 
 <script>
 var steps=[
- {k:"Step 1 of 5 · 11:40 PM",t:"Night. Cameras on, nobody watching.",
-  b:"The back gate camera records all night, like it always has. Recording is not the problem — nobody can watch every screen at 11:40 PM, and by morning the footage is just something to search through.",
+ {k:"Step 1 of 5 · 11:40 PM",clock:"11:40 PM",t:"Night. Cameras on, nobody watching.",
+  b:"The basement camera records all night, like it always has. Recording is not the problem — nobody can watch every screen at 11:40 PM, and by morning the footage is just something to search through.",
   side:""},
- {k:"Step 2 of 5 · 11:42 PM",t:"A person enters the restricted area.",
-  b:"Someone crosses into the marked yard area after hours. The system spots a person inside the zone you marked, at an hour you marked — that combination is what raises an alert.",
+ {k:"Step 2 of 5 · 11:42 PM",clock:"11:42 PM",t:"A person enters the restricted area.",
+  b:"Someone walks into the marked shutter area after hours. The system spots a person inside the zone you marked, at an hour you marked — that combination is what raises an alert.",
   side:""},
- {k:"Step 3 of 5 · Seconds later",t:"The alert lands on the guard's phone.",
+ {k:"Step 3 of 5 · Seconds later",clock:"11:42 PM",t:"The alert lands on the guard's phone.",
   b:"Not a text saying 'check the DVR'. A snapshot and a 10-second clip of exactly what happened, on the phone of the person who can walk over and look.",
   side:"<b>What the guard sees:</b> which camera, what time, a snapshot, and a short clip. Enough to decide in seconds — no rewinding, no guessing which screen to open."},
- {k:"Step 4 of 5 · Guard decides",t:"One tap: Confirm, or False alarm.",
+ {k:"Step 4 of 5 · Guard decides",clock:"11:42 PM",t:"One tap: Confirm, or False alarm.",
   b:"Try it — tap a button on the phone above. Every alert gets a human decision, and false alarms are recorded so the zones and hours can be tuned instead of the alerts being ignored.",
   side:"<b>Why the tap matters:</b> an alert nobody answers is just noise. Confirm / False alarm keeps a clear record of what happened and who responded."},
- {k:"Step 5 of 5 · If nobody answers",t:"No response? It escalates.",
+ {k:"Step 5 of 5 · If nobody answers",clock:"11:44 PM",t:"No response? It escalates.",
   b:"If the guard doesn't respond within the time you set, the same snapshot and clip go to the supervisor. The event stays open until a person confirms — it doesn't quietly expire.",
   side:"<b>The safety net:</b> guard asleep, phone on silent, on rounds — the alert still reaches a second person. You decide who, and after how long."}
 ];
-var cur=1,timer=null;
+var cur=1,timer=null,clipTimer=null,clipIdx=2;
 var stage=document.getElementById('stage'),dots=document.getElementById('dots');
 steps.forEach(function(_,i){var d=document.createElement('button');d.className='dot';d.type='button';d.setAttribute('aria-label','Go to step '+(i+1));d.onclick=function(){stop();go(i+1)};dots.appendChild(d)});
+function clipCycle(){
+  var imgs=document.querySelectorAll('#snap img'),fill=document.getElementById('clipFill');
+  if(clipTimer)clearInterval(clipTimer);
+  clipIdx=0;
+  function show(){
+    imgs.forEach(function(im,i){im.classList.toggle('on',i===clipIdx)});
+    fill.style.width=((clipIdx+1)/3*100)+'%';
+    clipIdx=(clipIdx+1)%3;
+  }
+  show();
+  clipTimer=setInterval(show,1100);
+}
 function go(n){
   cur=Math.max(1,Math.min(5,n));
   stage.dataset.step=cur;
@@ -226,10 +211,12 @@ function go(n){
   document.getElementById('stepTitle').textContent=s.t;
   document.getElementById('stepBody').textContent=s.b;
   document.getElementById('sideText').innerHTML=s.side;
+  document.getElementById('camClock').textContent=s.clock;
   document.getElementById('phoneWho').textContent = cur===5 ? "Supervisor's phone" : "Guard's phone";
   document.getElementById('prevBtn').disabled = cur===1;
   document.getElementById('nextBtn').textContent = cur===5 ? "↺ Start again" : "Next →";
   Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle('on',i<cur)});
+  if(cur>=3)clipCycle();
 }
 function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('playBtn').textContent='▶ Auto-play'}}
 document.getElementById('nextBtn').onclick=function(){stop();go(cur===5?1:cur+1)};
