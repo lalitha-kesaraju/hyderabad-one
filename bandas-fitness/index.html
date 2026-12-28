@@ -27,6 +27,16 @@ form{background:#1b1a21;border:1px solid #2c2a33;border-radius:20px;padding:24px
 input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #3a3742;background:#111014;color:#fff;font-size:16px;margin-top:5px}
 .ok{display:none;background:#17351f;border:1px solid #2e6b3e;padding:14px;border-radius:12px}
 footer{padding:34px 0 46px;color:#8f897e;font-size:14px;border-top:1px solid #2c2a33}
+
+.gym3d{background:#17151b;border:1px solid #2c2a33;border-radius:26px;overflow:hidden}
+#scene{height:480px;position:relative;cursor:grab;touch-action:none}#scene:active{cursor:grabbing}
+#scene canvas{display:block}
+.zones{display:flex;gap:8px;flex-wrap:wrap;padding:16px}
+.zone{border:1.5px solid #55515e;background:transparent;color:#f5f2ec;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.zone.on{background:#ff5a1f;color:#160b05;border-color:#ff5a1f}
+#zoneInfo{padding:0 16px 18px;color:#c9c3b8}#zoneInfo b{color:#fff;font-family:Archivo;text-transform:uppercase}
+.hint{position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:999px;font-size:12px;color:#fff;pointer-events:none}
+@media(max-width:820px){#scene{height:360px}}
 @media(max-width:820px){.hero,.cards,.grid2{grid-template-columns:1fr}.hero img{height:300px}.desk{padding:20px}}
 </style></head><body>
 <div class="bar">Sample page · prepared for Banda's Fitness World · demo data only</div>
@@ -51,6 +61,11 @@ footer{padding:34px 0 46px;color:#8f897e;font-size:14px;border-top:1px solid #2c
 <div class="tabs" id="tabs"></div><div id="rows"></div>
 <div class="msg"><b>Ready-to-send message, drafted for you:</b><br><span id="draft"></span></div>
 </div></div></section>
+
+
+<section id="tour3d"><div class="wrap"><h2>Walk the gym in 3D</h2><p class="sub">Like a 3D map of the floor — drag to look around, tap a zone to jump there. This is a sample layout; your real floor, equipment and zones would be modelled exactly like this, so a new member sees the gym before stepping in.</p>
+<div class="gym3d"><div id="scene"><div class="hint">Drag to rotate · Scroll / pinch to zoom</div></div>
+<div class="zones" id="zones"></div><div id="zoneInfo"></div></div></div></section>
 
 <section><div class="wrap"><h2>Tour first. Decide after.</h2><p class="sub">Walk the floor, try the equipment, meet the trainers. Book a slot and we confirm on WhatsApp.</p>
 <div class="grid2"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=900&q=80" alt="Training">
@@ -77,4 +92,73 @@ rows.innerHTML=DATA[cur].map(r=>`<div class="row"><button class="tick" aria-labe
 draft.textContent=DRAFT[cur];}
 render();
 document.getElementById('trial').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';});
-</script></body></html>
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const el=document.getElementById('scene');if(!el||!window.THREE)return;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x17151b);scene.fog=new THREE.Fog(0x17151b,30,70);
+const cam=new THREE.PerspectiveCamera(50,el.clientWidth/el.clientHeight,.1,100);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(el.clientWidth,el.clientHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(ren.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,.65));
+const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(10,18,8);scene.add(sun);
+const orange=0xff5a1f,dark=0x2c2a33,steel=0x8f897e,cream=0xf5f2ec;
+function box(w,h,d,c,x,y,z,ry){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c,roughness:.7}));m.position.set(x,y,z);if(ry)m.rotation.y=ry;scene.add(m);return m}
+function cyl(r,h,c,x,y,z,rz){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),new THREE.MeshStandardMaterial({color:c,roughness:.5}));m.position.set(x,y,z);if(rz)m.rotation.z=rz;scene.add(m);return m}
+// floor + walls (open dollhouse view)
+box(22,.3,15,0x23212a,0,-.15,0);
+for(let i=-10;i<=10;i+=2)box(.06,.02,15,0x33303c,i,.02,0);
+box(22,4,.3,0x2c2a33,0,2,-7.5);box(.3,4,15,0x2c2a33,-11,2,0);
+// zone floor pads
+const pads={};
+function pad(name,c,x,z,w,d){const m=box(w,.06,d,c,x,.03,z);m.material.transparent=true;m.material.opacity=.28;pads[name]=m}
+pad('Cardio',orange,-7,-4,7,6);pad('Strength',0x3e7cb1,2,-4,9,6);pad('Free weights',0x7fb069,7.5,3,6,7);pad('Reception',0xf2c14e,-7,4,7,6);
+// treadmills
+for(let i=0;i<3;i++){const x=-9+i*2.2;box(1.1,.25,2.6,dark,x,.2,-4.5);box(1.1,1.1,.18,steel,x,.8,-5.7);box(.9,.5,.08,orange,x,1.25,-5.62)}
+// cycles
+for(let i=0;i<2;i++){const x=-8.6+i*2;box(.7,.8,1.4,dark,x,.5,-1.8);cyl(.32,.12,steel,x,.35,-1.25,Math.PI/2)}
+// strength machines: frames + seats + stacks
+for(let i=0;i<4;i++){const x=-1+i*2.4;box(1.5,2.2,.25,steel,x,1.1,-6.2);box(1.2,.18,1.1,dark,x,.55,-5.4);box(.9,.9,.5,orange,x,.55,-6);box(.12,1.6,.12,dark,x-.6,1.2,-5.2);box(.12,1.6,.12,dark,x+.6,1.2,-5.2)}
+// bench + rack + dumbbells
+box(2.6,.25,.7,dark,7.5,.55,1.2);box(.2,.55,.6,steel,6.6,.28,1.2);box(.2,.55,.6,steel,8.4,.28,1.2);
+box(.18,1.8,.18,steel,6.3,.9,.2);box(.18,1.8,.18,steel,8.7,.9,.2);cyl(.06,2.6,steel,7.5,1.75,.2,Math.PI/2);
+cyl(.42,.16,dark,6.45,1.75,.2,Math.PI/2);cyl(.42,.16,dark,8.55,1.75,.2,Math.PI/2);
+box(4.4,.15,.7,dark,7.5,.45,4.6);
+for(let i=0;i<6;i++){const x=5.7+i*.72;cyl(.22,.28,dark,x,.75,4.6,Math.PI/2)}
+// mirrors on back wall
+for(let i=0;i<5;i++)box(3.4,2.4,.06,0x9db8c4,-8+i*4,2.1,-7.3);
+// reception desk + logo wall
+box(4.4,1.1,1,cream,-7,.55,5.2);box(4.4,.12,1.1,orange,-7,1.16,5.2);box(5,2.6,.18,dark,-7,1.9,6.9);box(3.6,.7,.1,orange,-7,2.3,6.78);
+// plants / lockers
+for(let i=0;i<4;i++)box(.8,1.9,.5,steel,-10.3,.95,1+i*1.1);
+cyl(.35,.7,orange,-4.2,.35,6.2);const leaf=new THREE.Mesh(new THREE.SphereGeometry(.55,12,10),new THREE.MeshStandardMaterial({color:0x4a7c59}));leaf.position.set(-4.2,1.25,6.2);scene.add(leaf);
+const ZONES={
+"Full floor":{t:[0,0,0],d:26,info:"<b>Full floor</b> — the whole gym at a glance, like a 3D map. Drag to turn it, tap a zone below to walk there."},
+"Cardio":{t:[-7,0,-3.5],d:13,info:"<b>Cardio</b> — treadmills and cycles by the mirrors. Morning batch fills this first."},
+"Strength":{t:[2.5,0,-5],d:14,info:"<b>Strength</b> — guided machines for beginners, trainer-supervised in peak hours."},
+"Free weights":{t:[7.5,0,2.5],d:13,info:"<b>Free weights</b> — benches, rack and dumbbells. The serious corner."},
+"Reception":{t:[-7,0,5],d:13,info:"<b>Reception</b> — where enquiries start. Every walk-in here lands on the follow-up list above, same day."}};
+let target=new THREE.Vector3(0,0,0),dist=26,theta=.7,phi=1.0,tTarget=target.clone(),tDist=26;
+const zonesEl=document.getElementById('zones'),info=document.getElementById('zoneInfo');
+function setZone(name){document.querySelectorAll('.zone').forEach(b=>b.classList.toggle('on',b.textContent===name));
+info.innerHTML=ZONES[name].info;tTarget.set(...ZONES[name].t);tDist=ZONES[name].d;
+Object.entries(pads).forEach(([k,m])=>m.material.opacity=(k===name?.55:.28));}
+zonesEl.innerHTML=Object.keys(ZONES).map(k=>`<button class="zone">${k}</button>`).join('');
+zonesEl.querySelectorAll('.zone').forEach(b=>b.onclick=()=>setZone(b.textContent));
+setZone('Full floor');
+let drag=false,px=0,py=0,pinch=0,auto=true;
+el.addEventListener('pointerdown',e=>{drag=true;auto=false;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-px)*.008;phi=Math.max(.35,Math.min(1.35,phi-(e.clientY-py)*.006));px=e.clientX;py=e.clientY});
+el.addEventListener('pointerup',()=>drag=false);
+el.addEventListener('wheel',e=>{e.preventDefault();auto=false;tDist=Math.max(8,Math.min(34,tDist+e.deltaY*.02))},{passive:false});
+el.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)tDist=Math.max(8,Math.min(34,tDist+(pinch-d)*.05));pinch=d}},{passive:true});
+el.addEventListener('touchend',()=>pinch=0);
+function tick(){requestAnimationFrame(tick);if(auto&&!drag)theta+=.0016;
+target.lerp(tTarget,.06);dist+=(tDist-dist)*.06;
+cam.position.set(target.x+dist*Math.sin(phi)*Math.sin(theta),dist*Math.cos(phi)+2,target.z+dist*Math.sin(phi)*Math.cos(theta));
+cam.lookAt(target.x,1,target.z);ren.render(scene,cam)}
+tick();
+addEventListener('resize',()=>{cam.aspect=el.clientWidth/el.clientHeight;cam.updateProjectionMatrix();ren.setSize(el.clientWidth,el.clientHeight)});
+})();
+</script>
+</body></html>
