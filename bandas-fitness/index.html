@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banda's Fitness World, Tarnaka — Sample</title>
+<meta name="description" content="Sample page for Banda's Fitness World, Tarnaka: tour and trial booking, plus a daily follow-up list that sits beside your existing member app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#111014;color:#f5f2ec;line-height:1.55}
+a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 18px}
+.bar{background:#ff5a1f;color:#160b05;text-align:center;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px}
+header{position:sticky;top:0;background:rgba(17,16,20,.92);backdrop-filter:blur(8px);z-index:9;border-bottom:1px solid #2c2a33}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-family:Archivo;font-weight:900;font-size:22px;text-transform:uppercase}.logo span{color:#ff5a1f}
+.logo small{display:block;font-size:10px;letter-spacing:.22em;color:#a49e94}.btn{display:inline-block;background:#ff5a1f;color:#160b05;font-weight:800;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:#f5f2ec;border:1px solid #55515e}.hero{padding:56px 0 34px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+h1{font-family:Archivo;font-size:clamp(40px,6vw,68px);line-height:.98;text-transform:uppercase;font-weight:900}h1 em{color:#ff5a1f;font-style:normal}
+.lead{color:#c9c3b8;font-size:18px;margin:18px 0 24px;max-width:34em}.hero img{width:100%;height:460px;object-fit:cover;border-radius:22px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #3a3742;border-radius:999px;padding:6px 12px;font-size:13px;color:#d8d2c7}
+section{padding:44px 0}h2{font-family:Archivo;font-size:clamp(28px,4vw,42px);text-transform:uppercase;line-height:1.05}.sub{color:#b7b0a4;margin:10px 0 24px;max-width:44em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#1b1a21;border:1px solid #2c2a33;border-radius:18px;padding:22px}.card b{font-family:Archivo;font-size:19px;text-transform:uppercase;display:block;margin-bottom:8px}.card p{color:#b7b0a4;font-size:15px}.num{color:#ff5a1f;font-family:Archivo;font-weight:900;font-size:30px}
+.desk{background:#f5f2ec;color:#17151b;border-radius:26px;padding:28px}.desk .sub{color:#5d594f}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1.5px solid #17151b;background:transparent;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}.tab.on{background:#17151b;color:#fff}
+.row{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #e2ddd2;border-radius:14px;padding:15px 16px;margin-bottom:10px}.row.done{opacity:.45}.row.done .who{text-decoration:line-through}
+.who{font-weight:800}.why{color:#5d594f;font-size:14px}.tag{margin-left:auto;flex:none;background:#ffe3d6;color:#9a3205;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px}
+.tick{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #17151b;background:#fff;cursor:pointer;font-weight:900}.row.done .tick{background:#ff5a1f}
+.msg{background:#17151b;color:#f5f2ec;border-radius:16px;padding:18px;margin-top:16px;font-size:15px}.msg b{color:#ff8a5c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid2 img{width:100%;height:280px;object-fit:cover;border-radius:18px}
+form{background:#1b1a21;border:1px solid #2c2a33;border-radius:20px;padding:24px;display:grid;gap:12px}label{font-size:13px;font-weight:700;color:#c9c3b8}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #3a3742;background:#111014;color:#fff;font-size:16px;margin-top:5px}
+.ok{display:none;background:#17351f;border:1px solid #2e6b3e;padding:14px;border-radius:12px}
+footer{padding:34px 0 46px;color:#8f897e;font-size:14px;border-top:1px solid #2c2a33}
+@media(max-width:820px){.hero,.cards,.grid2{grid-template-columns:1fr}.hero img{height:300px}.desk{padding:20px}}
+</style></head><body>
+<div class="bar">Sample page · prepared for Banda's Fitness World · demo data only</div>
+<header><div class="wrap nav"><div class="logo">Banda's <span>Fitness</span> World<small>Tarnaka Main Road · Hyderabad</small></div><a class="btn" href="#trial">Book a trial</a></div></header>
+
+<div class="wrap hero"><div>
+<h1>Train hard.<br><em>We follow up.</em></h1>
+<p class="lead">Your member app already runs the floor. This page adds the part that quietly leaks members — the enquiry nobody called back, the trial that never showed, the member who stopped coming before renewal.</p>
+<a class="btn" href="#desk">See today's follow-up list</a> <a class="btn ghost" href="#trial">Book a tour</a>
+<div class="pills"><span class="pill">Sits beside your existing app</span><span class="pill">Nothing to replace</span><span class="pill">Daily list, ready every morning</span></div>
+</div><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000&q=80" alt="Gym floor"></div>
+
+<section><div class="wrap"><h2>Where members slip away</h2><p class="sub">Not on the floor — between the enquiry and the renewal. Three gaps, one daily list.</p>
+<div class="cards">
+<div class="card"><div class="num">01</div><b>Enquiry, no callback</b><p>Someone asks about timings on WhatsApp at 9 pm. By morning the chat is buried and they have joined the gym down the road.</p></div>
+<div class="card"><div class="num">02</div><b>Trial, no show</b><p>A trial is booked, life happens, nobody checks in. One polite message the same evening brings half of them back.</p></div>
+<div class="card"><div class="num">03</div><b>Stopped coming</b><p>Attendance drops two weeks before renewal. That is the moment a check-in saves the membership — not the expiry-day call.</p></div>
+</div></div></section>
+
+<section id="desk"><div class="wrap"><div class="desk">
+<h2>Today's follow-up list</h2><p class="sub">This is the sample desk your team would open each morning. Names below are demo data. Tap a box when a follow-up is done — try it.</p>
+<div class="tabs" id="tabs"></div><div id="rows"></div>
+<div class="msg"><b>Ready-to-send message, drafted for you:</b><br><span id="draft"></span></div>
+</div></div></section>
+
+<section><div class="wrap"><h2>Tour first. Decide after.</h2><p class="sub">Walk the floor, try the equipment, meet the trainers. Book a slot and we confirm on WhatsApp.</p>
+<div class="grid2"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=900&q=80" alt="Training">
+<form id="trial"><label>Your name<input required placeholder="Full name"></label>
+<label>WhatsApp number<input required inputmode="tel" placeholder="98XXXXXXXX"></label>
+<label>I want to<select><option>Book a free trial</option><option>Just tour the gym</option><option>Ask about membership</option></select></label>
+<label>Preferred time<select><option>Morning</option><option>Evening</option></select></label>
+<button class="btn" type="submit">Request my slot</button>
+<div class="ok" id="ok">Done — in the live version this lands straight on the follow-up list above, and a confirmation goes to your WhatsApp. (Sample only, nothing was sent.)</div>
+</form></div></div></section>
+
+<footer><div class="wrap">Banda's Fitness World · Tarnaka Main Road, Hyderabad<br>Sample prepared by SA Technologies, Hyderabad. Demo names and numbers — your real enquiries, trials and members would appear here, beside the app you already use.</div></footer>
+
+<script>
+const DATA={
+"Enquiries to call back":[["Demo — Priya, Tarnaka","Asked about evening batches yesterday, 9:12 pm. No reply sent yet.","New enquiry"],["Demo — Karthik, Habsiguda","Asked if personal training is available. Waiting since morning.","New enquiry"],["Demo — Sneha, Uppal","Saw the gym on her way to work, asked for a tour this weekend.","Tour request"]],
+"Trials to rescue":[["Demo — Rohan","Trial booked for today 6 pm. No confirmation reply yet.","Confirm today"],["Demo — Divya","Trial was yesterday, did not show. Same-evening check-in due.","No-show"],["Demo — Arjun","Finished his trial, said he will decide this week.","Deciding"]],
+"Members going quiet":[["Demo — Member, 8 months in","Came 4x a week, now absent 11 days. Renewal in 3 weeks.","Check in"],["Demo — Member, couple plan","Both stopped after Sankranti. No pause request recorded.","Check in"],["Demo — Member, morning batch","Attendance halved this month. Trainer has not flagged it.","Watch"]],
+"Renewals coming up":[["Demo — Member, annual","Renewal due in 9 days, attending regularly. Easy yes if asked early.","Due soon"],["Demo — Member, quarterly","Renewal due in 5 days, last visit 2 weeks ago.","At risk"],["Demo — Member, student plan","Renewal due next week, exams in between. Offer a pause, keep the member.","Pause option"]]};
+const DRAFT={"Enquiries to call back":"Hello mam, this is Banda's Fitness World, Tarnaka. You asked about our evening batches — shall I book a free trial for you this week, morning or evening?","Trials to rescue":"Hello sir, we missed you at today's trial. No problem at all — shall I keep the same time tomorrow, or is morning easier for you?","Members going quiet":"Hello sir, we have not seen you at the gym for a few days. Hope everything is fine at home. Your batch is running as usual whenever you are ready to restart.","Renewals coming up":"Hello mam, your membership renewal is coming up next week. You have been regular this quarter — shall we continue the same plan so there is no break in your training?"};
+let cur=Object.keys(DATA)[0];const tabs=document.getElementById('tabs'),rows=document.getElementById('rows'),draft=document.getElementById('draft');
+function render(){tabs.innerHTML=Object.keys(DATA).map(k=>`<button class="tab ${k===cur?'on':''}" onclick="cur='${k}';render()">${k}</button>`).join('');
+rows.innerHTML=DATA[cur].map(r=>`<div class="row"><button class="tick" aria-label="Mark done" onclick="this.parentNode.classList.toggle('done');this.textContent=this.parentNode.classList.contains('done')?'✓':''"></button><div><div class="who">${r[0]}</div><div class="why">${r[1]}</div></div><span class="tag">${r[2]}</span></div>`).join('');
+draft.textContent=DRAFT[cur];}
+render();
+document.getElementById('trial').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';});
+</script></body></html>
